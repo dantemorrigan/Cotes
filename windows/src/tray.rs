@@ -33,6 +33,12 @@ pub fn attach(cc: &eframe::CreationContext<'_>) -> bool {
     };
     let hwnd = raw.hwnd.get() as HWND;
     unsafe {
+        // winit sets ICON_SMALL for the title bar. Explorer requests ICON_BIG
+        // separately for the taskbar. The shared resource lives until exit.
+        let icon = LoadIconW(GetModuleHandleW(null()), ID as *const u16);
+        if !icon.is_null() {
+            SendMessageW(hwnd, WM_SETICON, ICON_BIG as WPARAM, icon as LPARAM);
+        }
         let restart = RegisterWindowMessageW(windows_sys::w!("TaskbarCreated"));
         SetWindowSubclass(hwnd, Some(handler), ID, restart as usize) != 0 && notify(hwnd, NIM_ADD)
     }

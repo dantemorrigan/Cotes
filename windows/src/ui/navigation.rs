@@ -310,18 +310,52 @@ impl App {
                 );
             });
         }
+        struct Pin(String);
+        let mut dropped = None;
         let mut select = None;
         ScrollArea::vertical()
             .id_salt(("notes", &self.scope, &self.query))
             .show_rows(ui, 78., self.rows.len(), |ui, range| {
+                if DragAndDrop::has_payload_of_type::<Pin>(ui.ctx()) {
+                    let clip = ui.clip_rect();
+                    if let Some(p) = ui
+                        .ctx()
+                        .pointer_interact_pos()
+                        .filter(|p| clip.contains(*p))
+                    {
+                        let speed =
+                            (clip.top() + 32. - p.y).max(0.) - (p.y - clip.bottom() + 32.).max(0.);
+                        if speed != 0. {
+                            ui.scroll_with_delta_animation(
+                                vec2(0., speed * ui.input(|i| i.stable_dt.min(0.05)) * 15.),
+                                egui::style::ScrollAnimation::none(),
+                            );
+                            ui.ctx().request_repaint();
+                        }
+                    }
+                }
                 for idx in range {
                     let key = &self.rows[idx];
                     let n = &self.book.notes[key];
                     let (rect, _) =
                         ui.allocate_exact_size(vec2(ui.available_width(), 78.), Sense::hover());
-                    let r = ui
-                        .interact(rect, Id::new(("row", key)), Sense::click())
-                        .on_hover_cursor(CursorIcon::PointingHand);
+                    let id = Id::new(("row", key));
+                    let r = if n.pinned {
+                        let row = ui
+                            .interact(
+                                rect.expand2(vec2(0., ui.spacing().item_spacing.y * 0.5)),
+                                id,
+                                Sense::click_and_drag(),
+                            )
+                            .on_hover_cursor(CursorIcon::Grab);
+                        if row.drag_started() {
+                            DragAndDrop::set_payload(ui.ctx(), Pin(key.clone()));
+                        }
+                        row
+                    } else {
+                        ui.interact(rect, id, Sense::click())
+                            .on_hover_cursor(CursorIcon::PointingHand)
+                    };
                     let selected = key == &self.active;
                     let t = ui.ctx().animate_bool_with_time(
                         r.id.with("active"),
@@ -330,6 +364,40 @@ impl App {
                     );
                     let fill = mix(mix(c.list, c.hover, hover(ui, &r)), c.tint, t);
                     ui.painter().rect_filled(rect, 8., fill);
+                    if n.pinned {
+                        if r.dragged() {
+                            ui.painter().rect_stroke(
+                                rect.shrink(1.),
+                                8.,
+                                Stroke::new(1.5, c.accent),
+                                StrokeKind::Inside,
+                            );
+                        }
+                        if let Some(source) = r.dnd_hover_payload::<Pin>() {
+                            if let Some(old) = self
+                                .rows
+                                .iter()
+                                .position(|id| id == &source.0)
+                                .filter(|old| *old != idx)
+                            {
+                                let y = if old < idx {
+                                    rect.bottom() - 1.
+                                } else {
+                                    rect.top() + 1.
+                                };
+                                ui.painter().hline(
+                                    rect.shrink(4.).x_range(),
+                                    y,
+                                    Stroke::new(2., c.accent),
+                                );
+                                ui.painter()
+                                    .circle_filled(pos2(rect.left() + 4., y), 3., c.accent);
+                                if ui.input(|i| i.pointer.primary_released()) {
+                                    dropped = Some((source.0.clone(), key.clone()));
+                                }
+                            }
+                        }
+                    }
                     let x = rect.left() + 13.;
                     let y = rect.top();
                     let w = rect.width() - 26.;
@@ -387,6 +455,34 @@ impl App {
                     }
                 }
             });
+        if let Some(source) = DragAndDrop::payload::<Pin>(ui.ctx()) {
+            if let (Some(note), Some(pos)) = (
+                self.book.notes.get(&source.0),
+                ui.ctx().pointer_interact_pos(),
+            ) {
+                ui.ctx().set_cursor_icon(CursorIcon::Grabbing);
+                let paint = ui
+                    .ctx()
+                    .layer_painter(LayerId::new(Order::Tooltip, Id::new("moving-pin")));
+                let label = note.label().chars().take(80).collect::<String>();
+                let mut job =
+                    egui::text::LayoutJob::simple_singleline(label, bold(13.), c.on_accent);
+                job.wrap.max_width = 200.;
+                job.wrap.max_rows = 1;
+                job.wrap.break_anywhere = true;
+                let text = ui.fonts(|f| f.layout_job(job));
+                let at = pos + vec2(24., 20.);
+                paint.rect_filled(
+                    Rect::from_min_size(at, text.size()).expand2(vec2(10., 6.)),
+                    7.,
+                    c.accent,
+                );
+                paint.galley(at, text, c.on_accent);
+            }
+        }
+        if let Some((from, to)) = dropped {
+            self.move_pin(&from, &to);
+        }
         if let Some(k) = select {
             self.select(k)
         }

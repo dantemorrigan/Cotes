@@ -3,6 +3,7 @@ use dialogs::Page;
 mod editor;
 mod fluent;
 mod icons;
+mod layout;
 mod navigation;
 use crate::{google, model::*};
 use anyhow::{Context as _, Result};
@@ -47,6 +48,7 @@ pub fn run() -> Result<()> {
         drawer: false,
         scope: String::new(),
         tags: Default::default(),
+        workspace: layout::Workspace::load(&path),
         alpha: false,
         zen: false,
         motion: true,
@@ -149,6 +151,7 @@ struct App {
     drawer: bool,
     scope: String,
     tags: BTreeMap<String, BTreeSet<String>>,
+    workspace: layout::Workspace,
     alpha: bool,
     zen: bool,
     motion: bool,
@@ -182,6 +185,13 @@ impl App {
             .map(|(key, n)| (key.clone(), navigation::tags(n)))
             .collect();
     }
+    fn sort_rows(&self, rows: &mut [String]) {
+        rows.sort_by_key(|k| std::cmp::Reverse(self.book.notes[k].updated));
+        if self.alpha {
+            rows.sort_by_cached_key(|key| self.book.notes[key].label().to_lowercase());
+        }
+        self.workspace.sort(rows, &self.book);
+    }
     fn refresh(&mut self) {
         let q = self.query.trim().to_lowercase();
         self.rows = self
@@ -200,14 +210,9 @@ impl App {
             })
             .map(|n| n.id.clone())
             .collect();
-        self.rows.sort_by_key(|k| {
-            let n = &self.book.notes[k];
-            std::cmp::Reverse((n.pinned, n.updated))
-        });
-        if self.alpha {
-            self.rows
-                .sort_by_cached_key(|key| self.book.notes[key].label().to_lowercase());
-        }
+        let mut rows = std::mem::take(&mut self.rows);
+        self.sort_rows(&mut rows);
+        self.rows = rows;
         if !self.book.notes.contains_key(&self.active) {
             self.active = self.rows.first().cloned().unwrap_or_default();
             self.preview = false;
@@ -581,10 +586,16 @@ impl App {
         pane(ctx, "nav", 213., !compact && !self.zen, c.rail, |ui| {
             self.navigation(ui, c)
         });
+        let remaining = ctx.available_rect();
+        let limit = (remaining.width() - 400.).max(236.);
+        let width = self
+            .workspace
+            .width
+            .unwrap_or(if compact { 272. } else { 300. });
         pane(
             ctx,
             "list",
-            if compact { 272. } else { 300. },
+            width.clamp(236., limit),
             !self.zen,
             c.list,
             |ui| self.list(ui, c, compact),
@@ -598,6 +609,9 @@ impl App {
                     Stroke::new(1., c.line),
                 );
                 self.editor(ui, c);
+                if !self.zen {
+                    self.divider(ui, c, remaining.left(), limit);
+                }
             });
         if self.drawer {
             let modal = Modal::new(Id::new("nav-drawer"))
