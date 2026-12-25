@@ -25,7 +25,7 @@ struct Config {
     installed: Client,
 }
 #[derive(Deserialize, Serialize)]
-struct Client {
+pub struct Client {
     client_id: String,
     client_secret: String,
 }
@@ -34,7 +34,74 @@ struct Session {
     client: Client,
     refresh: String,
     email: String,
+    #[serde(default)]
+    name: String,
+    #[serde(default)]
+    avatar: Option<String>,
 }
+
+const EMBEDDED: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/desktop.json"));
+pub fn desktop_client(path: &Path) -> Result<Client> {
+    let bytes = if EMBEDDED.is_empty() {
+        fs::read(path)
+            .context("В этой сборке не настроен вход Google. Нужна конфигурация Cotes Desktop.")?
+    } else {
+        EMBEDDED.to_vec()
+    };
+    let Config { installed } =
+        serde_json::from_slice(&bytes).context("Некорректная конфигурация Google Desktop")?;
+    ensure!(
+        installed.client_id.ends_with(".apps.googleusercontent.com")
+            && !installed.client_secret.trim().is_empty(),
+        "Проверьте параметры клиента Google"
+    );
+    Ok(installed)
+}
+pub struct Profile {
+    pub email: String,
+    pub name: String,
+    pub avatar: Option<image::RgbaImage>,
+}
+impl Session {
+    fn profile(self) -> Profile {
+        let avatar = self.avatar.and_then(|s| {
+            let bytes = URL_SAFE_NO_PAD.decode(s).ok()?;
+            let mut reader = image::ImageReader::new(std::io::Cursor::new(bytes))
+                .with_guessed_format()
+                .ok()?;
+            let mut limits = image::Limits::default();
+            limits.max_image_width = Some(2048);
+            limits.max_image_height = Some(2048);
+            reader.limits(limits);
+            Some(reader.decode().ok()?.thumbnail(96, 96).to_rgba8())
+        });
+        Profile {
+            email: self.email,
+            name: self.name,
+            avatar,
+        }
+    }
+}
+fn read_session(path: &Path) -> Result<Session> {
+    Ok(serde_json::from_slice(&protect(
+        &mut fs::read(path)?,
+        false,
+    )?)?)
+}
+pub fn restore(path: &Path, owner: Option<&str>) -> Result<Profile> {
+    let session = read_session(path)?;
+    ensure!(owner == Some(&session.email), "Аккаунт не совпадает");
+    Ok(session.profile())
+}
+
+#[derive(Debug)]
+pub struct Reconnect;
+impl std::fmt::Display for Reconnect {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        write!(f, "Срок доступа истёк. Войдите в Google снова.")
+    }
+}
+impl std::error::Error for Reconnect {}
 
 fn protect(data: &mut [u8], encrypt: bool) -> Result<Vec<u8>> {
     let input = CRYPT_INTEGER_BLOB {
@@ -114,6 +181,7 @@ fn authorize(c: &Client) -> Result<Value> {
             }
             Err(e) => return Err(e.into()),
         };
+        socket.set_nonblocking(false)?;
         socket.set_read_timeout(Some(Duration::from_secs(3)))?;
         let mut line = String::new();
         if BufReader::new((&socket).take(8192))
@@ -134,7 +202,8 @@ fn authorize(c: &Client) -> Result<Value> {
         if args.get("state").map(|s| s.as_ref()) != Some(&state) {
             continue;
         }
-        let _=socket.write_all(b"HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nConnection: close\r\n\r\nReturn to Cotes. You can close this tab.");
+        let _=socket.write_all("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nCache-Control: no-store\r\nConnection: close\r\n\r\nВернитесь в Cotes. Эту вкладку можно закрыть.".as_bytes());
+        drop(socket);
         let code = args.get("code").context("Вход отменён")?;
         return Ok(http()
             .post(TOKEN)
@@ -169,25 +238,48 @@ impl Google {
             .request(method, url)
             .set("Authorization", &self.bearer)
     }
-    fn email(&self) -> Result<String> {
+    fn profile(&self) -> Result<(String, String, Option<String>)> {
         let v: Value = self
             .request("GET", &format!("{API}/about"))
-            .query("fields", "user(emailAddress)")
+            .query("fields", "user(displayName,emailAddress,photoLink)")
             .call()?
             .into_json()?;
-        Ok(v["user"]["emailAddress"]
+        let email = v["user"]["emailAddress"]
             .as_str()
             .filter(|s| !s.is_empty())
             .context("Нет адреса Google")?
-            .to_owned())
+            .to_owned();
+        let name = v["user"]["displayName"]
+            .as_str()
+            .unwrap_or_default()
+            .to_owned();
+        let avatar = v["user"]["photoLink"].as_str().and_then(|link| {
+            let url = Url::parse(link).ok()?;
+            if url.scheme() != "https" || !url.host_str()?.ends_with(".googleusercontent.com") {
+                return None;
+            }
+            // Never forward the Drive Authorization header to the photo host.
+            let response = self
+                .http
+                .get(link)
+                .timeout(Duration::from_secs(5))
+                .call()
+                .ok()?;
+            let mut bytes = Vec::new();
+            response
+                .into_reader()
+                .take(524289)
+                .read_to_end(&mut bytes)
+                .ok()?;
+            (bytes.len() <= 524288).then(|| URL_SAFE_NO_PAD.encode(bytes))
+        });
+        Ok((email, name, avatar))
     }
 }
 
-pub fn login(config: &Path, path: &Path, owner: Option<&str>) -> Result<String> {
-    let Config { installed: client } = serde_json::from_slice(&fs::read(config)?)
-        .context("Выберите JSON клиента Google Desktop app")?;
+pub fn login(client: Client, path: &Path, owner: Option<&str>) -> Result<Profile> {
     let tokens = authorize(&client)?;
-    let email = Google::new(&tokens)?.email()?;
+    let (email, name, avatar) = Google::new(&tokens)?.profile()?;
     ensure!(
         owner.is_none_or(|o| o == email),
         "Эти заметки связаны с другим аккаунтом"
@@ -199,20 +291,38 @@ pub fn login(config: &Path, path: &Path, owner: Option<&str>) -> Result<String> 
     let session = Session {
         client,
         refresh,
-        email: email.clone(),
+        email,
+        name,
+        avatar,
     };
     atomic(path, &protect(&mut serde_json::to_vec(&session)?, true)?)?;
-    Ok(email)
+    Ok(session.profile())
 }
 pub fn sync(path: &Path, book: &mut Book) -> Result<()> {
-    let s: Session = serde_json::from_slice(&protect(&mut fs::read(path)?, false)?)?;
+    let s = read_session(path).map_err(|_| Reconnect)?;
     ensure!(book.owner.as_ref() == Some(&s.email), "Войдите снова");
-    let response = http().post(TOKEN).send_form(&[
-        ("client_id", &s.client.client_id),
-        ("client_secret", &s.client.client_secret),
-        ("refresh_token", &s.refresh),
-        ("grant_type", "refresh_token"),
-    ])?;
+    let response = http()
+        .post(TOKEN)
+        .send_form(&[
+            ("client_id", &s.client.client_id),
+            ("client_secret", &s.client.client_secret),
+            ("refresh_token", &s.refresh),
+            ("grant_type", "refresh_token"),
+        ])
+        .map_err(|error| match error {
+            ureq::Error::Status(400, response) if response.status() == 400 => {
+                if response
+                    .into_json::<Value>()
+                    .ok()
+                    .is_some_and(|v| v["error"] == "invalid_grant")
+                {
+                    anyhow::Error::new(Reconnect)
+                } else {
+                    anyhow::anyhow!("Google отклонил запрос обновления сеанса")
+                }
+            }
+            e => e.into(),
+        })?;
     let drive = Google::new(&response.into_json()?)?;
     reconcile(book, &drive)
 }

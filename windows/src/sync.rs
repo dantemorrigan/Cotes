@@ -114,6 +114,50 @@ mod tests {
         }
     }
     #[test]
+    fn empty_pc_pulls_android_notes_without_writes() {
+        struct Android(Note);
+        impl Drive for Android {
+            fn list(&self) -> Result<BTreeMap<String, Remote>> {
+                Ok(BTreeMap::from([
+                    (
+                        self.0.id.clone(),
+                        Remote {
+                            file: "live".into(),
+                            changed: self.0.changed,
+                            deleted: false,
+                        },
+                    ),
+                    (
+                        "removed".into(),
+                        Remote {
+                            file: "gone".into(),
+                            changed: 42,
+                            deleted: true,
+                        },
+                    ),
+                ]))
+            }
+            fn read(&self, r: &Remote) -> Result<Note> {
+                assert_eq!(r.file, "live");
+                Ok(self.0.clone())
+            }
+            fn write(&self, _: &str, _: i64, _: Option<&Note>, _: Option<&Remote>) -> Result<()> {
+                panic!("Unexpected upload on first download")
+            }
+        }
+        let mut note = Note::new();
+        note.content = "Телефон".into();
+        note.pinned = true;
+        let drive = Android(note.clone());
+        let mut pc = Book::default();
+        let mut end = pc.clone();
+        reconcile(&mut end, &drive).unwrap();
+        pc.apply(&Book::default(), end);
+        reconcile(&mut pc, &drive).unwrap();
+        assert_eq!(pc.notes.len(), 1);
+        assert_eq!(pc.notes[&note.id], note);
+    }
+    #[test]
     fn two_devices() {
         let d = Fake::default();
         let mut pc = Book::default();

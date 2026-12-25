@@ -39,6 +39,7 @@ pub fn run() -> Result<()> {
         google_mark,
         logo: None,
         settings: false,
+        confirm_merge: false,
         drawer: false,
         scope: String::new(),
         tags: Default::default(),
@@ -50,6 +51,8 @@ pub fn run() -> Result<()> {
         path,
         token,
         online,
+        display_name: String::new(),
+        avatar: None,
         active: String::new(),
         query: String::new(),
         rows: vec![],
@@ -98,6 +101,15 @@ pub fn run() -> Result<()> {
                 google_image,
                 TextureOptions::LINEAR,
             ));
+            if app.online {
+                match google::restore(&app.token, app.book.owner.as_deref()) {
+                    Ok(profile) => app.set_profile(&cc.egui_ctx, profile),
+                    Err(_) => {
+                        app.online = false;
+                        app.status = "Войдите в Google снова".into();
+                    }
+                }
+            }
             app.reindex();
             app.refresh();
             if let Ok(bytes) = fs::read(app.path.with_file_name("appearance.json")) {
@@ -121,13 +133,14 @@ pub fn run() -> Result<()> {
 }
 
 enum Event {
-    Login(Result<String>),
+    Login(Result<google::Profile>),
     Sync(Book, Book, Result<()>),
 }
 struct App {
     google_mark: TextureHandle,
     logo: Option<TextureHandle>,
     settings: bool,
+    confirm_merge: bool,
     drawer: bool,
     scope: String,
     tags: BTreeMap<String, BTreeSet<String>>,
@@ -139,6 +152,8 @@ struct App {
     path: PathBuf,
     token: PathBuf,
     online: bool,
+    display_name: String,
+    avatar: Option<TextureHandle>,
     active: String,
     query: String,
     rows: Vec<String>,
@@ -241,7 +256,20 @@ impl App {
         self.refresh();
         self.focus = true;
     }
-    fn start(&mut self, ctx: &Context, config: Option<PathBuf>) {
+    fn set_profile(&mut self, ctx: &Context, profile: google::Profile) {
+        self.book.owner = Some(profile.email);
+        self.display_name = profile.name;
+        self.avatar = profile.avatar.map(|image| {
+            let size = [image.width() as usize, image.height() as usize];
+            ctx.load_texture(
+                "Google profile",
+                ColorImage::from_rgba_unmultiplied(size, image.as_raw()),
+                TextureOptions::LINEAR,
+            )
+        });
+        self.online = true;
+    }
+    fn start(&mut self, ctx: &Context, config: Option<google::Client>) {
         if self.worker.is_some() || !self.flush() {
             return;
         }
@@ -257,8 +285,8 @@ impl App {
         }
         .into();
         std::thread::spawn(move || {
-            let event = if let Some(file) = config {
-                Event::Login(google::login(&file, &token, start.owner.as_deref()))
+            let event = if let Some(client) = config {
+                Event::Login(google::login(client, &token, start.owner.as_deref()))
             } else {
                 let mut end = start.clone();
                 let result = google::sync(&token, &mut end);
@@ -279,9 +307,13 @@ impl App {
         if let Some(Ok(event)) = result {
             self.worker = None;
             match event {
-                Event::Login(Ok(email)) => {
-                    self.book.owner = Some(email);
-                    self.online = true;
+                Event::Login(Ok(profile)) => {
+                    // A deletion made before the first sign-in must never delete a phone note.
+                    if self.book.owner.is_none() {
+                        self.book.deleted.clear();
+                        self.undo = None;
+                    }
+                    self.set_profile(ctx, profile);
                     self.sync_at = now;
                     self.flush();
                 }
@@ -297,6 +329,12 @@ impl App {
                             "Синхронизировано в {}",
                             chrono::Local::now().format("%H:%M")
                         ),
+                        Err(e) if e.is::<google::Reconnect>() => {
+                            self.online = false;
+                            self.avatar = None;
+                            self.display_name.clear();
+                            e.to_string()
+                        }
                         Err(e) => format!("Ошибка обмена: {e}"),
                     };
                     self.sync_at = now + Duration::from_secs(if pending { 3 } else { 60 });
@@ -350,7 +388,17 @@ impl App {
     }
     fn account(&mut self, ui: &mut Ui, ctx: &Context) {
         if self.online {
-            ui.label(self.book.owner.as_deref().unwrap_or_default());
+            ui.horizontal(|ui| {
+                if let Some(photo) = &self.avatar {
+                    ui.add(egui::Image::new((photo.id(), Vec2::splat(40.))).corner_radius(20));
+                }
+                ui.vertical(|ui| {
+                    if !self.display_name.is_empty() {
+                        ui.strong(&self.display_name);
+                    }
+                    ui.label(self.book.owner.as_deref().unwrap_or_default());
+                });
+            });
             if ui.button("Обновить").clicked() {
                 self.start(ctx, None)
             }
@@ -358,28 +406,43 @@ impl App {
                 match fs::remove_file(&self.token) {
                     Ok(()) => {
                         self.online = false;
+                        self.avatar = None;
+                        self.display_name.clear();
                         self.status = "Локальные заметки сохранены".into()
                     }
                     Err(e) => self.status = e.to_string(),
                 }
             }
+        } else if self.confirm_merge {
+            ui.label("После входа локальные заметки объединятся с записями в Google Drive. Правки с ПК станут доступны на телефоне.");
+            ui.horizontal(|ui| {
+                if ui.button("Продолжить вход").clicked() {
+                    self.confirm_merge = false;
+                    self.begin_login(ctx);
+                }
+                if ui.button("Отмена").clicked() {
+                    self.confirm_merge = false;
+                }
+            });
         } else if self
             .sign_in_button(ui)
             .on_hover_text("После входа заметки объединятся с Google Drive.")
             .clicked()
         {
-            let config = self.path.with_file_name("google-client.json");
-            let file = if config.exists() {
-                Some(config)
+            if self.book.notes.values().any(|n| !n.blank()) || !self.book.deleted.is_empty() {
+                self.confirm_merge = true;
             } else {
-                rfd::FileDialog::new()
-                    .set_title("Cotes — OAuth Desktop app")
-                    .add_filter("Google OAuth", &["json"])
-                    .pick_file()
-            };
-            if let Some(path) = file {
-                self.start(ctx, Some(path))
+                self.begin_login(ctx);
             }
+        }
+        if !self.status.is_empty() {
+            ui.small(&self.status);
+        }
+    }
+    fn begin_login(&mut self, ctx: &Context) {
+        match google::desktop_client(&self.path.with_file_name("google-client.json")) {
+            Ok(client) => self.start(ctx, Some(client)),
+            Err(e) => self.status = e.to_string(),
         }
     }
     fn import(&mut self) {
@@ -569,6 +632,9 @@ impl App {
             {
                 self.drawer = false
             }
+        }
+        if !self.settings {
+            self.confirm_merge = false;
         }
         if self.settings {
             let old = (ctx.options(|o| o.theme_preference), self.motion);

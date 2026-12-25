@@ -1,6 +1,6 @@
 [package]
 name = "cotes"
-version = "0.2.1"
+version = "0.3.0"
 edition = "2024"
 
 [dependencies]
@@ -13,6 +13,7 @@ fs2 = "0.4"
 chrono = "0.4"
 
 [target.'cfg(windows)'.dependencies]
+image = {version="0.25", default-features=false, features=["jpeg","png"]}
 eframe = {version="0.31", default-features=false, features=["default_fonts","glow"]}
 egui_commonmark = {version="0.20", default-features=false}
 rfd = {version="0.15", default-features=false}
@@ -25,3 +26,6 @@ windows-sys = {version="0.59", features=["Win32_Security_Cryptography","Win32_Fo
 
 [profile.release]
 strip = true
+
+[build-dependencies]
+serde_json = "1"
