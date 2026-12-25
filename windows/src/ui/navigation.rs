@@ -253,12 +253,14 @@ impl App {
         );
         let search = ui.put(
             rect.shrink2(vec2(32., 5.)),
-            TextEdit::singleline(&mut self.query)
-                .id(Id::new("search"))
-                .frame(false)
-                .font(FontId::proportional(14.))
-                .hint_text(RichText::new("Поиск").color(c.faint))
-                .desired_width(f32::INFINITY),
+            WordEdit(
+                TextEdit::singleline(&mut self.query)
+                    .id(Id::new("search"))
+                    .frame(false)
+                    .font(FontId::proportional(14.))
+                    .hint_text(RichText::new("Поиск").color(c.faint))
+                    .desired_width(f32::INFINITY),
+            ),
         );
         if search.has_focus() {
             ui.painter().line_segment(

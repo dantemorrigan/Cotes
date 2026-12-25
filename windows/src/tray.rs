@@ -9,6 +9,21 @@ use windows_sys::Win32::{
 const CALLBACK: u32 = WM_APP + 141;
 const ID: usize = 101;
 
+// Portable installations often replace an older EXE at the same path.
+// Tell shell icon providers about this item only, before showing our window.
+pub fn refresh_exe_icon(exe: &std::path::Path) {
+    use std::os::windows::ffi::OsStrExt;
+    let path: Vec<u16> = exe.as_os_str().encode_wide().chain([0]).collect();
+    unsafe {
+        SHChangeNotify(
+            SHCNE_UPDATEITEM as i32,
+            SHCNF_PATHW | SHCNF_FLUSHNOWAIT,
+            path.as_ptr().cast(),
+            null(),
+        );
+    }
+}
+
 fn notify(hwnd: HWND, action: u32) -> bool {
     unsafe {
         let mut data: NOTIFYICONDATAW = std::mem::zeroed();

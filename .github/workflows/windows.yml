@@ -29,6 +29,7 @@ jobs:
           New-Item -ItemType Directory -Path portable
           Copy-Item target/release/cotes.exe portable/Cotes.exe
           Copy-Item README.md portable/
+          Copy-Item assets/Cotes.ico portable/
           Copy-Item assets/*.txt portable/
           New-Item -ItemType File -Path portable/portable.flag
       - uses: actions/upload-artifact@v4

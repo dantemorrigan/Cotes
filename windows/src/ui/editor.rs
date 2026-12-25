@@ -183,7 +183,7 @@ impl App {
                                     ui.label(RichText::new(&n.title).font(bold(31.)).color(c.ink));
                                 }
                             } else {
-                                let title = ui.add(
+                                let title = ui.add(WordEdit(
                                     TextEdit::singleline(&mut n.title)
                                         .font(bold(if width > 530. { 31. } else { 26. }))
                                         .hint_text(RichText::new("Заголовок").color(c.faint))
@@ -191,7 +191,7 @@ impl App {
                                         .text_color(c.ink)
                                         .frame(false)
                                         .desired_width(f32::INFINITY),
-                                );
+                                ));
                                 if self.focus {
                                     title.request_focus();
                                     self.focus = false
@@ -236,7 +236,7 @@ impl App {
                                     let job = styled_text(text, wrap, c);
                                     ui.fonts(|f| f.layout_job(job))
                                 };
-                                let body = ui.add(
+                                let body = ui.add(WordEdit(
                                     TextEdit::multiline(&mut n.content)
                                         .id(body_id)
                                         .hint_text(RichText::new("Начните писать…").color(c.faint))
@@ -248,7 +248,7 @@ impl App {
                                             ((ui.available_height() / 26.).floor() as usize)
                                                 .clamp(6, 22),
                                         ),
-                                );
+                                ));
                                 if title_enter {
                                     body.request_focus()
                                 }

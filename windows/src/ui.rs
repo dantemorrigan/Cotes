@@ -1,3 +1,5 @@
+mod selection;
+use selection::WordEdit;
 mod dialogs;
 use dialogs::Page;
 mod editor;
@@ -29,6 +31,7 @@ pub fn run() -> Result<()> {
     fs::create_dir_all(&dir)?;
     let lock = fs::File::create(dir.join("instance.lock"))?;
     fs2::FileExt::try_lock_exclusive(&lock).context("Cotes уже запущен")?;
+    crate::tray::refresh_exe_icon(&exe);
     let path = dir.join("notes.json");
     let book = Book::load(&path).with_context(|| {
         format!(

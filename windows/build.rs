@@ -48,11 +48,18 @@ fn embed_icon() {
     } else {
         "cotes.o"
     });
+    let version = env!("CARGO_PKG_VERSION");
+    let rc = output.with_extension("rc");
+    let template = fs::read_to_string("cotes.rc").unwrap();
+    let source = template
+        .replace("COTES_VERSION_TEXT", &format!("\"{version}\""))
+        .replace("COTES_VERSION", &format!("{},0", version.replace('.', ",")));
+    fs::write(&rc, source).unwrap();
     let status = if msvc {
         Command::new("rc.exe")
             .args(["/nologo", "/fo"])
             .arg(&output)
-            .arg("cotes.rc")
+            .arg(&rc)
             .status()
     } else {
         let tool = if cfg!(windows) {
@@ -61,7 +68,8 @@ fn embed_icon() {
             "x86_64-w64-mingw32-windres"
         };
         Command::new(tool)
-            .args(["-O", "coff", "cotes.rc"])
+            .args(["-O", "coff", "-I", "."])
+            .arg(&rc)
             .arg(&output)
             .status()
     }

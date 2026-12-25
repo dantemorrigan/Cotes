@@ -1,6 +1,6 @@
 [package]
 name = "cotes"
-version = "0.5.1"
+version = "0.5.2"
 edition = "2024"
 
 [dependencies]
@@ -13,6 +13,7 @@ fs2 = "0.4"
 chrono = "0.4"
 
 [target.'cfg(windows)'.dependencies]
+unicode-segmentation = "1"
 image = {version="0.25", default-features=false, features=["jpeg","png"]}
 eframe = {version="0.31", default-features=false, features=["default_fonts","glow"]}
 egui_commonmark = {version="0.20", default-features=false}
