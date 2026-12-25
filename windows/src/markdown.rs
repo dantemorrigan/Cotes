@@ -37,6 +37,29 @@ impl Book {
                 .collect::<String>();
             let base = clean.trim_matches([' ', '.']);
             let base = if base.is_empty() { "Note" } else { base };
+            // Windows reserves device names even before another extension.
+            let stem = base
+                .split('.')
+                .next()
+                .unwrap()
+                .trim_end()
+                .to_ascii_uppercase();
+            let reserved = matches!(
+                stem.as_str(),
+                "CON" | "PRN" | "AUX" | "NUL" | "CONIN$" | "CONOUT$"
+            ) || ["COM", "LPT"].iter().any(|prefix| {
+                stem.strip_prefix(prefix).is_some_and(|n| {
+                    matches!(
+                        n,
+                        "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "¹" | "²" | "³"
+                    )
+                })
+            });
+            let base = if reserved {
+                format!("_{base}")
+            } else {
+                base.to_owned()
+            };
             let mut name = format!("{base}.md");
             let mut counter = 2;
             while !used.insert(name.to_lowercase()) {
@@ -57,7 +80,15 @@ impl Book {
             let file = std::fs::File::open(path)?;
             match extension(path).as_str() {
                 "json" => {
-                    staged.import(std::fs::read(path)?.as_slice())?;
+                    ensure!(
+                        file.metadata()?.len() <= remaining,
+                        "Лимит импорта — 200 МБ"
+                    );
+                    let mut data = Vec::new();
+                    let size = file.take(remaining + 1).read_to_end(&mut data)? as u64;
+                    ensure!(size <= remaining, "Лимит импорта — 200 МБ");
+                    remaining -= size;
+                    staged.import(&data)?;
                 }
                 "zip" => {
                     let mut zip = ZipArchive::new(file)?;
@@ -104,7 +135,7 @@ impl Book {
         let (first, rest) = text.split_once('\n').unwrap_or((text, ""));
         let (title, body) = if let Some(title) = first.strip_prefix("# ") {
             (title.trim(), rest.trim_start_matches('\n'))
-        } else if !stem.is_empty() && first.starts_with(stem.as_ref()) {
+        } else if !stem.is_empty() && first.trim() == stem.as_ref() {
             (first.trim(), rest.trim_start_matches('\n'))
         } else {
             (stem.as_ref(), text)
@@ -133,6 +164,24 @@ fn extension(path: &Path) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn windows_names_and_transactional_import() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let good = dir.path().join("План.txt");
+        let bad = dir.path().join("bad.json");
+        std::fs::write(&good, "План на день")?;
+        std::fs::write(&bad, b"{")?;
+        let mut b = Book::default();
+        assert!(b.import_files(&[good.clone(), bad]).is_err());
+        assert!(b.notes.is_empty());
+        b.import_files(&[good])?;
+        let note = b.notes.values_mut().next().unwrap();
+        assert_eq!(note.content, "План на день");
+        note.title = "con.test".into();
+        let mut archive = ZipArchive::new(Cursor::new(b.markdown_zip()?))?;
+        assert_eq!(archive.by_index(0)?.name()?, "_con.test.md");
+        Ok(())
+    }
     #[test]
     fn zip_duplicate_names_and_repeated_import() -> Result<()> {
         let mut book = Book::default();

@@ -247,6 +247,8 @@ pub fn login(client: Client, path: &Path, owner: Option<&str>) -> Result<Profile
 struct Google {
     http: ureq::Agent,
     bearer: String,
+    #[cfg(test)]
+    test_origin: Option<String>,
 }
 impl Drop for Google {
     fn drop(&mut self) {
@@ -257,6 +259,8 @@ impl Google {
     fn new(v: &Value) -> Result<Self> {
         Ok(Self {
             http: http(),
+            #[cfg(test)]
+            test_origin: None,
             bearer: format!(
                 "Bearer {}",
                 v["access_token"].as_str().context("Нет токена Google")?
@@ -264,6 +268,13 @@ impl Google {
         })
     }
     fn request(&self, method: &str, url: &str) -> ureq::Request {
+        #[cfg(test)]
+        let local = self
+            .test_origin
+            .as_ref()
+            .map(|origin| url.replacen("https://www.googleapis.com", origin, 1));
+        #[cfg(test)]
+        let url = local.as_deref().unwrap_or(url);
         self.http
             .request(method, url)
             .set("Authorization", &self.bearer)
@@ -376,13 +387,13 @@ impl Drive for Google {
         #[derive(Deserialize)]
         #[serde(rename_all = "camelCase")]
         struct Page {
-            #[serde(default)]
             files: Vec<File>,
             next_page_token: Option<String>,
             incomplete_search: Option<bool>,
         }
         let mut out = BTreeMap::<String, Remote>::new();
         let mut next = None::<String>;
+        let mut pages = std::collections::BTreeSet::new();
         loop {
             let mut req = self
                 .request("GET", &format!("{API}/files"))
@@ -393,6 +404,7 @@ impl Drive for Google {
                     "nextPageToken,incompleteSearch,files(id,name,appProperties)",
                 );
             if let Some(p) = next {
+                ensure!(pages.insert(p.clone()), "Drive повторил страницу списка");
                 req = req.query("pageToken", &p)
             }
             let page: Page = serde_json::from_reader(BufReader::new(
@@ -541,6 +553,90 @@ fn drive_error(err: ureq::Error) -> anyhow::Error {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn drive_pages_legacy_download_and_conditional_upload() -> Result<()> {
+        use std::io::{BufRead, Write};
+        let listener = TcpListener::bind("127.0.0.1:0")?;
+        let mut drive = Google::new(&json!({"access_token":"fixture"}))?;
+        drive.test_origin = Some(format!("http://{}", listener.local_addr()?));
+        let server = std::thread::spawn(move || -> Result<()> {
+            for (step, reply) in [
+                r#"{"files":[],"nextPageToken":"next"}"#,
+                r#"{"files":[{"id":"remote","name":"a.json","appProperties":{"changed":"20"}}]}"#,
+                r#"{"title":"Android","content":"fixture","pinned":true}"#,
+                r#"{"appProperties":{"changed":"20"}}"#,
+                r#"{"id":"remote"}"#,
+                r#"{"files":[],"incompleteSearch":true}"#,
+            ]
+            .iter()
+            .enumerate()
+            {
+                let (mut socket, _) = listener.accept()?;
+                socket.set_read_timeout(Some(Duration::from_secs(5)))?;
+                let mut reader = BufReader::new(&socket);
+                let mut line = String::new();
+                reader.read_line(&mut line)?;
+                let mut len = 0;
+                let mut headers = String::new();
+                loop {
+                    let mut h = String::new();
+                    ensure!(reader.read_line(&mut h)? > 0);
+                    if h.trim().is_empty() {
+                        break;
+                    }
+                    let h = h.to_ascii_lowercase();
+                    if let Some(n) = h.strip_prefix("content-length:") {
+                        len = n.trim().parse()?
+                    }
+                    headers.push_str(&h);
+                }
+                ensure!(headers.contains("authorization: bearer fixture"));
+                match step {
+                    0 | 1 | 5 => {
+                        assert!(line.contains("spaces=appDataFolder"));
+                        assert_eq!(line.contains("pageToken=next"), step == 1);
+                    }
+                    2 => assert!(line.contains("/remote?alt=media")),
+                    3 => assert!(line.contains("/remote?fields=appProperties")),
+                    4 => {
+                        assert!(line.starts_with("PATCH /upload/drive/v3/files/remote?"));
+                        assert!(headers.contains("if-match: fixture"));
+                        let mut body = vec![0; len];
+                        reader.read_exact(&mut body)?;
+                        let body = String::from_utf8(body)?;
+                        assert!(body.contains("Windows") && body.contains(r#""changed":"21""#));
+                    }
+                    _ => unreachable!(),
+                }
+                write!(
+                    socket,
+                    "HTTP/1.1 200 OK\r\nConnection: close\r\nETag: fixture\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n{}",
+                    reply.len(),
+                    reply
+                )?;
+            }
+            Ok(())
+        });
+        let mut b = Book::default();
+        run_sync(&mut b, &drive, |_, _, _| {})?;
+        let n = b.notes.get_mut("a").unwrap();
+        assert!(n.pinned && n.changed == 20 && n.created == 20);
+        n.title = "Windows".into();
+        n.changed = 21;
+        drive.write(
+            "a",
+            21,
+            Some(n),
+            Some(&Remote {
+                file: "remote".into(),
+                changed: 20,
+                deleted: false,
+            }),
+        )?;
+        assert!(drive.list().is_err());
+        server.join().unwrap()
+    }
 
     #[test]
     fn dpapi_roundtrip_and_local_logout() -> Result<()> {

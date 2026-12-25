@@ -66,3 +66,18 @@ fn word_range(text: &str, index: usize) -> CCursorRange {
     }
     CCursorRange::one(CCursor::new(start))
 }
+
+#[test]
+fn cyrillic_word_between_markup_and_punctuation() {
+    let text = "🍵 Вот **пример**, ещё";
+    for i in 8..14 {
+        let [a, b] = word_range(text, i).sorted();
+        assert_eq!(
+            text.chars()
+                .skip(a.index)
+                .take(b.index - a.index)
+                .collect::<String>(),
+            "пример"
+        );
+    }
+}

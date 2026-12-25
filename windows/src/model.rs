@@ -121,6 +121,13 @@ impl Book {
             }
             if n.id.is_empty() || self.notes.contains_key(&n.id) || self.deleted.contains_key(&n.id)
             {
+                if self
+                    .notes
+                    .values()
+                    .any(|old| old.created == n.created && old.updated == n.updated && old.same(&n))
+                {
+                    continue;
+                }
                 n.id = id();
                 n.touch(false)
             }
@@ -154,6 +161,20 @@ impl Book {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn repeated_restore_keeps_both_revisions_once() -> Result<()> {
+        let mut b = Book::default();
+        let mut note = Note::new();
+        note.content = "Версия из копии".into();
+        b.add(note.clone());
+        let data = b.backup()?;
+        note.content = "Изменено локально".into();
+        b.add(note.clone());
+        assert_eq!(b.import(&data)?, 1);
+        assert_eq!(b.import(&data)?, 0);
+        assert_eq!(b.notes[&note.id], note);
+        Ok(())
+    }
     #[test]
     fn android_backup_and_restart() -> Result<()> {
         let data = r##"{"app":"Cotes","version":1,"notes":[{"id":"a1","title":"Май","content":"# План\n- [ ] 🎧","created":10,"updated":20,"pinned":true,"changed":30}]}"##;

@@ -15,7 +15,14 @@ if (!$gl) { throw 'Missing x64 Mesa' }
 $env:GALLIUM_DRIVER = 'llvmpipe'
 $exe = Join-Path $gl.DirectoryName 'Cotes.exe'
 Copy-Item portable\Cotes.exe $exe
-Add-Type -Namespace Cotes -Name Window -MemberDefinition '[System.Runtime.InteropServices.DllImport("user32.dll", CharSet=System.Runtime.InteropServices.CharSet.Unicode)]public static extern int GetClassName(IntPtr h, System.Text.StringBuilder b, int n);'
+Add-Type -Namespace Cotes -Name Window -MemberDefinition @'
+[System.Runtime.InteropServices.DllImport("user32.dll", CharSet=System.Runtime.InteropServices.CharSet.Unicode)]
+public static extern IntPtr FindWindow(string cls,string title);
+[System.Runtime.InteropServices.DllImport("user32.dll")]
+public static extern uint GetWindowThreadProcessId(IntPtr window,out uint pid);
+[System.Runtime.InteropServices.DllImport("user32.dll")]
+public static extern bool PostMessage(IntPtr window,uint message,IntPtr w,IntPtr l);
+'@
 foreach ($pass in 1,2) {
     $app = Start-Process $exe -PassThru -WorkingDirectory $gl.DirectoryName
     try {
@@ -23,14 +30,15 @@ foreach ($pass in 1,2) {
             Start-Sleep -Milliseconds 250
             $app.Refresh()
             if ($app.HasExited) { throw "Unexpected exit $($app.ExitCode)" }
-            if ($app.MainWindowHandle) { break }
+            $hwnd = [Cotes.Window]::FindWindow('Window Class','Cotes')
+            [uint32]$ownerId = 0
+            [void][Cotes.Window]::GetWindowThreadProcessId($hwnd,[ref]$ownerId)
+            if ($ownerId -eq $app.Id) { break }
         }
-        $cls = [Text.StringBuilder]::new(256)
-        [void][Cotes.Window]::GetClassName($app.MainWindowHandle,$cls,256)
-        Write-Host "Launch $pass, window $cls, title $($app.MainWindowTitle)"
-        if ($cls.ToString() -notin @('Window Class','Cotes') -or $app.MainWindowTitle -ne 'Cotes') { throw 'Missing Cotes window' }
+        if ($ownerId -ne $app.Id) { throw "Missing Cotes window, current title $($app.MainWindowTitle)" }
+        Write-Host "Launch $pass, found Cotes window owned by test process"
         Start-Sleep -Seconds 2
-        if (!$app.Responding -or !$app.CloseMainWindow() -or !$app.WaitForExit(15000) -or $app.ExitCode) { throw 'Window failed to close normally' }
+        if (![Cotes.Window]::PostMessage($hwnd,0x10,0,0) -or !$app.WaitForExit(15000) -or $app.ExitCode) { throw 'Window failed to close normally' }
         if ((Get-Content "$library\notes.json" -Raw | ConvertFrom-Json).notes.a.content -ne '# Windows') { throw 'Fixture changed' }
     } finally {
         if (!$app.HasExited) { $app.Kill() }

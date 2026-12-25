@@ -419,11 +419,15 @@ impl App {
             ui.allocate_ui_with_layout(vec2(540., 248.), Layout::top_down(Align::Min), |ui| {
                 ui.set_opacity(0.25 + 0.75 * t);
                 ui.add_space((1. - t) * 7.);
-                match self.page {
-                    Page::Appearance => self.appearance(ui, c),
-                    Page::Files => self.files(ui, c),
-                    Page::Account => self.account(ui, ctx, c),
-                }
+                ScrollArea::vertical()
+                    .id_salt(("page", self.page as u8))
+                    .max_height((ctx.screen_rect().height() - 186.).max(120.))
+                    .auto_shrink([false, true])
+                    .show(ui, |ui| match self.page {
+                        Page::Appearance => self.appearance(ui, c),
+                        Page::Files => self.files(ui, c),
+                        Page::Account => self.account(ui, ctx, c),
+                    });
             });
         });
         let theme = ctx.options(|o| o.theme_preference);
@@ -446,6 +450,38 @@ impl App {
     }
 }
 impl App {
+    pub(super) fn export(&self, target: &std::path::Path, data: &[u8]) -> Result<()> {
+        // Saving a backup over notes.json would discard tombstones and ownership.
+        let parent = target
+            .parent()
+            .ok_or_else(|| anyhow::anyhow!("Выберите папку"))?
+            .canonicalize()?;
+        for protected in [&self.path, &self.token] {
+            if parent == protected.parent().unwrap().canonicalize()? {
+                anyhow::ensure!(
+                    ![
+                        "notes.json",
+                        "google-session.dat",
+                        "account.dat",
+                        "appearance.json",
+                        "layout.json",
+                        "library.id",
+                        "instance.lock",
+                        "google-client.json"
+                    ]
+                    .iter()
+                    .any(|name| target
+                        .file_name()
+                        .unwrap_or_default()
+                        .to_string_lossy()
+                        .trim_end_matches([' ', '.'])
+                        .eq_ignore_ascii_case(name)),
+                    "Выберите другое имя. Это файл данных Cotes."
+                );
+            }
+        }
+        atomic(target, data)
+    }
     fn files(&mut self, ui: &mut Ui, c: Colors) {
         ui.spacing_mut().item_spacing.y = 10.;
         if file_row(
@@ -468,7 +504,7 @@ impl App {
                 .set_file_name("Cotes-backup.json")
                 .save_file()
             {
-                self.status = match self.book.backup().and_then(|data| atomic(&p, &data)) {
+                self.status = match self.book.backup().and_then(|data| self.export(&p, &data)) {
                     Ok(()) => {
                         Sound::Export.play(self.workspace.muted);
                         "Копия сохранена".into()
@@ -488,7 +524,11 @@ impl App {
                 .set_file_name("Cotes.zip")
                 .save_file()
             {
-                self.status = match self.book.markdown_zip().and_then(|data| atomic(&p, &data)) {
+                self.status = match self
+                    .book
+                    .markdown_zip()
+                    .and_then(|data| self.export(&p, &data))
+                {
                     Ok(()) => {
                         Sound::Export.play(self.workspace.muted);
                         "Архив сохранён".into()
@@ -507,10 +547,11 @@ impl App {
             ) {
                 if let Some(p) = rfd::FileDialog::new().set_file_name("Cotes.md").save_file() {
                     let text = n.markdown();
-                    if let Err(e) = atomic(&p, text.as_bytes()) {
+                    if let Err(e) = self.export(&p, text.as_bytes()) {
                         self.status = e.to_string()
                     } else {
                         Sound::Export.play(self.workspace.muted);
+                        self.status = "Заметка сохранена в Markdown".into();
                     }
                 }
             }

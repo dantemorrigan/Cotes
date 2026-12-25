@@ -38,46 +38,6 @@ pub fn run() -> Result<()> {
     let recovery =
         (matches!(restored, Ok(None)) && !token.exists() && book.owner.is_some() && old.is_file())
             .then_some(old);
-    let make_app = move |google_mark| App {
-        google_mark,
-        logo: None,
-        settings: false,
-        page: Page::Appearance,
-        switched: Instant::now(),
-        confirm_merge: false,
-        confirm_revoke: false,
-        drawer: false,
-        scope: String::new(),
-        tags: Default::default(),
-        workspace: layout::Workspace::load(&path),
-        zen: false,
-        motion: true,
-        opened: Instant::now(),
-        book,
-        path,
-        token,
-        online: false,
-        recovery,
-        display_name: String::new(),
-        avatar: None,
-        active: String::new(),
-        query: String::new(),
-        rows: vec![],
-        status: if migrated {
-            "Заметки перенесены в постоянное хранилище".into()
-        } else {
-            String::new()
-        },
-        preview: false,
-        cache: Default::default(),
-        undo: None,
-        save_at: None,
-        sync_at: Instant::now(),
-        worker: None,
-        progress: None,
-        focus: false,
-        confirm: false,
-    };
     // Same mark as Android res/drawable/ic_google.xml, bundled for offline use.
     let google = eframe::icon_data::from_png_bytes(include_bytes!("../assets/google-g.png"))?;
     let google_image = ColorImage::from_rgba_unmultiplied(
@@ -100,11 +60,15 @@ pub fn run() -> Result<()> {
         options,
         Box::new(move |cc| {
             install(&cc.egui_ctx);
-            let mut app = make_app(cc.egui_ctx.load_texture(
-                "Google G",
-                google_image,
-                TextureOptions::LINEAR,
-            ));
+            let mut app = App::new(
+                cc.egui_ctx
+                    .load_texture("Google G", google_image, TextureOptions::LINEAR),
+                book,
+                path,
+                token,
+                recovery,
+                migrated,
+            );
             match restored {
                 Ok(Some(profile)) => {
                     let unbound = app.book.owner.is_none();
@@ -194,6 +158,56 @@ struct App {
     confirm: bool,
 }
 impl App {
+    fn new(
+        google_mark: TextureHandle,
+        book: Book,
+        path: PathBuf,
+        token: PathBuf,
+        recovery: Option<PathBuf>,
+        migrated: bool,
+    ) -> Self {
+        Self {
+            google_mark,
+            logo: None,
+            settings: false,
+            page: Page::Appearance,
+            switched: Instant::now(),
+            confirm_merge: false,
+            confirm_revoke: false,
+            drawer: false,
+            scope: String::new(),
+            tags: Default::default(),
+            workspace: layout::Workspace::load(&path),
+            zen: false,
+            motion: true,
+            opened: Instant::now(),
+            book,
+            path,
+            token,
+            online: false,
+            recovery,
+            display_name: String::new(),
+            avatar: None,
+            active: String::new(),
+            query: String::new(),
+            rows: vec![],
+            status: if migrated {
+                "Заметки перенесены в постоянное хранилище".into()
+            } else {
+                String::new()
+            },
+            preview: false,
+            cache: Default::default(),
+            undo: None,
+            save_at: None,
+            sync_at: Instant::now(),
+            worker: None,
+            progress: None,
+            focus: false,
+            confirm: false,
+        }
+    }
+
     fn reindex(&mut self) {
         self.tags = self
             .book
@@ -415,6 +429,9 @@ impl App {
                         }
                         Err(e) => format!("Ошибка обмена: {e:#}"),
                     };
+                    if pending && self.online && self.status.starts_with("100%") {
+                        self.status = "Новые правки ожидают синхронизации".into();
+                    }
                     self.sync_at = now + Duration::from_secs(if pending { 3 } else { 60 });
                     self.flush();
                 }
@@ -698,5 +715,81 @@ impl eframe::App for App {
         if self.save_at.is_some() {
             self.flush();
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn edit_search_reorder_reopen_and_render_dialogs() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().join("notes.json");
+        let ctx = Context::default();
+        install(&ctx);
+        let mark = ctx.load_texture(
+            "fixture",
+            ColorImage::new([2, 2], Color32::WHITE),
+            Default::default(),
+        );
+        let mut app = App::new(
+            mark,
+            Book::default(),
+            path.clone(),
+            dir.path().join("google-session.dat"),
+            None,
+            false,
+        );
+        app.motion = false;
+        app.workspace.muted = true;
+        for title in ["Первый", "Второй"] {
+            app.new_note();
+            let note = app.book.notes.get_mut(&app.active).unwrap();
+            note.title = title.into();
+            note.content = "**текст** #тест".into();
+            note.pinned = true;
+            note.touch(true);
+            app.dirty();
+        }
+        let before = app.rows.clone();
+        app.move_pin(&before[1], &before[0]);
+        assert_eq!(app.rows, [before[1].clone(), before[0].clone()]);
+        assert_eq!(layout::Workspace::load(&path).pins, app.rows);
+        app.query = "ПЕРВ".into();
+        app.refresh();
+        assert_eq!(app.rows.len(), 1);
+        app.select(app.rows[0].clone());
+        assert_eq!(app.book.notes[&app.active].title, "Первый");
+        assert!(app.flush());
+        assert!(app.export(&path, b"bad").is_err());
+        assert_eq!(Book::load(&path)?.notes, app.book.notes);
+        app.preview = true;
+        for (theme, size) in [
+            (Theme::Dark, vec2(780., 520.)),
+            (Theme::Light, vec2(1366., 768.)),
+        ] {
+            ctx.set_theme(theme);
+            for page in [
+                None,
+                Some(Page::Appearance),
+                Some(Page::Files),
+                Some(Page::Account),
+            ] {
+                app.settings = page.is_some();
+                app.page = page.unwrap_or_default();
+                let frame = ctx.run(
+                    RawInput {
+                        screen_rect: Some(Rect::from_min_size(Pos2::ZERO, size)),
+                        ..Default::default()
+                    },
+                    |ctx| app.view(ctx),
+                );
+                assert!(
+                    !ctx.tessellate(frame.shapes, frame.pixels_per_point)
+                        .is_empty()
+                );
+            }
+        }
+        Ok(())
     }
 }

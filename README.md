@@ -17,7 +17,7 @@ _Cotes is a minimal notes app for Android and Windows that keeps your notes on y
 
 [Светлая тема](docs/screenshots/windows-light.png)
 
-**Android 1.2.7** работает на телефонах и планшетах с Android 8 и новее. **[Windows 0.9.0](windows/README.md)** — ранняя версия для Windows 10 и 11 x64 на Rust. Перед первым обменом сохраните резервную копию. Для входа в Google при самостоятельной сборке Windows нужен OAuth-клиент Desktop из того же проекта Google Cloud.
+**Android 1.2.7** работает на телефонах и планшетах с Android 8 и новее. **[Windows 0.9.1](windows/README.md)** — ранняя версия для Windows 10 и 11 x64 на Rust. Перед первым обменом сохраните резервную копию. Для входа в Google при самостоятельной сборке Windows нужен OAuth-клиент Desktop из того же проекта Google Cloud.
 
 | Возможность | Android | Windows |
 |---|---|---|
@@ -81,7 +81,7 @@ fastlane/metadata/android/  тексты, иконка и скриншоты д�
 docs/STORES.md              как публиковать в Google Play, RuStore, F-Droid
 ```
 
-Версии исходного кода — Android **1.2.7**, Windows **0.9.0** (ранняя версия).
+Версии исходного кода — Android **1.2.7**, Windows **0.9.1** (ранняя версия).
 
 Сборка: `cd android && ./gradlew assembleDebug` (JDK 17, Android SDK 37). Проверки, как в CI: `./scripts/check-strings.sh && ./gradlew testDebugUnitTest lintRelease`.
 
