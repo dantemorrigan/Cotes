@@ -61,3 +61,25 @@ impl Outcome {
         socket.write_all(body.as_bytes())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn callback_pages_are_private_and_clear_query() -> io::Result<()> {
+        for outcome in [Outcome::Success, Outcome::Cancelled, Outcome::Error] {
+            let mut bytes = Vec::new();
+            outcome.respond(&mut bytes)?;
+            let response = String::from_utf8(bytes).unwrap();
+            let (headers, body) = response.split_once("\r\n\r\n").unwrap();
+            assert!(headers.contains("Cache-Control: no-store"));
+            assert!(headers.contains("Referrer-Policy: no-referrer"));
+            assert!(headers.contains("default-src 'none'"));
+            assert!(headers.contains("frame-ancestors 'none'"));
+            assert!(headers.contains(&format!("Content-Length: {}", body.len())));
+            assert!(body.contains("history.replaceState(null, '', location.pathname)"));
+            assert!(!body.contains("location.search"));
+        }
+        Ok(())
+    }
+}

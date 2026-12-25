@@ -5,8 +5,10 @@ mod google;
 mod markdown;
 mod model;
 #[cfg(any(windows, test))]
+mod oauth;
+#[cfg(any(windows, test))]
 mod session;
-#[cfg(windows)]
+#[cfg(any(windows, test))]
 mod sign_in_page;
 #[cfg(any(windows, test))]
 mod sort;

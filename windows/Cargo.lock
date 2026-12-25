@@ -334,7 +334,7 @@ dependencies = [
 
 [[package]]
 name = "cotes"
-version = "0.9.0"
+version = "0.9.1"
 dependencies = [
  "anyhow",
  "base64",
@@ -342,6 +342,8 @@ dependencies = [
  "eframe",
  "egui_commonmark",
  "fs2",
+ "getrandom 0.4.4",
+ "httparse",
  "image",
  "raw-window-handle",
  "rfd",
@@ -355,6 +357,7 @@ dependencies = [
  "uuid",
  "webbrowser",
  "windows-sys 0.59.0",
+ "zeroize",
  "zip",
 ]
 
@@ -931,6 +934,12 @@ name = "hermit-abi"
 version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284"
+
+[[package]]
+name = "httparse"
+version = "1.10.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87"
 
 [[package]]
 name = "iana-time-zone"

@@ -1,13 +1,16 @@
+pub use crate::oauth::Reconnect;
+use crate::oauth::{
+    Attempt, Callback, http, oauth_error, refresh_error, revoke_request, token_response,
+};
 use crate::{model::*, sign_in_page::Outcome, sync::*};
 use anyhow::{Context, Result, bail, ensure};
 use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeMap,
     fs,
-    io::{BufRead, BufReader, Read},
+    io::{BufReader, Read},
     net::TcpListener,
     path::Path,
     ptr::{null, null_mut},
@@ -15,10 +18,10 @@ use std::{
 };
 use url::Url;
 use windows_sys::Win32::{Foundation::LocalFree, Security::Cryptography::*};
+use zeroize::{Zeroize, Zeroizing};
 
 const TOKEN: &str = "https://oauth2.googleapis.com/token";
 const API: &str = "https://www.googleapis.com/drive/v3";
-const SCOPE: &str = "https://www.googleapis.com/auth/drive.appdata";
 
 #[derive(Deserialize)]
 struct Config {
@@ -40,14 +43,17 @@ struct Session {
     avatar: Option<String>,
 }
 
-const EMBEDDED: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/desktop.json"));
+const DESKTOP_ID: &str = include_str!(concat!(env!("OUT_DIR"), "/desktop-id.txt"));
+const DESKTOP_SECRET: &str = include_str!(concat!(env!("OUT_DIR"), "/desktop-secret.txt"));
 pub fn desktop_client(path: &Path) -> Result<Client> {
-    let bytes = if EMBEDDED.is_empty() {
-        fs::read(path)
-            .context("В этой сборке не настроен вход Google. Нужна конфигурация Cotes Desktop.")?
-    } else {
-        EMBEDDED.to_vec()
-    };
+    if !DESKTOP_ID.is_empty() {
+        return Ok(Client {
+            client_id: DESKTOP_ID.into(),
+            client_secret: DESKTOP_SECRET.into(),
+        });
+    }
+    let bytes = fs::read(path)
+        .context("В этой сборке не настроен вход Google. Нужна конфигурация Cotes Desktop.")?;
     let Config { installed } =
         serde_json::from_slice(&bytes).context("Некорректная конфигурация Google Desktop")?;
     ensure!(
@@ -62,9 +68,14 @@ pub struct Profile {
     pub name: String,
     pub avatar: Option<image::RgbaImage>,
 }
+impl Drop for Session {
+    fn drop(&mut self) {
+        self.refresh.zeroize();
+    }
+}
 impl Session {
-    fn profile(self) -> Profile {
-        let avatar = self.avatar.and_then(|s| {
+    fn profile(mut self) -> Profile {
+        let avatar = self.avatar.take().and_then(|s| {
             let bytes = URL_SAFE_NO_PAD.decode(s).ok()?;
             let mut reader = image::ImageReader::new(std::io::Cursor::new(bytes))
                 .with_guessed_format()
@@ -76,27 +87,36 @@ impl Session {
             Some(reader.decode().ok()?.thumbnail(96, 96).to_rgba8())
         });
         Profile {
-            email: self.email,
-            name: self.name,
+            email: std::mem::take(&mut self.email),
+            name: std::mem::take(&mut self.name),
             avatar,
         }
     }
 }
 fn decode_session(data: &[u8]) -> Result<Session> {
-    let plain = protect(&mut data.to_vec(), false)
-        .context("Windows не смогла открыть сеанс Google в этом профиле")?;
-    let session: Session =
+    let plain = Zeroizing::new(
+        protect(&mut data.to_vec(), false)
+            .context("Windows не смогла открыть сеанс Google в этом профиле")?,
+    );
+    let mut session: Session =
         serde_json::from_slice(&plain).context("Файл сеанса Google повреждён")?;
     ensure!(
         !session.refresh.is_empty() && !session.email.is_empty(),
         "Неполные данные сеанса Google"
     );
+    if !DESKTOP_ID.is_empty() {
+        ensure!(
+            session.client.client_id == DESKTOP_ID,
+            "Сеанс создан другим клиентом. Войдите снова."
+        );
+        session.client.client_secret = DESKTOP_SECRET.into();
+    }
     Ok(session)
 }
 
 fn save_session(path: &Path, session: &Session) -> Result<()> {
-    atomic(path, &protect(&mut serde_json::to_vec(session)?, true)?)
-        .context("Не удалось сохранить вход Google")
+    let mut plain = Zeroizing::new(serde_json::to_vec(session)?);
+    atomic(path, &protect(&mut plain, true)?).context("Не удалось сохранить вход Google")
 }
 
 pub fn restore(path: &Path, library: &Path, book: &Book) -> Result<Option<Profile>> {
@@ -117,15 +137,6 @@ pub fn recover(path: &Path, old: &Path, owner: Option<&str>) -> Result<Profile> 
     save_session(path, &session)?;
     Ok(session.profile())
 }
-
-#[derive(Debug)]
-pub struct Reconnect;
-impl std::fmt::Display for Reconnect {
-    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-        write!(f, "Срок доступа истёк. Войдите в Google снова.")
-    }
-}
-impl std::error::Error for Reconnect {}
 
 fn protect(data: &mut [u8], encrypt: bool) -> Result<Vec<u8>> {
     let input = CRYPT_INTEGER_BLOB {
@@ -162,41 +173,29 @@ fn protect(data: &mut [u8], encrypt: bool) -> Result<Vec<u8>> {
         if ok == 0 {
             return Err(std::io::Error::last_os_error().into());
         }
-        let result = std::slice::from_raw_parts(out.pbData, out.cbData as usize).to_vec();
+        let buffer = std::slice::from_raw_parts_mut(out.pbData, out.cbData as usize);
+        let result = buffer.to_vec();
+        buffer.zeroize();
         LocalFree(out.pbData.cast());
         Ok(result)
     }
 }
 
-fn http() -> ureq::Agent {
-    ureq::AgentBuilder::new()
-        .timeout(Duration::from_secs(35))
-        .redirects(0)
-        .build()
+pub fn revoke(path: &Path, owner: Option<&str>) -> Result<()> {
+    let s = decode_session(&fs::read(path)?)?;
+    ensure!(Some(s.email.as_str()) == owner, "Аккаунт не совпадает");
+    revoke_request(&s.refresh)
 }
+
 pub fn login(client: Client, path: &Path, owner: Option<&str>) -> Result<Profile> {
     let listener = TcpListener::bind("127.0.0.1:0")?;
     listener.set_nonblocking(true)?;
-    let redirect = format!("http://{}/", listener.local_addr()?);
-    let state = id();
-    let verifier = id() + &id();
-    let challenge = URL_SAFE_NO_PAD.encode(Sha256::digest(verifier.as_bytes()));
-    let mut url = Url::parse("https://accounts.google.com/o/oauth2/v2/auth")?;
-    url.query_pairs_mut().extend_pairs([
-        ("client_id", client.client_id.as_str()),
-        ("redirect_uri", &redirect),
-        ("response_type", "code"),
-        ("scope", SCOPE),
-        ("state", &state),
-        ("access_type", "offline"),
-        ("prompt", "select_account consent"),
-        ("code_challenge", &challenge),
-        ("code_challenge_method", "S256"),
-    ]);
-    webbrowser::open(url.as_str())?;
-    let start = Instant::now();
+    let attempt = Attempt::new(listener.local_addr()?.port())?;
+    let url = attempt.authorization(&client.client_id)?;
+    webbrowser::open(url.as_str()).map_err(|_| anyhow::anyhow!("Не удалось открыть браузер"))?;
+    let deadline = Instant::now() + Duration::from_secs(180);
     loop {
-        ensure!(start.elapsed().as_secs() < 180, "Время входа истекло");
+        ensure!(Instant::now() < deadline, "Время входа истекло");
         let socket = match listener.accept() {
             Ok((s, _)) => s,
             Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
@@ -205,47 +204,28 @@ pub fn login(client: Client, path: &Path, owner: Option<&str>) -> Result<Profile
             }
             Err(e) => return Err(e.into()),
         };
-        socket.set_nonblocking(false)?;
-        socket.set_read_timeout(Some(Duration::from_secs(3)))?;
-        let mut line = String::new();
-        if BufReader::new((&socket).take(8192))
-            .read_line(&mut line)
-            .is_err()
-        {
-            continue;
-        }
-        let Some(target) = line
-            .strip_prefix("GET ")
-            .and_then(|s| s.split_whitespace().next())
-            .filter(|s| s.starts_with("/?"))
-        else {
+        let Some(callback) = attempt.receive(&socket, deadline) else {
             continue;
         };
-        let callback = Url::parse(&redirect)?.join(target)?;
-        let args: BTreeMap<_, _> = callback.query_pairs().collect();
-        if args.get("state").map(|s| s.as_ref()) != Some(&state) {
-            continue;
-        }
         drop(listener);
-        let cancelled = args.get("error").is_some_and(|e| e == "access_denied");
+        let cancelled = matches!(callback, Callback::Cancelled);
         let result = (|| {
             ensure!(!cancelled, "Вход отменён");
-            ensure!(!args.contains_key("error"), "Google не подтвердил вход");
-            let code = args
-                .get("code")
-                .filter(|s| !s.is_empty())
-                .context("Google не передал код входа")?;
+            let Callback::Code(code) = callback else {
+                bail!("Google не подтвердил вход")
+            };
             let tokens = http()
                 .post(TOKEN)
                 .send_form(&[
-                    ("code", code.as_ref()),
+                    ("code", code.as_str()),
                     ("client_id", &client.client_id),
                     ("client_secret", &client.client_secret),
-                    ("redirect_uri", &redirect),
+                    ("redirect_uri", &attempt.redirect),
                     ("grant_type", "authorization_code"),
-                    ("code_verifier", &verifier),
-                ])?
-                .into_json()?;
+                    ("code_verifier", &attempt.verifier),
+                ])
+                .map_err(oauth_error)?;
+            let tokens = token_response(tokens)?;
             finish_login(client, path, owner, tokens)
         })();
         let outcome = match &result {
@@ -268,6 +248,11 @@ struct Google {
     http: ureq::Agent,
     bearer: String,
 }
+impl Drop for Google {
+    fn drop(&mut self) {
+        self.bearer.zeroize();
+    }
+}
 impl Google {
     fn new(v: &Value) -> Result<Self> {
         Ok(Self {
@@ -287,8 +272,10 @@ impl Google {
         let v: Value = self
             .request("GET", &format!("{API}/about"))
             .query("fields", "user(displayName,emailAddress,photoLink)")
-            .call()?
-            .into_json()?;
+            .call()
+            .map_err(drive_error)?
+            .into_json()
+            .context("Не удалось прочитать профиль Google")?;
         let email = v["user"]["emailAddress"]
             .as_str()
             .filter(|s| !s.is_empty())
@@ -335,6 +322,7 @@ fn finish_login(
     );
     let refresh = tokens["refresh_token"]
         .as_str()
+        .filter(|s| !s.is_empty())
         .context("Нет разрешения на фоновый обмен")?
         .into();
     let session = Session {
@@ -362,26 +350,14 @@ pub fn sync(
             ("refresh_token", &s.refresh),
             ("grant_type", "refresh_token"),
         ])
-        .map_err(|error| match error {
-            ureq::Error::Status(400, response) if response.status() == 400 => {
-                if response
-                    .into_json::<Value>()
-                    .ok()
-                    .is_some_and(|v| v["error"] == "invalid_grant")
-                {
-                    anyhow::Error::new(Reconnect)
-                } else {
-                    anyhow::anyhow!("Google отклонил запрос обновления сеанса")
-                }
-            }
-            e => e.into(),
-        })?;
-    let tokens: Value = response.into_json()?;
+        .map_err(|error| refresh_error(path, error))?;
+    let tokens = token_response(response)?;
     let drive = Google::new(&tokens)?;
     if let Some(next) = tokens["refresh_token"]
         .as_str()
         .filter(|v| !v.is_empty() && *v != s.refresh)
     {
+        s.refresh.zeroize();
         s.refresh = next.to_owned();
         save_session(path, &s)?;
     }
@@ -518,7 +494,8 @@ impl Drive for Google {
             let current = self
                 .request("GET", &format!("{API}/files/{}", r.file))
                 .query("fields", "appProperties")
-                .call()?;
+                .call()
+                .map_err(drive_error)?;
             if let Some(tag) = current.header("ETag") {
                 request = request.set("If-Match", tag);
             }
@@ -547,16 +524,7 @@ impl Drive for Google {
 
 fn drive_error(err: ureq::Error) -> anyhow::Error {
     match err {
-        ureq::Error::Status(status, response) => {
-            let reason = response
-                .into_json::<Value>()
-                .ok()
-                .and_then(|v| {
-                    v["error"]["errors"][0]["reason"]
-                        .as_str()
-                        .map(str::to_owned)
-                })
-                .unwrap_or_default();
+        ureq::Error::Status(status, _) => {
             let hint = match status {
                 401 => "Войдите в Google повторно",
                 403 => "Проверьте разрешение Cotes на доступ к Google Drive",
@@ -564,8 +532,40 @@ fn drive_error(err: ureq::Error) -> anyhow::Error {
                 429 | 500..=599 => "Google Drive временно недоступен",
                 _ => "Запрос к Google Drive отклонён",
             };
-            anyhow::anyhow!("{hint} (HTTP {status} {reason})")
+            anyhow::anyhow!("{hint} (HTTP {status})")
         }
         ureq::Error::Transport(t) => anyhow::anyhow!("Ошибка сети Google Drive: {:?}", t.kind()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn dpapi_roundtrip_and_local_logout() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().join("google-session.dat");
+        let session = Session {
+            client: Client {
+                client_id: DESKTOP_ID.to_owned(),
+                client_secret: "fixture".into(),
+            },
+            email: "test@example.invalid".into(),
+            refresh: "fixture-for-local-storage".into(),
+            name: String::new(),
+            avatar: None,
+        };
+        save_session(&path, &session)?;
+        let bytes = fs::read(&path)?;
+        assert!(
+            !bytes
+                .windows(session.refresh.len())
+                .any(|w| w == session.refresh.as_bytes())
+        );
+        assert!(decode_session(&bytes)?.refresh == session.refresh);
+        crate::session::sign_out(&path)?;
+        assert!(fs::read(path)?.is_empty());
+        Ok(())
     }
 }

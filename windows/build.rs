@@ -12,30 +12,58 @@ fn main() {
             println!("cargo:rustc-link-arg-bin=cotes={}", def.display());
         }
     }
+    if env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
+        return;
+    }
     println!("cargo:rerun-if-changed=google-client.json");
-    let output = PathBuf::from(env::var_os("OUT_DIR").unwrap()).join("desktop.json");
+    let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
+    let write_client = |id: &str, secret: &str| {
+        // These two public desktop parameters remain readable in the binary.
+        fs::write(out.join("desktop-id.txt"), id).unwrap();
+        fs::write(out.join("desktop-secret.txt"), secret).unwrap();
+    };
     let raw = match fs::read("google-client.json") {
         Ok(data) => data,
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-            fs::write(output, b"").unwrap();
+            write_client("", "");
             return;
         }
         Err(e) => panic!("Cannot read Desktop OAuth configuration: {e}"),
     };
     let config: serde_json::Value =
         serde_json::from_slice(&raw).expect("Invalid Google Desktop JSON");
-    let installed = &config["installed"];
-    let id = installed["client_id"]
-        .as_str()
-        .filter(|v| v.ends_with(".apps.googleusercontent.com"))
+    let installed = config["installed"]
+        .as_object()
+        .expect("Expected installed client");
+    assert!(
+        config.as_object().is_some_and(|root| root.len() == 1)
+            && installed.keys().all(|k| matches!(
+                k.as_str(),
+                "client_id"
+                    | "client_secret"
+                    | "project_id"
+                    | "auth_uri"
+                    | "token_uri"
+                    | "auth_provider_x509_cert_url"
+                    | "redirect_uris"
+            )),
+        "Unexpected credentials or fields in Desktop config"
+    );
+    let id = installed
+        .get("client_id")
+        .and_then(|v| v.as_str())
+        .filter(|v| {
+            v.ends_with(".apps.googleusercontent.com")
+                && v.bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b"-._".contains(&b))
+        })
         .expect("Expected Desktop app client_id");
-    let secret = installed["client_secret"]
-        .as_str()
-        .filter(|s| !s.trim().is_empty())
-        .expect("Missing Desktop client_secret");
-    // Installed clients are public. Never include web clients or service account keys.
-    let data = serde_json::json!({"installed":{"client_id":id,"client_secret":secret}});
-    fs::write(output, data.to_string()).unwrap();
+    let secret = installed
+        .get("client_secret")
+        .and_then(|v| v.as_str())
+        .filter(|s| !s.is_empty() && s.len() <= 256 && s.bytes().all(|b| b.is_ascii_graphic()))
+        .expect("Expected Desktop client parameter");
+    write_client(id, secret);
 }
 
 fn embed_icon() {

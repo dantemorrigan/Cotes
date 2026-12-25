@@ -335,6 +335,7 @@ impl App {
     pub(super) fn settings_dialog(&mut self, ctx: &Context, c: Colors) {
         let Some(modal) = dialog(ctx, "settings", c, self.settings) else {
             self.confirm_merge = false;
+            self.confirm_revoke = false;
             return;
         };
         let old = (ctx.options(|o| o.theme_preference), self.motion);
@@ -368,6 +369,7 @@ impl App {
                     .on_hover_cursor(CursorIcon::PointingHand);
                 if r.clicked() && self.page != page {
                     self.page = page;
+                    self.confirm_revoke = false;
                     self.confirm_merge = false;
                     self.switched = Instant::now();
                 }
@@ -530,7 +532,12 @@ impl App {
     }
     fn account_text(&self, ui: &mut Ui, c: Colors) {
         let busy = self.worker.is_some();
-        let (title, detail) = if self.online {
+        let (title, detail) = if self.online && self.confirm_revoke {
+            (
+                "Отозвать доступ Cotes в Google?",
+                "Это затронет все устройства этого аккаунта, включая Android. Для синхронизации потребуется новый вход. Заметки сохранятся.",
+            )
+        } else if self.online {
             let name = if self.display_name.is_empty() {
                 "Аккаунт Google"
             } else {
@@ -576,12 +583,23 @@ impl App {
         );
     }
     fn account_actions(&mut self, ui: &mut Ui, ctx: &Context, c: Colors) {
-        if self.online {
-            if action(ui, c, "Синхронизировать", 177., Some(c.accent)) {
+        if self.online && self.confirm_revoke {
+            if action(ui, c, "Отозвать доступ", 160., Some(c.accent)) {
+                self.confirm_revoke = false;
+                self.start(ctx, Request::Revoke);
+            }
+            if action(ui, c, "Отмена", 92., None) {
+                self.confirm_revoke = false;
+            }
+        } else if self.online {
+            if action(ui, c, "Синхронизировать", 155., Some(c.accent)) {
                 self.start(ctx, Request::Manual)
             }
-            if action(ui, c, "Выйти", 95., None) {
-                self.sign_out()
+            if action(ui, c, "Выйти на ПК", 113., None) {
+                self.sign_out(false)
+            }
+            if action(ui, c, "Отозвать доступ…", 140., None) {
+                self.confirm_revoke = true;
             }
         } else if let Some(old) = self.recovery.clone() {
             if action(ui, c, "Восстановить сеанс", 190., Some(c.accent)) {

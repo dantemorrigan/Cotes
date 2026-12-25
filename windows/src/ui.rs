@@ -45,6 +45,7 @@ pub fn run() -> Result<()> {
         page: Page::Appearance,
         switched: Instant::now(),
         confirm_merge: false,
+        confirm_revoke: false,
         drawer: false,
         scope: String::new(),
         tags: Default::default(),
@@ -144,12 +145,14 @@ pub fn run() -> Result<()> {
 }
 
 enum Request {
+    Revoke,
     Login(google::Client),
     Manual,
     Background,
 }
 
 enum Event {
+    Revoked(Result<()>),
     Progress(usize, usize, Vec<Note>),
     Login(Result<google::Profile>),
     Sync(Book, Book, Result<()>, bool),
@@ -161,6 +164,7 @@ struct App {
     page: Page,
     switched: Instant,
     confirm_merge: bool,
+    confirm_revoke: bool,
     drawer: bool,
     scope: String,
     tags: BTreeMap<String, BTreeSet<String>>,
@@ -302,14 +306,18 @@ impl App {
         let token = self.token.clone();
         let start = self.book.clone();
         let ctx = ctx.clone();
-        self.status = if matches!(request, Request::Login(_)) {
+        self.status = if matches!(request, Request::Revoke) {
+            "Отзываем доступ Cotes в Google…"
+        } else if matches!(request, Request::Login(_)) {
             "Войдите в браузере…"
         } else {
             "Получение списка Google Drive…"
         }
         .into();
         std::thread::spawn(move || {
-            let event = if let Request::Login(client) = request {
+            let event = if matches!(request, Request::Revoke) {
+                Event::Revoked(google::revoke(&token, start.owner.as_deref()))
+            } else if let Request::Login(client) = request {
                 Event::Login(google::login(client, &token, start.owner.as_deref()))
             } else {
                 let mut end = start.clone();
@@ -359,6 +367,13 @@ impl App {
                         self.refresh();
                         self.save_at.get_or_insert(now + Duration::from_millis(600));
                     }
+                }
+                Event::Revoked(Ok(())) => self.sign_out(true),
+                Event::Revoked(Err(e)) => {
+                    self.status = format!(
+                        "Отзыв не подтверждён. {e}. Повторите или проверьте доступ в Google."
+                    );
+                    self.sync_at = now + Duration::from_secs(60);
                 }
                 Event::Login(Ok(profile)) => {
                     // A deletion made before the first sign-in must never delete a phone note.
@@ -452,17 +467,24 @@ impl App {
         );
         response.on_hover_cursor(CursorIcon::PointingHand)
     }
-    fn sign_out(&mut self) {
-        match crate::session::sign_out(&self.token) {
+    fn sign_out(&mut self, revoked: bool) {
+        self.confirm_revoke = false;
+        self.online = false;
+        self.avatar = None;
+        self.display_name.clear();
+        self.status = match crate::session::sign_out(&self.token) {
             Ok(()) => {
-                self.online = false;
-                self.avatar = None;
-                self.display_name.clear();
                 Sound::SignOut.play(self.workspace.muted);
-                self.status = "Локальные заметки сохранены".into();
+                if revoked {
+                    "Google принял отзыв доступа. Заметки сохранены на ПК."
+                } else {
+                    "Вы вышли на этом ПК. Разрешение в Google осталось в силе."
+                }
             }
-            Err(e) => self.status = e.to_string(),
+            Err(_) if revoked => "Google принял отзыв, но файл сеанса не удалось очистить.",
+            Err(_) => "Не удалось очистить сеанс. При перезапуске вход может восстановиться.",
         }
+        .into();
     }
     fn begin_login(&mut self, ctx: &Context) {
         match google::desktop_client(&self.path.with_file_name("google-client.json")) {
