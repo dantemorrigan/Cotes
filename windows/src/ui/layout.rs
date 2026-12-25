@@ -5,7 +5,9 @@ use super::*;
 pub(super) struct Workspace {
     pub width: Option<f32>,
     pub muted: bool,
-    pins: Vec<String>,
+    pub sort: Sort,
+    pub auto_pins: bool,
+    pub pins: Vec<String>,
 }
 
 impl Workspace {
@@ -16,8 +18,12 @@ impl Workspace {
             .unwrap_or_default()
     }
 
-    pub fn sort(&self, rows: &mut [String], book: &Book) {
+    pub fn group_pins(&self, rows: &mut [String], book: &Book) {
         if !rows.iter().any(|id| book.notes[id].pinned) {
+            return;
+        }
+        if self.auto_pins || self.pins.is_empty() {
+            rows.sort_by_key(|k| !book.notes[k].pinned);
             return;
         }
         let ranks: BTreeMap<_, _> = self
@@ -67,6 +73,7 @@ impl App {
         }
         let moved = pins.remove(a);
         pins.insert(b, moved);
+        self.workspace.auto_pins = false;
         self.workspace.pins = pins;
         Sound::Reorder.play(self.workspace.muted);
         self.refresh();

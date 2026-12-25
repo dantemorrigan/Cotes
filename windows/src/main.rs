@@ -6,6 +6,8 @@ mod model;
 mod session;
 #[cfg(windows)]
 mod sign_in_page;
+#[cfg(any(windows, test))]
+mod sort;
 #[cfg(windows)]
 mod sound;
 #[cfg(any(windows, test))]

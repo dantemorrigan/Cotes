@@ -218,7 +218,7 @@ impl App {
                 "*" => "Закреплённые",
                 tag => tag,
             };
-            let width = ui.available_width() - if compact { 70. } else { 37. };
+            let width = ui.available_width() - if compact { 34. } else { 0. };
             let (rect, _) = ui.allocate_exact_size(vec2(width, 36.), Sense::hover());
             caption(
                 ui,
@@ -228,20 +228,6 @@ impl App {
                 c.ink,
                 width - 4.,
             );
-            if tool(
-                ui,
-                c,
-                ic::ARROW_SORT,
-                if self.alpha {
-                    "Сортировать по дате"
-                } else {
-                    "Сортировать по названию"
-                },
-                self.alpha,
-            ) {
-                self.alpha = !self.alpha;
-                self.refresh()
-            }
             if compact && tool(ui, c, ic::COMPOSE, "Новая заметка   Ctrl+N", false) {
                 self.new_note()
             }
@@ -308,7 +294,9 @@ impl App {
         if search.changed() {
             self.refresh()
         }
-        ui.add_space(10.);
+        ui.add_space(2.);
+        self.sort_menu(ui, c);
+        ui.add_space(2.);
         if self.rows.is_empty() {
             ui.vertical_centered(|ui| {
                 ui.add_space(24.);
@@ -327,7 +315,13 @@ impl App {
         let mut dropped = None;
         let mut select = None;
         ScrollArea::vertical()
-            .id_salt(("notes", &self.scope, &self.query))
+            .id_salt((
+                "notes",
+                &self.scope,
+                &self.query,
+                self.workspace.sort,
+                self.workspace.auto_pins,
+            ))
             .show_rows(ui, 78., self.rows.len(), |ui, range| {
                 if DragAndDrop::has_payload_of_type::<Pin>(ui.ctx()) {
                     let clip = ui.clip_rect();
@@ -458,7 +452,14 @@ impl App {
                     caption(
                         ui,
                         pos2(x, y + 60.),
-                        &stamp(n.updated, false),
+                        &stamp(
+                            if matches!(self.workspace.sort, Sort::Newest | Sort::Oldest) {
+                                n.created
+                            } else {
+                                n.updated
+                            },
+                            false,
+                        ),
                         FontId::proportional(11.5),
                         if selected { c.accent } else { c.faint },
                         w,
@@ -500,4 +501,149 @@ impl App {
             self.select(k)
         }
     }
+}
+impl Sort {
+    fn label(self) -> &'static str {
+        match self {
+            Self::RecentlyEdited => "Сначала новые правки",
+            Self::LeastRecentlyEdited => "Сначала старые правки",
+            Self::Newest => "От новых к старым",
+            Self::Oldest => "От старых к новым",
+            Self::Title => "По алфавиту · А–Я",
+            Self::TitleReverse => "По алфавиту · Я–А",
+        }
+    }
+}
+
+impl App {
+    fn sort_menu(&mut self, ui: &mut Ui, c: Colors) {
+        let id = ui.make_persistent_id("sort-notes");
+        let (bar, r) = ui.allocate_exact_size(vec2(ui.available_width(), 31.), Sense::click());
+        if r.clicked() {
+            ui.memory_mut(|m| m.toggle_popup(id));
+        }
+        let open = ui.memory(|m| m.is_popup_open(id));
+        let r = r.on_hover_cursor(CursorIcon::PointingHand);
+        let t = hover(ui, &r);
+        let ink = if open { c.accent } else { c.muted };
+        ui.painter().rect_filled(
+            bar,
+            6.,
+            if open {
+                c.tint
+            } else {
+                mix(c.list, c.hover, t)
+            },
+        );
+        icon(
+            ui,
+            bar.left_center() + vec2(15., 0.),
+            ic::ARROW_SORT,
+            17.,
+            ink,
+        );
+        caption(
+            ui,
+            bar.left_center() + vec2(31., 0.),
+            self.workspace.sort.label(),
+            bold(13.),
+            ink,
+            bar.width() - 57.,
+        );
+        let tip = bar.right_center() - vec2(15., 0.);
+        let dy = if open { -2. } else { 2. };
+        ui.painter().add(Shape::line(
+            vec![
+                tip + vec2(-4., -dy),
+                tip + vec2(0., dy),
+                tip + vec2(4., -dy),
+            ],
+            Stroke::new(1.5, ink),
+        ));
+        if !open {
+            return;
+        }
+        let before = (self.workspace.sort, self.workspace.auto_pins);
+        ui.scope(|ui| {
+            ui.visuals_mut().window_fill = c.paper;
+            ui.visuals_mut().window_stroke = Stroke::new(1., c.line);
+            ui.visuals_mut().window_corner_radius = 10.into();
+            egui::popup::popup_below_widget(
+                ui,
+                id,
+                &r,
+                egui::popup::PopupCloseBehavior::CloseOnClick,
+                |ui| {
+                    ui.set_min_width(246.);
+                    ui.spacing_mut().item_spacing.y = 2.;
+                    for (section, choices) in [
+                        ("Дата создания", [Sort::Newest, Sort::Oldest]),
+                        (
+                            "Последняя правка",
+                            [Sort::RecentlyEdited, Sort::LeastRecentlyEdited],
+                        ),
+                        ("Название", [Sort::Title, Sort::TitleReverse]),
+                    ] {
+                        let (head, _) =
+                            ui.allocate_exact_size(vec2(ui.available_width(), 26.), Sense::hover());
+                        caption(
+                            ui,
+                            head.left_center() + vec2(10., 0.),
+                            section,
+                            bold(12.),
+                            c.muted,
+                            195.,
+                        );
+                        for mode in choices {
+                            if sort_option(ui, c, mode.label(), mode == self.workspace.sort) {
+                                self.workspace.sort = mode;
+                            }
+                        }
+                    }
+                    if !self.workspace.pins.is_empty() {
+                        ui.separator();
+                        let mut manual = !self.workspace.auto_pins;
+                        let label = RichText::new("Свой порядок закреплённых")
+                            .size(14.)
+                            .color(c.ink);
+                        if ui.checkbox(&mut manual, label).changed() {
+                            self.workspace.auto_pins = !manual;
+                        }
+                    }
+                },
+            );
+        });
+        if before != (self.workspace.sort, self.workspace.auto_pins) {
+            self.refresh();
+            self.save_layout();
+        }
+    }
+}
+
+fn sort_option(ui: &mut Ui, c: Colors, label: &str, current: bool) -> bool {
+    let (rect, r) = ui.allocate_exact_size(vec2(ui.available_width(), 31.), Sense::click());
+    let t = hover(ui, &r);
+    ui.painter().rect_filled(
+        rect,
+        6.,
+        mix(if current { c.tint } else { c.paper }, c.hover, t),
+    );
+    caption(
+        ui,
+        rect.left_center() + vec2(10., 0.),
+        label,
+        FontId::proportional(14.),
+        if current { c.accent } else { c.ink },
+        rect.width() - 40.,
+    );
+    if current {
+        icon(
+            ui,
+            rect.right_center() - vec2(15., 0.),
+            ic::CHECKMARK,
+            17.,
+            c.accent,
+        )
+    }
+    r.on_hover_cursor(CursorIcon::PointingHand).clicked()
 }

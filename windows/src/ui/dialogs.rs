@@ -512,101 +512,132 @@ impl App {
             ui.label(RichText::new(&self.status).size(12.).color(c.muted));
         }
     }
+    fn account_text(&self, ui: &mut Ui, c: Colors) {
+        let busy = self.worker.is_some();
+        let (title, detail) = if self.online {
+            let name = if self.display_name.is_empty() {
+                "Аккаунт Google"
+            } else {
+                self.display_name.as_str()
+            };
+            (name, self.book.owner.as_deref().unwrap_or_default())
+        } else if self.recovery.is_some() {
+            (
+                "Восстановить сеанс?",
+                "На компьютере сохранились данные входа. Можно продолжить с прежним аккаунтом Google.",
+            )
+        } else if self.confirm_merge {
+            (
+                "Объединить заметки?",
+                "После входа заметки с ПК и из Google Drive объединятся. Правки будут видны на компьютере и телефоне.",
+            )
+        } else if busy {
+            (
+                "Завершите вход в браузере",
+                "Выберите аккаунт Google и разрешите Cotes синхронизировать заметки.",
+            )
+        } else {
+            (
+                "Синхронизация заметок",
+                "Войдите в тот же аккаунт, что и на телефоне. Cotes имеет доступ только к своей папке на Google Drive.",
+            )
+        };
+        ui.add(
+            Label::new(
+                RichText::new(title)
+                    .font(bold(16.))
+                    .line_height(Some(22.))
+                    .color(c.ink),
+            )
+            .truncate(),
+        );
+        ui.add_space(5.);
+        ui.label(
+            RichText::new(detail)
+                .font(FontId::proportional(14.))
+                .line_height(Some(21.))
+                .color(c.muted),
+        );
+    }
+    fn account_actions(&mut self, ui: &mut Ui, ctx: &Context, c: Colors) {
+        if self.online {
+            if action(ui, c, "Синхронизировать", 177., Some(c.accent)) {
+                self.start(ctx, Request::Manual)
+            }
+            if action(ui, c, "Выйти", 95., None) {
+                self.sign_out()
+            }
+        } else if let Some(old) = self.recovery.clone() {
+            if action(ui, c, "Восстановить сеанс", 190., Some(c.accent)) {
+                self.recovery = None;
+                match google::recover(&self.token, &old, self.book.owner.as_deref()) {
+                    Ok(profile) => {
+                        self.set_profile(ctx, profile);
+                        self.sync_at = Instant::now();
+                        Sound::SignedIn.play(self.workspace.muted);
+                    }
+                    Err(e) => self.status = format!("Google: {e}"),
+                }
+            }
+            if action(ui, c, "Войти заново", 150., None) {
+                self.recovery = None;
+                self.begin_login(ctx);
+            }
+        } else if self.confirm_merge {
+            if action(ui, c, "Продолжить вход", 170., Some(c.accent)) {
+                self.confirm_merge = false;
+                self.begin_login(ctx);
+            }
+            if action(ui, c, "Отмена", 92., None) {
+                self.confirm_merge = false;
+            }
+        } else if self
+            .sign_in_button(ui)
+            .on_hover_text("После входа заметки объединятся с Google Drive.")
+            .clicked()
+        {
+            if self.book.notes.values().any(|n| !n.blank()) || !self.book.deleted.is_empty() {
+                self.confirm_merge = true;
+            } else {
+                self.begin_login(ctx);
+            }
+        }
+    }
     fn account(&mut self, ui: &mut Ui, ctx: &Context, c: Colors) {
-        const SIGN_IN_HINT: &str = "Войдите в тот же аккаунт, что и на телефоне. Cotes использует только свою папку на Google Drive.";
-        const MERGE_HINT: &str = "После входа локальные заметки объединятся с записями в Google Drive. Правки с ПК станут доступны на телефоне.";
         let busy = self.worker.is_some();
         Frame::NONE
             .fill(c.list)
-            .inner_margin(16)
-            .corner_radius(10)
+            .inner_margin(20)
+            .corner_radius(12)
             .stroke(Stroke::new(1., c.line))
             .show(ui, |ui| {
-                ui.set_width(506.);
-                if !self.online {
-                    ui.label(
-                        RichText::new("Синхронизация заметок")
-                            .font(bold(16.))
-                            .color(c.ink),
-                    );
-                    ui.label(RichText::new(SIGN_IN_HINT).size(14.).color(c.muted));
-                    ui.add_space(7.);
-                }
-                ui.add_enabled_ui(!busy, |ui| {
-                    if self.online {
-                        ui.horizontal(|ui| {
-                            if let Some(photo) = &self.avatar {
-                                ui.add(
-                                    egui::Image::new((photo.id(), Vec2::splat(40.)))
-                                        .corner_radius(20),
-                                );
-                            }
-                            ui.vertical(|ui| {
-                                if !self.display_name.is_empty() {
-                                    ui.strong(&self.display_name);
-                                }
-                                ui.label(self.book.owner.as_deref().unwrap_or_default());
-                            });
-                        });
-                        ui.add_space(6.);
-                        ui.horizontal(|ui| {
-                            if action(ui, c, "Синхронизировать", 177., Some(c.accent))
-                            {
-                                self.start(ctx, Request::Manual)
-                            }
-                            if action(ui, c, "Выйти", 95., None) {
-                                self.sign_out()
-                            }
-                        });
-                    } else if let Some(old) = self.recovery.clone() {
-                        ui.label("В CotesData найден ранее сохранённый вход Google.");
-                        ui.horizontal(|ui| {
-                            if action(ui, c, "Восстановить сеанс", 190., Some(c.accent))
-                            {
-                                self.recovery = None;
-                                match google::recover(&self.token, &old, self.book.owner.as_deref())
-                                {
-                                    Ok(profile) => {
-                                        self.set_profile(ctx, profile);
-                                        self.sync_at = Instant::now();
-                                        Sound::SignedIn.play(self.workspace.muted);
-                                    }
-                                    Err(e) => self.status = format!("Google: {e}"),
-                                }
-                            }
-                            if action(ui, c, "Войти заново", 150., None) {
-                                self.recovery = None;
-                                self.begin_login(ctx);
-                            }
-                        });
-                    } else if self.confirm_merge {
-                        ui.label(MERGE_HINT);
-                        ui.horizontal(|ui| {
-                            if action(ui, c, "Продолжить вход", 170., Some(c.accent))
-                            {
-                                self.confirm_merge = false;
-                                self.begin_login(ctx);
-                            }
-                            if action(ui, c, "Отмена", 92., None) {
-                                self.confirm_merge = false;
-                            }
-                        });
-                    } else if self
-                        .sign_in_button(ui)
-                        .on_hover_text("После входа заметки объединятся с Google Drive.")
-                        .clicked()
-                    {
-                        if self.book.notes.values().any(|n| !n.blank())
-                            || !self.book.deleted.is_empty()
-                        {
-                            self.confirm_merge = true;
-                        } else {
-                            self.begin_login(ctx);
-                        }
+                ui.set_width(498.);
+                ui.spacing_mut().item_spacing = vec2(14., 0.);
+                ui.horizontal_top(|ui| {
+                    let (tile, _) = ui.allocate_exact_size(Vec2::splat(40.), Sense::hover());
+                    if let Some(photo) = self.avatar.as_ref().filter(|_| self.online) {
+                        egui::Image::new((photo.id(), tile.size()))
+                            .corner_radius(20)
+                            .paint_at(ui, tile);
+                    } else {
+                        ui.painter().rect_filled(tile, 11., c.tint);
+                        icon(ui, tile.center(), ic::CLOUD, 24., c.accent);
                     }
+                    ui.vertical(|ui| {
+                        ui.set_width(ui.available_width());
+                        self.account_text(ui, c);
+                        ui.add_space(18.);
+                        ui.spacing_mut().item_spacing.x = 10.;
+                        ui.add_enabled_ui(!busy, |ui| {
+                            ui.horizontal(|ui| self.account_actions(ui, ctx, c));
+                        });
+                    });
                 });
             });
-        ui.add_space(6.);
+        if self.confirm_merge || self.recovery.is_some() {
+            return;
+        }
+        ui.add_space(8.);
         if let Some((done, total)) = self.progress.filter(|_| busy) {
             ui.add(
                 ProgressBar::new(done as f32 / total as f32)
@@ -614,14 +645,13 @@ impl App {
                     .fill(c.accent),
             );
         }
-        ui.label(
-            RichText::new(if self.status.is_empty() {
-                "Заметки сохраняются на этом компьютере."
-            } else {
-                &self.status
-            })
-            .size(13.)
-            .color(c.muted),
-        );
+        if !self.status.is_empty() {
+            ui.label(
+                RichText::new(&self.status)
+                    .size(13.)
+                    .line_height(Some(19.))
+                    .color(c.muted),
+            );
+        }
     }
 }

@@ -272,16 +272,18 @@ impl App {
             self.confirm = false;
             changed = true
         }
-        if edited && !remove && self.query.is_empty() && self.scope.is_empty() && !self.alpha {
+        if edited
+            && !remove
+            && self.query.is_empty()
+            && self.scope.is_empty()
+            && self.workspace.sort == Sort::RecentlyEdited
+            && !self.book.notes[&self.active].pinned
+        {
             // Keep the active row inside its pin group without re-sorting the entire collection.
             let n = &self.book.notes[&self.active];
             self.tags.insert(self.active.clone(), navigation::tags(n));
             self.rows.retain(|key| key != &self.active);
-            let pos = if n.pinned {
-                0
-            } else {
-                self.rows.partition_point(|key| self.book.notes[key].pinned)
-            };
+            let pos = self.rows.partition_point(|key| self.book.notes[key].pinned);
             self.rows.insert(pos, self.active.clone());
             self.save_at = Some(Instant::now() + Duration::from_millis(300));
             self.sync_at = Instant::now() + Duration::from_secs(3);

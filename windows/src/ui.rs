@@ -7,6 +7,7 @@ mod fluent;
 mod icons;
 mod layout;
 mod navigation;
+use crate::sort::Sort;
 use crate::{google, model::*, sound::Sound};
 use anyhow::{Context as _, Result};
 use eframe::egui::{self, *};
@@ -48,7 +49,6 @@ pub fn run() -> Result<()> {
         scope: String::new(),
         tags: Default::default(),
         workspace: layout::Workspace::load(&path),
-        alpha: false,
         zen: false,
         motion: true,
         opened: Instant::now(),
@@ -165,7 +165,6 @@ struct App {
     scope: String,
     tags: BTreeMap<String, BTreeSet<String>>,
     workspace: layout::Workspace,
-    alpha: bool,
     zen: bool,
     motion: bool,
     opened: Instant,
@@ -200,11 +199,8 @@ impl App {
             .collect();
     }
     fn sort_rows(&self, rows: &mut [String]) {
-        rows.sort_by_key(|k| std::cmp::Reverse(self.book.notes[k].updated));
-        if self.alpha {
-            rows.sort_by_cached_key(|key| self.book.notes[key].label().to_lowercase());
-        }
-        self.workspace.sort(rows, &self.book);
+        self.workspace.sort.apply(rows, &self.book);
+        self.workspace.group_pins(rows, &self.book);
     }
     fn refresh(&mut self) {
         let q = self.query.trim().to_lowercase();
