@@ -25,6 +25,8 @@ try {
     }
     Copy-Item "$PSScriptRoot\Assets" $stage -Recurse
     [xml]$m = Get-Content "$PSScriptRoot\AppxManifest.xml" -Raw -Encoding UTF8
+    $packageVersion = [version]$m.Package.Identity.Version
+    if ($packageVersion.Major -lt 1 -or $packageVersion.Revision -ne 0) { throw "Invalid Microsoft Store package version" }
     $m.Package.Identity.SetAttribute('Name',$Name)
     $m.Package.Identity.SetAttribute('Publisher',$Publisher)
     $m.Package.Properties.PublisherDisplayName = $PublisherDisplayName

@@ -33,7 +33,7 @@
 .\store\Pack.ps1 -Name 'Package/Identity/Name' -Publisher 'CN=...' -PublisherDisplayName 'Package/Properties/PublisherDisplayName'
 ```
 
-Скрипт использует MakeAppx из Windows SDK или загружает инструменты из Microsoft NuGet с проверкой SHA-256. Он создаёт MSIX x64, распаковывает его и сверяет каждый файл. Версия пакета 0.9.1.0, Windows 10 1903 и новее. Подпись для распространения ставит Microsoft Store. Тестовая идентичность из манифеста годится только для CI.
+Скрипт использует MakeAppx из Windows SDK или загружает инструменты из Microsoft NuGet с проверкой SHA-256. Он создаёт MSIX x64, распаковывает его и сверяет каждый файл. Версия приложения 0.9.1. Версия пакета 1.0.901.0 соответствует [правилам Store](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/app-package-requirements). Поддерживается Windows 10 1903 и новее. Подпись для распространения ставит Microsoft Store. Тестовая идентичность из манифеста годится только для CI.
 
 ## Для сертификации
 
