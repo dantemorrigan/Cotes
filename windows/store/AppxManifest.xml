@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+ xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+ xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
+ xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+ IgnorableNamespaces="uap desktop6 rescap">
+  <Identity Name="Cotes.LocalValidation" Publisher="CN=Cotes Test" Version="0.9.1.0" ProcessorArchitecture="x64"/>
+  <Properties>
+    <DisplayName>Cotes</DisplayName>
+    <PublisherDisplayName>Cotes Test</PublisherDisplayName>
+    <Logo>Assets\Logo50.png</Logo>
+    <desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
+  </Properties>
+  <Resources><Resource Language="ru-RU"/></Resources>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.18362.0" MaxVersionTested="10.0.26100.0"/>
+  </Dependencies>
+  <Applications>
+    <Application Id="Cotes" Executable="Cotes.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Cotes" Description="Заметки с Markdown и синхронизацией через Google Drive"
+        BackgroundColor="transparent" Square44x44Logo="Assets\Logo44.png" Square150x150Logo="Assets\Logo150.png"/>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust"/>
+    <rescap:Capability Name="unvirtualizedResources"/>
+  </Capabilities>
+</Package>

@@ -31,8 +31,14 @@ jobs:
           Copy-Item README.md portable/
           Copy-Item assets/Cotes.ico portable/
           Copy-Item assets/*.txt portable/
+      - name: Validate MSIX using a test identity and the Windows SDK
+        run: |
+          Compress-Archive portable/* Cotes-Windows-x64-0.9.1.zip
+          ./store/Pack.ps1 -Name Cotes.LocalValidation -Publisher "CN=Cotes Test" -PublisherDisplayName "Cotes Test"
+      - name: Launch and reopen with a synthetic library
+        run: ./store/Smoke.ps1
       - uses: actions/upload-artifact@v4
         with:
-          name: Cotes-Windows-x64
+          name: Cotes-Windows-x64-offline-CI
           path: windows/portable/
           if-no-files-found: error
