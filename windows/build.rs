@@ -1,6 +1,9 @@
 use std::{env, fs, path::PathBuf};
 
 fn main() {
+    if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
+        embed_icon();
+    }
     println!("cargo:rerun-if-changed=google-client.json");
     let output = PathBuf::from(env::var_os("OUT_DIR").unwrap()).join("desktop.json");
     let raw = match fs::read("google-client.json") {
@@ -25,4 +28,36 @@ fn main() {
     // Installed clients are public. Never include web clients or service account keys.
     let data = serde_json::json!({"installed":{"client_id":id,"client_secret":secret}});
     fs::write(output, data.to_string()).unwrap();
+}
+
+fn embed_icon() {
+    use std::process::Command;
+    println!("cargo:rerun-if-changed=cotes.rc");
+    println!("cargo:rerun-if-changed=assets/Cotes.ico");
+    let msvc = env::var("CARGO_CFG_TARGET_ENV").unwrap() == "msvc";
+    let output = PathBuf::from(env::var_os("OUT_DIR").unwrap()).join(if msvc {
+        "cotes.res"
+    } else {
+        "cotes.o"
+    });
+    let status = if msvc {
+        Command::new("rc.exe")
+            .args(["/nologo", "/fo"])
+            .arg(&output)
+            .arg("cotes.rc")
+            .status()
+    } else {
+        let tool = if cfg!(windows) {
+            "windres"
+        } else {
+            "x86_64-w64-mingw32-windres"
+        };
+        Command::new(tool)
+            .args(["-O", "coff", "cotes.rc"])
+            .arg(&output)
+            .status()
+    }
+    .expect("Install the Windows resource compiler");
+    assert!(status.success(), "Windows icon compilation failed");
+    println!("cargo:rustc-link-arg={}", output.display());
 }

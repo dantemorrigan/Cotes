@@ -298,7 +298,11 @@ pub fn login(client: Client, path: &Path, owner: Option<&str>) -> Result<Profile
     atomic(path, &protect(&mut serde_json::to_vec(&session)?, true)?)?;
     Ok(session.profile())
 }
-pub fn sync(path: &Path, book: &mut Book) -> Result<()> {
+pub fn sync(
+    path: &Path,
+    book: &mut Book,
+    progress: impl FnMut(usize, usize, Vec<Note>),
+) -> Result<()> {
     let s = read_session(path).map_err(|_| Reconnect)?;
     ensure!(book.owner.as_ref() == Some(&s.email), "Войдите снова");
     let response = http()
@@ -324,7 +328,7 @@ pub fn sync(path: &Path, book: &mut Book) -> Result<()> {
             e => e.into(),
         })?;
     let drive = Google::new(&response.into_json()?)?;
-    reconcile(book, &drive)
+    run_sync(book, &drive, progress)
 }
 
 impl Drive for Google {
@@ -339,6 +343,7 @@ impl Drive for Google {
         #[derive(Deserialize)]
         #[serde(rename_all = "camelCase")]
         struct Page {
+            #[serde(default)]
             files: Vec<File>,
             next_page_token: Option<String>,
             incomplete_search: Option<bool>,
@@ -357,7 +362,9 @@ impl Drive for Google {
             if let Some(p) = next {
                 req = req.query("pageToken", &p)
             }
-            let page: Page = serde_json::from_reader(req.call()?.into_reader())?;
+            let page: Page = serde_json::from_reader(BufReader::new(
+                req.call().map_err(drive_error)?.into_reader(),
+            ))?;
             ensure!(
                 page.incomplete_search != Some(true),
                 "Drive вернул неполный список"
@@ -382,18 +389,47 @@ impl Drive for Google {
                     },
                 );
             }
-            next = page.next_page_token;
+            next = page.next_page_token.filter(|v| !v.is_empty());
             if next.is_none() {
                 break;
             }
         }
         Ok(out)
     }
+    fn read_batch(&self, files: &[&Remote]) -> Vec<Result<Note>> {
+        std::thread::scope(|scope| {
+            let jobs: Vec<_> = files
+                .iter()
+                .map(|r| scope.spawn(move || self.read(r)))
+                .collect();
+            jobs.into_iter()
+                .map(|job| {
+                    job.join()
+                        .unwrap_or_else(|_| Err(anyhow::anyhow!("Загрузка прервана")))
+                })
+                .collect()
+        })
+    }
     fn read(&self, r: &Remote) -> Result<Note> {
         let resp = self
             .request("GET", &format!("{API}/files/{}?alt=media", r.file))
-            .call()?;
-        Ok(serde_json::from_reader(resp.into_reader())?)
+            .call()
+            .map_err(drive_error)?;
+        let mut data: Value = serde_json::from_reader(BufReader::new(resp.into_reader()))?;
+        // Android uses the filename and Drive properties for legacy notes.
+        let obj = data
+            .as_object_mut()
+            .context("Некорректный формат заметки")?;
+        obj.insert("changed".into(), json!(r.changed));
+        obj.entry("updated").or_insert(json!(r.changed));
+        let updated = obj["updated"].clone();
+        obj.entry("created").or_insert(updated);
+        obj.entry("title").or_insert(json!(""));
+        obj.entry("content").or_insert(json!(""));
+        obj.entry("pinned").or_insert(json!(false));
+        // SyncManager on Android derives the ID from the Drive filename.
+        obj.insert("id".into(), json!(""));
+        Ok(serde_json::from_value(data)?)
     }
     fn write(&self, key: &str, t: i64, n: Option<&Note>, existing: Option<&Remote>) -> Result<()> {
         let mut meta = json!({"appProperties":{"changed":t.to_string()}});
@@ -443,10 +479,36 @@ impl Drive for Google {
                 "Content-Type",
                 &format!("multipart/related; boundary={boundary}"),
             )
-            .send_bytes(data.as_bytes())?;
+            .send_bytes(data.as_bytes())
+            .map_err(drive_error)?;
         if response.status() >= 300 {
             bail!("Drive не подтвердил запись")
         }
         Ok(())
+    }
+}
+
+fn drive_error(err: ureq::Error) -> anyhow::Error {
+    match err {
+        ureq::Error::Status(status, response) => {
+            let reason = response
+                .into_json::<Value>()
+                .ok()
+                .and_then(|v| {
+                    v["error"]["errors"][0]["reason"]
+                        .as_str()
+                        .map(str::to_owned)
+                })
+                .unwrap_or_default();
+            let hint = match status {
+                401 => "Войдите в Google повторно",
+                403 => "Проверьте разрешение Cotes на доступ к Google Drive",
+                404 | 412 => "Файл изменился, повторите синхронизацию",
+                429 | 500..=599 => "Google Drive временно недоступен",
+                _ => "Запрос к Google Drive отклонён",
+            };
+            anyhow::anyhow!("{hint} (HTTP {status} {reason})")
+        }
+        ureq::Error::Transport(t) => anyhow::anyhow!("Ошибка сети Google Drive: {:?}", t.kind()),
     }
 }

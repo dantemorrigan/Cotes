@@ -87,14 +87,11 @@ impl App {
         let (head, _) = ui.allocate_exact_size(vec2(ui.available_width(), 55.), Sense::hover());
         let center = head.left_center() + vec2(18., 0.);
         if let Some(logo) = &self.logo {
-            ui.painter().image(
-                logo.id(),
-                Rect::from_center_size(center, Vec2::splat(40.)),
-                Rect::from_min_max(Pos2::ZERO, pos2(1., 1.)),
-                c.ink,
-            );
+            egui::Image::new((logo.id(), Vec2::splat(36.)))
+                .corner_radius(7.)
+                .paint_at(ui, Rect::from_center_size(center, Vec2::splat(36.)));
         }
-        caption(ui, center + vec2(22., 0.), "Cotes", bold(22.), c.ink, 130.);
+        caption(ui, center + vec2(27., 0.), "Cotes", bold(22.), c.ink, 130.);
         ui.add_space(8.);
         if primary(ui, c, ui.available_width()) {
             self.new_note()
@@ -176,6 +173,7 @@ impl App {
                 None,
                 false,
             ) {
+                self.page = Page::Appearance;
                 self.settings = true
             }
             if entry(
@@ -190,6 +188,7 @@ impl App {
                 None,
                 false,
             ) {
+                self.page = Page::Account;
                 self.settings = true
             }
             ui.add_space(5.);

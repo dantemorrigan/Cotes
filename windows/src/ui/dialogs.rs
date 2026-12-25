@@ -1,0 +1,568 @@
+use super::*;
+
+#[derive(Clone, Copy, PartialEq, Default)]
+pub(super) enum Page {
+    #[default]
+    Appearance,
+    Account,
+    Files,
+}
+
+fn dialog(ctx: &Context, id: &str, c: Colors, open: bool) -> Option<Modal> {
+    let key = Id::new(id);
+    let t = ctx.animate_bool_with_time_and_easing(
+        key.with("appear"),
+        open,
+        ctx.style().animation_time,
+        ease,
+    );
+    if !open {
+        return None;
+    }
+    let frame = Frame::NONE
+        .fill(c.paper)
+        .stroke(Stroke::new(1., c.line))
+        .inner_margin(24)
+        .corner_radius(15)
+        .shadow(Shadow {
+            offset: [0, 12],
+            blur: 38,
+            spread: 2,
+            color: Color32::from_black_alpha(53),
+        });
+    Some(
+        Modal::new(key)
+            .area(Modal::default_area(key).anchor(Align2::CENTER_CENTER, vec2(0., 14. * (1. - t))))
+            .backdrop_color(Color32::from_black_alpha((123. * t) as u8))
+            .frame(frame),
+    )
+}
+
+fn action(ui: &mut Ui, c: Colors, label: &str, width: f32, fill: Option<Color32>) -> bool {
+    let (rect, r) = ui.allocate_exact_size(vec2(width, 37.), Sense::click());
+    let ink = match fill {
+        None => c.ink,
+        Some(color) if color == c.accent => c.on_accent,
+        _ => Color32::WHITE,
+    };
+    let t = hover(ui, &r);
+    let bg = match fill {
+        Some(color) => mix(color, ink, t * 0.12),
+        None => mix(c.paper, c.hover, t),
+    };
+    ui.painter().rect(
+        rect,
+        7.,
+        bg,
+        Stroke::new(1., fill.unwrap_or(c.line)),
+        StrokeKind::Inside,
+    );
+    ui.painter()
+        .text(rect.center(), Align2::CENTER_CENTER, label, bold(13.), ink);
+    r.on_hover_cursor(CursorIcon::PointingHand).clicked()
+}
+
+fn file_row(ui: &mut Ui, c: Colors, mark: &str, title: &str, hint: &str) -> bool {
+    let (rect, r) = ui.allocate_exact_size(vec2(ui.available_width(), 63.), Sense::click());
+    let t = hover(ui, &r);
+    ui.painter().rect(
+        rect,
+        9.,
+        mix(c.list, c.tint, t),
+        Stroke::new(1., c.line),
+        StrokeKind::Inside,
+    );
+    let start = rect.left_center();
+    icon(ui, start + vec2(26., 0.), mark, 22., c.accent);
+    caption(
+        ui,
+        start + vec2(52., -10.),
+        title,
+        bold(14.),
+        c.ink,
+        rect.width() - 95.,
+    );
+    caption(
+        ui,
+        start + vec2(52., 11.),
+        hint,
+        FontId::proportional(12.5),
+        c.muted,
+        rect.width() - 95.,
+    );
+    ui.painter().text(
+        rect.right_center() - vec2(23. - t * 3., 0.),
+        Align2::CENTER_CENTER,
+        "›",
+        FontId::proportional(22.),
+        c.muted,
+    );
+    r.on_hover_cursor(CursorIcon::PointingHand).clicked()
+}
+
+fn theme_tile(ui: &mut Ui, c: Colors, width: f32, pref: ThemePreference, title: &str) {
+    let (rect, r) = ui.allocate_exact_size(vec2(width, 114.), Sense::click());
+    let selected = ui.ctx().options(|o| o.theme_preference == pref);
+    let t = ui.ctx().animate_bool(r.id.with("selected"), selected);
+    let edge = mix(mix(c.line, c.muted, hover(ui, &r) * 0.45), c.accent, t);
+    ui.painter().rect(
+        rect,
+        9.,
+        mix(c.list, c.tint, t),
+        Stroke::new(1. + t, edge),
+        StrokeKind::Inside,
+    );
+    let screen = rect.shrink2(vec2(10., 10.)).with_max_y(rect.bottom() - 39.);
+    for dark in [false, true] {
+        if (pref == ThemePreference::Dark && !dark) || (pref == ThemePreference::Light && dark) {
+            continue;
+        }
+        let clip = match (pref, dark) {
+            (ThemePreference::System, false) => screen.with_max_x(screen.center().x),
+            (ThemePreference::System, true) => screen.with_min_x(screen.center().x),
+            _ => screen,
+        };
+        let p = ui.painter_at(clip);
+        let pal = Colors::new(dark);
+        p.rect_filled(screen, 5., pal.paper);
+        let rail = screen.with_max_x(screen.left() + screen.width() * 0.29);
+        p.rect_filled(
+            rail,
+            CornerRadius {
+                nw: 5,
+                sw: 5,
+                ..Default::default()
+            },
+            pal.rail,
+        );
+        p.rect_filled(
+            Rect::from_min_size(rail.min + vec2(5., 8.), vec2(rail.width() - 10., 7.)),
+            2.,
+            pal.accent,
+        );
+        for i in 0..3 {
+            p.rect_filled(
+                Rect::from_min_size(
+                    rail.min + vec2(6., 22. + 9. * i as f32),
+                    vec2(rail.width() - 15., 3.),
+                ),
+                2.,
+                pal.faint.gamma_multiply(0.4),
+            );
+        }
+        for (i, w) in [0.37, 0.53, 0.44, 0.5].into_iter().enumerate() {
+            let y = if i == 0 { 10. } else { 19. + i as f32 * 8. };
+            p.rect_filled(
+                Rect::from_min_size(
+                    pos2(rail.right() + 10., screen.top() + y),
+                    vec2(screen.width() * w, if i == 0 { 6. } else { 3. }),
+                ),
+                2.,
+                if i == 0 {
+                    pal.ink
+                } else {
+                    pal.faint.gamma_multiply(0.5)
+                },
+            );
+        }
+        p.rect_stroke(screen, 5., Stroke::new(1., pal.line), StrokeKind::Inside);
+    }
+    let text = rect.left_bottom() + vec2(12., -20.);
+    caption(
+        ui,
+        text,
+        title,
+        bold(13.),
+        if selected { c.accent } else { c.ink },
+        width - 36.,
+    );
+    if t > 0. {
+        let pos = rect.right_bottom() - vec2(20., 20.);
+        ui.painter().circle_filled(pos, 9. * t, c.accent);
+        icon(ui, pos, ic::CHECKMARK, 14., c.on_accent.gamma_multiply(t));
+    }
+    if r.on_hover_cursor(CursorIcon::PointingHand).clicked() {
+        ui.ctx().set_theme(pref)
+    }
+}
+
+impl App {
+    pub(super) fn delete_dialog(&mut self, ctx: &Context, c: Colors) -> bool {
+        let Some(modal) = dialog(ctx, "delete", c, self.confirm) else {
+            return false;
+        };
+        let mut remove = false;
+        let result = modal.show(ctx, |ui| {
+            ui.set_width(382.);
+            let danger = rgb(0xc63243);
+            let (head, _) = ui.allocate_exact_size(vec2(382., 44.), Sense::hover());
+            let at = head.left_center() + vec2(21., 0.);
+            ui.painter().rect_filled(
+                Rect::from_center_size(at, Vec2::splat(42.)),
+                11.,
+                mix(c.paper, danger, 0.14),
+            );
+            icon(
+                ui,
+                at,
+                ic::DELETE,
+                24.,
+                if ui.visuals().dark_mode {
+                    rgb(0xff8592)
+                } else {
+                    danger
+                },
+            );
+            caption(
+                ui,
+                at + vec2(36., 0.),
+                "Удалить заметку?",
+                bold(21.),
+                c.ink,
+                305.,
+            );
+            ui.add_space(9.);
+            if let Some(note) = self.book.notes.get(&self.active) {
+                let (r, _) = ui.allocate_exact_size(vec2(382., 24.), Sense::hover());
+                caption(ui, r.left_center(), note.label(), bold(15.), c.ink, 375.);
+            }
+            let hint = if self.online {
+                "Заметка удалится на всех устройствах. Удаление можно отменить."
+            } else {
+                "Удаление можно отменить в нижней панели."
+            };
+            ui.label(RichText::new(hint).size(14.).color(c.muted));
+            ui.add_space(18.);
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                remove = action(ui, c, "Удалить", 112., Some(danger));
+                if action(ui, c, "Отмена", 104., None) {
+                    self.confirm = false
+                }
+            });
+        });
+        if result.should_close() {
+            self.confirm = false
+        }
+        remove
+    }
+    fn appearance(&mut self, ui: &mut Ui, c: Colors) {
+        ui.label(
+            RichText::new("Тема приложения")
+                .font(bold(16.))
+                .color(c.ink),
+        );
+        ui.add_space(4.);
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 12.;
+            let width = (ui.available_width() - 24.) / 3.;
+            for (pref, name) in [
+                (ThemePreference::System, "Системная"),
+                (ThemePreference::Light, "Светлая"),
+                (ThemePreference::Dark, "Тёмная"),
+            ] {
+                theme_tile(ui, c, width, pref, name)
+            }
+        });
+        ui.add_space(8.);
+        let (rect, r) = ui.allocate_exact_size(vec2(ui.available_width(), 66.), Sense::click());
+        let hover_t = hover(ui, &r);
+        ui.painter().rect(
+            rect,
+            9.,
+            mix(c.list, c.hover, hover_t),
+            Stroke::new(1., c.line),
+            StrokeKind::Inside,
+        );
+        caption(
+            ui,
+            rect.left_center() + vec2(15., -10.),
+            "Плавные анимации",
+            bold(14.),
+            c.ink,
+            320.,
+        );
+        caption(
+            ui,
+            rect.left_center() + vec2(15., 11.),
+            "Переходы между заметками и панелями",
+            FontId::proportional(13.),
+            c.muted,
+            380.,
+        );
+        if r.clone()
+            .on_hover_cursor(CursorIcon::PointingHand)
+            .clicked()
+        {
+            self.motion = !self.motion
+        }
+        let t = ui
+            .ctx()
+            .animate_bool_with_time(r.id.with("toggle"), self.motion, 0.15);
+        let mid = rect.right_center() - vec2(39., 0.);
+        ui.painter().rect_filled(
+            Rect::from_center_size(mid, vec2(42., 23.)),
+            12.,
+            mix(c.faint, c.accent, t),
+        );
+        ui.painter().circle_filled(
+            mid + vec2(lerp(-9.5..=9.5, t), 0.),
+            8.,
+            mix(Color32::WHITE, c.on_accent, t),
+        );
+    }
+    pub(super) fn settings_dialog(&mut self, ctx: &Context, c: Colors) {
+        let Some(modal) = dialog(ctx, "settings", c, self.settings) else {
+            self.confirm_merge = false;
+            return;
+        };
+        let old = (ctx.options(|o| o.theme_preference), self.motion);
+        let result = modal.show(ctx, |ui| {
+            ui.set_width(540.);
+            ui.visuals_mut().override_text_color = Some(c.ink);
+            ui.horizontal(|ui| {
+                ui.label(RichText::new("Настройки").font(bold(24.)).color(c.ink));
+                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                    if tool(ui, c, ic::DISMISS, "Закрыть", false) {
+                        self.settings = false
+                    }
+                });
+            });
+            ui.add_space(11.);
+            let (tabs, _) = ui.allocate_exact_size(vec2(540., 43.), Sense::hover());
+            ui.painter()
+                .hline(tabs.x_range(), tabs.bottom(), Stroke::new(1., c.line));
+            for (i, (page, label)) in [
+                (Page::Appearance, "Оформление"),
+                (Page::Account, "Google Drive"),
+                (Page::Files, "Файлы"),
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                let cell =
+                    Rect::from_min_size(tabs.min + vec2(i as f32 * 180., 0.), vec2(180., 40.));
+                let r = ui
+                    .interact(cell, Id::new(("settings-tab", i)), Sense::click())
+                    .on_hover_cursor(CursorIcon::PointingHand);
+                if r.clicked() && self.page != page {
+                    self.page = page;
+                    self.confirm_merge = false;
+                    self.switched = Instant::now();
+                }
+                let t = hover(ui, &r);
+                ui.painter()
+                    .rect_filled(cell, 7., c.hover.gamma_multiply(t));
+                let ink = if self.page == page { c.accent } else { c.muted };
+                let at = cell.left_center() + vec2(16., 0.);
+                match page {
+                    Page::Account => google_icon(ui, at, self.google_mark.id()),
+                    Page::Files => icon(ui, at, ic::DOCUMENT_TEXT, 19., ink),
+                    Page::Appearance => {
+                        let disc = Rect::from_center_size(at, Vec2::splat(16.));
+                        ui.painter().circle_stroke(at, 7.5, Stroke::new(1.5, ink));
+                        ui.painter()
+                            .with_clip_rect(Rect::from_min_max(
+                                disc.center_top(),
+                                disc.right_bottom(),
+                            ))
+                            .circle_filled(at, 7.5, ink);
+                    }
+                }
+                caption(ui, at + vec2(19., 0.), label, bold(14.), ink, 140.);
+            }
+            let offset = ctx.animate_value_with_time(
+                Id::new("settings-underline"),
+                self.page as u8 as f32,
+                ctx.style().animation_time.max(0.001),
+            );
+            ui.painter().rect_filled(
+                Rect::from_min_size(
+                    tabs.left_bottom() + vec2(180. * offset, -2.),
+                    vec2(165., 3.),
+                ),
+                2.,
+                c.accent,
+            );
+            let t = if self.motion {
+                ease((self.switched.elapsed().as_secs_f32() / 0.18).min(1.))
+            } else {
+                1.
+            };
+            if t < 1. {
+                ctx.request_repaint()
+            }
+            ui.add_space(11.);
+            ui.allocate_ui_with_layout(vec2(540., 248.), Layout::top_down(Align::Min), |ui| {
+                ui.set_opacity(0.25 + 0.75 * t);
+                ui.add_space((1. - t) * 7.);
+                match self.page {
+                    Page::Appearance => self.appearance(ui, c),
+                    Page::Files => self.files(ui, c),
+                    Page::Account => self.account(ui, ctx, c),
+                }
+            });
+        });
+        let theme = ctx.options(|o| o.theme_preference);
+        if old != (theme, self.motion) {
+            let theme = match theme {
+                ThemePreference::Dark => "dark",
+                ThemePreference::Light => "light",
+                ThemePreference::System => "system",
+            };
+            if let Err(e) = atomic(
+                &self.path.with_file_name("appearance.json"),
+                &serde_json::to_vec(&(theme, self.motion)).unwrap(),
+            ) {
+                self.status = e.to_string()
+            }
+        }
+        if result.should_close() {
+            self.settings = false
+        }
+    }
+}
+impl App {
+    fn files(&mut self, ui: &mut Ui, c: Colors) {
+        ui.spacing_mut().item_spacing.y = 10.;
+        if file_row(
+            ui,
+            c,
+            ic::ADD,
+            "Импортировать заметки",
+            "Копия Cotes, Markdown или текстовый файл",
+        ) {
+            self.import();
+        }
+        if file_row(
+            ui,
+            c,
+            ic::DOCUMENT_TEXT,
+            "Создать резервную копию",
+            "Все заметки в одном файле JSON",
+        ) {
+            if let Some(p) = rfd::FileDialog::new()
+                .set_file_name("Cotes-backup.json")
+                .save_file()
+            {
+                self.status = match self.book.backup().and_then(|data| atomic(&p, &data)) {
+                    Ok(()) => "Копия сохранена".into(),
+                    Err(e) => e.to_string(),
+                };
+            }
+        }
+        if let Some(n) = self.book.notes.get(&self.active) {
+            if file_row(
+                ui,
+                c,
+                ic::COMPOSE,
+                "Экспортировать заметку",
+                "Открытая заметка в формате Markdown",
+            ) {
+                if let Some(p) = rfd::FileDialog::new().set_file_name("Cotes.md").save_file() {
+                    let text = if n.title.is_empty() {
+                        n.content.clone()
+                    } else {
+                        format!("# {}\n\n{}", n.title, n.content)
+                    };
+                    if let Err(e) = atomic(&p, text.as_bytes()) {
+                        self.status = e.to_string()
+                    }
+                }
+            }
+        }
+        if !self.status.is_empty() {
+            ui.label(RichText::new(&self.status).size(12.).color(c.muted));
+        }
+    }
+    fn account(&mut self, ui: &mut Ui, ctx: &Context, c: Colors) {
+        const SIGN_IN_HINT: &str = "Войдите в тот же аккаунт, что и на телефоне. Cotes использует только свою папку на Google Drive.";
+        const MERGE_HINT: &str = "После входа локальные заметки объединятся с записями в Google Drive. Правки с ПК станут доступны на телефоне.";
+        let busy = self.worker.is_some();
+        Frame::NONE
+            .fill(c.list)
+            .inner_margin(16)
+            .corner_radius(10)
+            .stroke(Stroke::new(1., c.line))
+            .show(ui, |ui| {
+                ui.set_width(506.);
+                if !self.online {
+                    ui.label(
+                        RichText::new("Синхронизация заметок")
+                            .font(bold(16.))
+                            .color(c.ink),
+                    );
+                    ui.label(RichText::new(SIGN_IN_HINT).size(14.).color(c.muted));
+                    ui.add_space(7.);
+                }
+                ui.add_enabled_ui(!busy, |ui| {
+                    if self.online {
+                        ui.horizontal(|ui| {
+                            if let Some(photo) = &self.avatar {
+                                ui.add(
+                                    egui::Image::new((photo.id(), Vec2::splat(40.)))
+                                        .corner_radius(20),
+                                );
+                            }
+                            ui.vertical(|ui| {
+                                if !self.display_name.is_empty() {
+                                    ui.strong(&self.display_name);
+                                }
+                                ui.label(self.book.owner.as_deref().unwrap_or_default());
+                            });
+                        });
+                        ui.add_space(6.);
+                        ui.horizontal(|ui| {
+                            if action(ui, c, "Синхронизировать", 177., Some(c.accent))
+                            {
+                                self.start(ctx, None)
+                            }
+                            if action(ui, c, "Выйти", 95., None) {
+                                self.sign_out()
+                            }
+                        });
+                    } else if self.confirm_merge {
+                        ui.label(MERGE_HINT);
+                        ui.horizontal(|ui| {
+                            if action(ui, c, "Продолжить вход", 170., Some(c.accent))
+                            {
+                                self.confirm_merge = false;
+                                self.begin_login(ctx);
+                            }
+                            if action(ui, c, "Отмена", 92., None) {
+                                self.confirm_merge = false;
+                            }
+                        });
+                    } else if self
+                        .sign_in_button(ui)
+                        .on_hover_text("После входа заметки объединятся с Google Drive.")
+                        .clicked()
+                    {
+                        if self.book.notes.values().any(|n| !n.blank())
+                            || !self.book.deleted.is_empty()
+                        {
+                            self.confirm_merge = true;
+                        } else {
+                            self.begin_login(ctx);
+                        }
+                    }
+                });
+            });
+        ui.add_space(6.);
+        if let Some((done, total)) = self.progress.filter(|_| busy) {
+            ui.add(
+                ProgressBar::new(done as f32 / total as f32)
+                    .desired_height(6.)
+                    .fill(c.accent),
+            );
+        }
+        ui.label(
+            RichText::new(if self.status.is_empty() {
+                "Заметки сохраняются на этом компьютере."
+            } else {
+                &self.status
+            })
+            .size(13.)
+            .color(c.muted),
+        );
+    }
+}

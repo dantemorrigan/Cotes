@@ -1,3 +1,5 @@
+mod dialogs;
+use dialogs::Page;
 mod editor;
 mod fluent;
 mod icons;
@@ -39,6 +41,8 @@ pub fn run() -> Result<()> {
         google_mark,
         logo: None,
         settings: false,
+        page: Page::Appearance,
+        switched: Instant::now(),
         confirm_merge: false,
         drawer: false,
         scope: String::new(),
@@ -63,6 +67,7 @@ pub fn run() -> Result<()> {
         save_at: None,
         sync_at: Instant::now(),
         worker: None,
+        progress: None,
         focus: false,
         confirm: false,
     };
@@ -76,14 +81,8 @@ pub fn run() -> Result<()> {
     let icon = eframe::icon_data::from_png_bytes(include_bytes!(
         "../../fastlane/metadata/android/ru-RU/images/icon.png"
     ))?;
-    let mask = ColorImage::from_rgba_unmultiplied(
-        [icon.width as usize, icon.height as usize],
-        &icon
-            .rgba
-            .chunks_exact(4)
-            .flat_map(|rgba| [255, 255, 255, 255 - rgba[0]])
-            .collect::<Vec<_>>(),
-    );
+    let logo =
+        ColorImage::from_rgba_unmultiplied([icon.width as usize, icon.height as usize], &icon.rgba);
     let options = eframe::NativeOptions {
         viewport: ViewportBuilder::default()
             .with_icon(icon)
@@ -124,8 +123,11 @@ pub fn run() -> Result<()> {
             }
             app.logo = Some(
                 cc.egui_ctx
-                    .load_texture("Cotes", mask, TextureOptions::LINEAR),
+                    .load_texture("Cotes", logo, TextureOptions::LINEAR),
             );
+            if !crate::tray::attach(cc) {
+                app.status = "Не удалось добавить значок в область уведомлений".into();
+            }
             Ok(Box::new(app))
         }),
     )
@@ -133,6 +135,7 @@ pub fn run() -> Result<()> {
 }
 
 enum Event {
+    Progress(usize, usize, Vec<Note>),
     Login(Result<google::Profile>),
     Sync(Book, Book, Result<()>),
 }
@@ -140,6 +143,8 @@ struct App {
     google_mark: TextureHandle,
     logo: Option<TextureHandle>,
     settings: bool,
+    page: Page,
+    switched: Instant,
     confirm_merge: bool,
     drawer: bool,
     scope: String,
@@ -164,6 +169,7 @@ struct App {
     save_at: Option<Instant>,
     sync_at: Instant,
     worker: Option<Receiver<Event>>,
+    progress: Option<(usize, usize)>,
     focus: bool,
     confirm: bool,
 }
@@ -275,13 +281,14 @@ impl App {
         }
         let (tx, rx) = mpsc::channel();
         self.worker = Some(rx);
+        self.progress = None;
         let token = self.token.clone();
         let start = self.book.clone();
         let ctx = ctx.clone();
         self.status = if config.is_some() {
             "Войдите в браузере…"
         } else {
-            "Синхронизация…"
+            "Получение списка Google Drive…"
         }
         .into();
         std::thread::spawn(move || {
@@ -289,7 +296,10 @@ impl App {
                 Event::Login(google::login(client, &token, start.owner.as_deref()))
             } else {
                 let mut end = start.clone();
-                let result = google::sync(&token, &mut end);
+                let result = google::sync(&token, &mut end, |done, total, notes| {
+                    let _ = tx.send(Event::Progress(done, total, notes));
+                    ctx.request_repaint();
+                });
                 Event::Sync(start, end, result)
             };
             let _ = tx.send(event);
@@ -298,15 +308,41 @@ impl App {
     }
     fn tick(&mut self, ctx: &Context) {
         let now = Instant::now();
-        let result = self.worker.as_ref().map(|rx| rx.try_recv());
-        if matches!(result, Some(Err(mpsc::TryRecvError::Disconnected))) {
-            self.worker = None;
-            self.status = "Обмен прерван".into();
-            self.sync_at = now + Duration::from_secs(60);
-        }
-        if let Some(Ok(event)) = result {
-            self.worker = None;
+        while let Some(result) = self.worker.as_ref().map(|rx| rx.try_recv()) {
+            let event = match result {
+                Ok(e) => e,
+                Err(mpsc::TryRecvError::Empty) => break,
+                Err(mpsc::TryRecvError::Disconnected) => {
+                    self.worker = None;
+                    self.status = "Обмен прерван".into();
+                    self.sync_at = now + Duration::from_secs(60);
+                    break;
+                }
+            };
+            if !matches!(event, Event::Progress(..)) {
+                self.worker = None;
+            }
             match event {
+                Event::Progress(done, total, notes) => {
+                    if total > 0 {
+                        self.progress = Some((done, total));
+                        self.status = format!(
+                            "Синхронизация · {}%   ({done} из {total})",
+                            done * 100 / total
+                        );
+                    }
+                    if !notes.is_empty() {
+                        for note in notes {
+                            if self.book.time(&note.id).is_none() {
+                                self.tags.insert(note.id.clone(), navigation::tags(&note));
+                                self.book.base.insert(note.id.clone(), note.changed);
+                                self.book.add(note);
+                            }
+                        }
+                        self.refresh();
+                        self.save_at.get_or_insert(now + Duration::from_millis(600));
+                    }
+                }
                 Event::Login(Ok(profile)) => {
                     // A deletion made before the first sign-in must never delete a phone note.
                     if self.book.owner.is_none() {
@@ -320,14 +356,20 @@ impl App {
                 Event::Login(Err(e)) => self.status = format!("Вход: {e}"),
                 Event::Sync(start, end, result) => {
                     let pending =
-                        start.notes != self.book.notes || start.deleted != self.book.deleted;
+                        self.book.notes.iter().any(|(k, n)| {
+                            start.notes.get(k) != Some(n) && end.notes.get(k) != Some(n)
+                        }) || start.deleted != self.book.deleted;
                     self.book.apply(&start, end);
                     self.reindex();
                     self.refresh();
                     self.status = match result {
+                        Ok(()) if self.book.notes.is_empty() => {
+                            "В папке Cotes на Google Drive нет заметок. Проверьте аккаунт.".into()
+                        }
                         Ok(()) => format!(
-                            "Синхронизировано в {}",
-                            chrono::Local::now().format("%H:%M")
+                            "100% · Синхронизировано в {} · Заметок: {}",
+                            chrono::Local::now().format("%H:%M"),
+                            self.book.notes.len()
                         ),
                         Err(e) if e.is::<google::Reconnect>() => {
                             self.online = false;
@@ -335,7 +377,7 @@ impl App {
                             self.display_name.clear();
                             e.to_string()
                         }
-                        Err(e) => format!("Ошибка обмена: {e}"),
+                        Err(e) => format!("Ошибка обмена: {e:#}"),
                     };
                     self.sync_at = now + Duration::from_secs(if pending { 3 } else { 60 });
                     self.flush();
@@ -347,6 +389,9 @@ impl App {
         }
         if self.online && self.worker.is_none() && self.save_at.is_none() && now >= self.sync_at {
             self.start(ctx, None)
+        }
+        if self.worker.is_some() {
+            ctx.request_repaint_after(Duration::from_millis(250));
         }
         if let Some(t) = self.save_at {
             ctx.request_repaint_after(t.saturating_duration_since(now))
@@ -386,57 +431,15 @@ impl App {
         );
         response.on_hover_cursor(CursorIcon::PointingHand)
     }
-    fn account(&mut self, ui: &mut Ui, ctx: &Context) {
-        if self.online {
-            ui.horizontal(|ui| {
-                if let Some(photo) = &self.avatar {
-                    ui.add(egui::Image::new((photo.id(), Vec2::splat(40.))).corner_radius(20));
-                }
-                ui.vertical(|ui| {
-                    if !self.display_name.is_empty() {
-                        ui.strong(&self.display_name);
-                    }
-                    ui.label(self.book.owner.as_deref().unwrap_or_default());
-                });
-            });
-            if ui.button("Обновить").clicked() {
-                self.start(ctx, None)
+    fn sign_out(&mut self) {
+        match fs::remove_file(&self.token) {
+            Ok(()) => {
+                self.online = false;
+                self.avatar = None;
+                self.display_name.clear();
+                self.status = "Локальные заметки сохранены".into();
             }
-            if self.worker.is_none() && ui.button("Выйти").clicked() {
-                match fs::remove_file(&self.token) {
-                    Ok(()) => {
-                        self.online = false;
-                        self.avatar = None;
-                        self.display_name.clear();
-                        self.status = "Локальные заметки сохранены".into()
-                    }
-                    Err(e) => self.status = e.to_string(),
-                }
-            }
-        } else if self.confirm_merge {
-            ui.label("После входа локальные заметки объединятся с записями в Google Drive. Правки с ПК станут доступны на телефоне.");
-            ui.horizontal(|ui| {
-                if ui.button("Продолжить вход").clicked() {
-                    self.confirm_merge = false;
-                    self.begin_login(ctx);
-                }
-                if ui.button("Отмена").clicked() {
-                    self.confirm_merge = false;
-                }
-            });
-        } else if self
-            .sign_in_button(ui)
-            .on_hover_text("После входа заметки объединятся с Google Drive.")
-            .clicked()
-        {
-            if self.book.notes.values().any(|n| !n.blank()) || !self.book.deleted.is_empty() {
-                self.confirm_merge = true;
-            } else {
-                self.begin_login(ctx);
-            }
-        }
-        if !self.status.is_empty() {
-            ui.small(&self.status);
+            Err(e) => self.status = e.to_string(),
         }
     }
     fn begin_login(&mut self, ctx: &Context) {
@@ -481,36 +484,6 @@ impl App {
             };
         }
     }
-    fn files(&mut self, ui: &mut Ui) {
-        if ui.button("Импорт Cotes, MD, TXT").clicked() {
-            self.import();
-        }
-        if ui.button("Создать копию JSON").clicked() {
-            if let Some(p) = rfd::FileDialog::new()
-                .set_file_name("Cotes-backup.json")
-                .save_file()
-            {
-                self.status = match self.book.backup().and_then(|data| atomic(&p, &data)) {
-                    Ok(()) => "Копия сохранена".into(),
-                    Err(e) => e.to_string(),
-                };
-            }
-        }
-        if let Some(n) = self.book.notes.get(&self.active) {
-            if ui.button("Экспорт заметки .md").clicked() {
-                if let Some(p) = rfd::FileDialog::new().set_file_name("Cotes.md").save_file() {
-                    let text = if n.title.is_empty() {
-                        n.content.clone()
-                    } else {
-                        format!("# {}\n\n{}", n.title, n.content)
-                    };
-                    if let Err(e) = atomic(&p, text.as_bytes()) {
-                        self.status = e.to_string()
-                    }
-                }
-            }
-        }
-    }
     fn view(&mut self, ctx: &Context) {
         let c = Colors::new(ctx.style().visuals.dark_mode);
         let compact = ctx.screen_rect().width() < 1000.;
@@ -539,7 +512,14 @@ impl App {
             .show(ctx, |ui| {
                 ui.horizontal(|ui| {
                     ui.spacing_mut().interact_size.y = 22.;
-                    if self.worker.is_some() {
+                    if let Some((done, total)) = self.progress.filter(|_| self.worker.is_some()) {
+                        ui.add(
+                            ProgressBar::new(done as f32 / total as f32)
+                                .desired_width(84.)
+                                .desired_height(5.)
+                                .fill(c.accent),
+                        );
+                    } else if self.worker.is_some() {
                         ui.spinner();
                     } else {
                         ui.label(
@@ -554,7 +534,7 @@ impl App {
                     }
                     let status = if self.status.starts_with("Ошибка записи") {
                         &self.status
-                    } else if self.save_at.is_some() {
+                    } else if self.save_at.is_some() && self.worker.is_none() {
                         "Сохранение…"
                     } else if self.status.is_empty() {
                         "Сохранено на устройстве"
@@ -580,6 +560,7 @@ impl App {
                                 .link(RichText::new("Настройки").size(12.).color(c.muted))
                                 .clicked()
                         {
+                            self.page = Page::Appearance;
                             self.settings = true
                         }
                         if self.undo.is_some()
@@ -633,70 +614,7 @@ impl App {
                 self.drawer = false
             }
         }
-        if !self.settings {
-            self.confirm_merge = false;
-        }
-        if self.settings {
-            let old = (ctx.options(|o| o.theme_preference), self.motion);
-            let modal = Modal::new(Id::new("settings"))
-                .frame(Frame::NONE.fill(c.paper).inner_margin(24).corner_radius(12))
-                .show(ctx, |ui| {
-                    ui.set_width(410.);
-                    ui.horizontal(|ui| {
-                        ui.heading("Настройки");
-                        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                            if tool(ui, c, ic::DISMISS, "Закрыть", false) {
-                                self.settings = false
-                            }
-                        });
-                    });
-                    ui.add_space(10.);
-                    ui.label(RichText::new("Оформление").font(bold(16.)));
-                    ui.horizontal(|ui| {
-                        ui.label("Тема");
-                        for (pref, title) in [
-                            (ThemePreference::System, "Системная"),
-                            (ThemePreference::Light, "Светлая"),
-                            (ThemePreference::Dark, "Тёмная"),
-                        ] {
-                            if ui.selectable_label(old.0 == pref, title).clicked() {
-                                ctx.set_theme(pref)
-                            }
-                        }
-                    });
-                    ui.checkbox(&mut self.motion, "Плавные анимации");
-                    ui.separator();
-                    ui.horizontal(|ui| {
-                        if self.online {
-                            let (area, _) =
-                                ui.allocate_exact_size(Vec2::splat(20.), Sense::hover());
-                            google_icon(ui, area.center(), self.google_mark.id());
-                        }
-                        ui.label(RichText::new("Google Drive").font(bold(16.)));
-                    });
-                    ui.add_enabled_ui(self.worker.is_none(), |ui| self.account(ui, ctx));
-                    ui.separator();
-                    ui.label(RichText::new("Файлы и резервные копии").font(bold(16.)));
-                    self.files(ui);
-                });
-            let theme = ctx.options(|o| o.theme_preference);
-            if old != (theme, self.motion) {
-                let theme = match theme {
-                    ThemePreference::Dark => "dark",
-                    ThemePreference::Light => "light",
-                    ThemePreference::System => "system",
-                };
-                if let Err(e) = atomic(
-                    &self.path.with_file_name("appearance.json"),
-                    &serde_json::to_vec(&(theme, self.motion)).unwrap(),
-                ) {
-                    self.status = e.to_string()
-                }
-            }
-            if modal.should_close() {
-                self.settings = false
-            }
-        }
+        self.settings_dialog(ctx, c);
     }
 }
 fn stamp(time: i64, long: bool) -> String {

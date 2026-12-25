@@ -36,7 +36,7 @@ fn separator(ui: &mut Ui, c: Colors) {
 impl App {
     pub(super) fn editor(&mut self, ui: &mut Ui, c: Colors) {
         let mut changed = false;
-        let mut remove = false;
+
         let mut edited = false;
         let width = ui.available_width();
         let body_id = Id::new(("body", &self.active));
@@ -128,22 +128,7 @@ impl App {
             ui.cursor().top(),
             Stroke::new(1., c.line),
         );
-        if self.confirm {
-            egui::Modal::new(Id::new("delete")).show(ui.ctx(), |ui| {
-                ui.set_min_width(310.);
-                ui.heading("Удалить заметку?");
-                ui.label("Удаление можно отменить.");
-                ui.horizontal(|ui| {
-                    if ui.button("Отмена").clicked() {
-                        self.confirm = false
-                    }
-                    remove = ui.button("Удалить").clicked();
-                });
-            });
-            if ui.input(|i| i.key_pressed(Key::Escape)) {
-                self.confirm = false
-            }
-        }
+        let remove = self.delete_dialog(ui.ctx(), c);
         let Some(n) = self.book.notes.get_mut(&self.active) else {
             ui.vertical_centered(|ui| {
                 ui.add_space((ui.available_height() * 0.39 - 65.).max(5.));

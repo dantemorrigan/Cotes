@@ -10,11 +10,17 @@ permissions:
 jobs:
   build:
     runs-on: windows-2022
+    env:
+      CARGO_BUILD_JOBS: 3
     defaults:
       run:
         working-directory: windows
     steps:
       - uses: actions/checkout@v4
+      - name: Find Windows SDK resource compiler
+        run: |
+          $rc = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\rc.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+          $rc.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
       - run: rustup show
       - run: cargo fmt --check
       - run: cargo test --locked --release
