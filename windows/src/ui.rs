@@ -35,7 +35,8 @@ pub fn run() -> Result<()> {
     })?;
     let token = dir.join("account.dat");
     let online = token.exists() && book.owner.is_some();
-    let mut app = App {
+    let make_app = move |google_mark| App {
+        google_mark,
         logo: None,
         settings: false,
         drawer: false,
@@ -62,8 +63,13 @@ pub fn run() -> Result<()> {
         focus: false,
         confirm: false,
     };
-    app.reindex();
-    app.refresh();
+    // Same mark as Android res/drawable/ic_google.xml, bundled for offline use.
+    let google = eframe::icon_data::from_png_bytes(include_bytes!("../assets/google-g.png"))?;
+    let google_image = ColorImage::from_rgba_unmultiplied(
+        [google.width as usize, google.height as usize],
+        &google.rgba,
+    );
+
     let icon = eframe::icon_data::from_png_bytes(include_bytes!(
         "../../fastlane/metadata/android/ru-RU/images/icon.png"
     ))?;
@@ -87,6 +93,13 @@ pub fn run() -> Result<()> {
         options,
         Box::new(move |cc| {
             install(&cc.egui_ctx);
+            let mut app = make_app(cc.egui_ctx.load_texture(
+                "Google G",
+                google_image,
+                TextureOptions::LINEAR,
+            ));
+            app.reindex();
+            app.refresh();
             if let Ok(bytes) = fs::read(app.path.with_file_name("appearance.json")) {
                 if let Ok((theme, motion)) = serde_json::from_slice::<(String, bool)>(&bytes) {
                     app.motion = motion;
@@ -112,6 +125,7 @@ enum Event {
     Sync(Book, Book, Result<()>),
 }
 struct App {
+    google_mark: TextureHandle,
     logo: Option<TextureHandle>,
     settings: bool,
     drawer: bool,
@@ -302,6 +316,38 @@ impl App {
             ctx.request_repaint_after(self.sync_at.saturating_duration_since(now))
         }
     }
+    fn sign_in_button(&self, ui: &mut Ui) -> Response {
+        let (rect, response) = ui.allocate_exact_size(vec2(206., 40.), Sense::click());
+        let dark = ui.visuals().dark_mode;
+        let (base, ink, outline) = if dark {
+            (rgb(0x131314), rgb(0xe3e3e3), rgb(0x8e918f))
+        } else {
+            (Color32::WHITE, rgb(0x1f1f1f), rgb(0x747775))
+        };
+        let state = if response.is_pointer_button_down_on() {
+            0.12
+        } else {
+            0.08 * hover(ui, &response)
+        };
+        ui.painter().rect(
+            rect,
+            6.,
+            mix(base, ink, state),
+            Stroke::new(1., outline),
+            StrokeKind::Inside,
+        );
+        let left = rect.left_center();
+        google_icon(ui, left + vec2(22., 0.), self.google_mark.id());
+        caption(
+            ui,
+            left + vec2(42., 0.),
+            "Войти через Google",
+            FontId::proportional(14.),
+            ink,
+            rect.width() - 54.,
+        );
+        response.on_hover_cursor(CursorIcon::PointingHand)
+    }
     fn account(&mut self, ui: &mut Ui, ctx: &Context) {
         if self.online {
             ui.label(self.book.owner.as_deref().unwrap_or_default());
@@ -317,8 +363,8 @@ impl App {
                     Err(e) => self.status = e.to_string(),
                 }
             }
-        } else if ui
-            .button("Войти через Google")
+        } else if self
+            .sign_in_button(ui)
             .on_hover_text("После входа заметки объединятся с Google Drive.")
             .clicked()
         {
@@ -554,7 +600,14 @@ impl App {
                     });
                     ui.checkbox(&mut self.motion, "Плавные анимации");
                     ui.separator();
-                    ui.label(RichText::new("Google Drive").font(bold(16.)));
+                    ui.horizontal(|ui| {
+                        if self.online {
+                            let (area, _) =
+                                ui.allocate_exact_size(Vec2::splat(20.), Sense::hover());
+                            google_icon(ui, area.center(), self.google_mark.id());
+                        }
+                        ui.label(RichText::new("Google Drive").font(bold(16.)));
+                    });
                     ui.add_enabled_ui(self.worker.is_none(), |ui| self.account(ui, ctx));
                     ui.separator();
                     ui.label(RichText::new("Файлы и резервные копии").font(bold(16.)));

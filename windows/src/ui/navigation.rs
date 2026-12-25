@@ -16,10 +16,14 @@ pub fn tags(n: &Note) -> BTreeSet<String> {
         })
         .collect()
 }
+enum EntryIcon {
+    Fluent(&'static str),
+    Google(TextureId),
+}
 fn entry(
     ui: &mut Ui,
     c: Colors,
-    code: &str,
+    code: EntryIcon,
     name: &str,
     count: Option<usize>,
     active: bool,
@@ -40,7 +44,11 @@ fn entry(
         );
     }
     let ink = if active { c.accent } else { c.ink };
-    icon(ui, mid + vec2(20., 0.), code, 19., ink);
+    let center = mid + vec2(20., 0.);
+    match code {
+        EntryIcon::Fluent(symbol) => icon(ui, center, symbol, 19., ink),
+        EntryIcon::Google(texture) => google_icon(ui, center, texture),
+    }
     caption(
         ui,
         mid + vec2(38., 0.),
@@ -96,7 +104,7 @@ impl App {
         if entry(
             ui,
             c,
-            ic::DOCUMENT_TEXT,
+            EntryIcon::Fluent(ic::DOCUMENT_TEXT),
             "Все заметки",
             Some(self.book.notes.len()),
             self.scope.is_empty(),
@@ -106,7 +114,7 @@ impl App {
         if entry(
             ui,
             c,
-            ic::PIN,
+            EntryIcon::Fluent(ic::PIN),
             "Закреплённые",
             Some(pinned),
             self.scope == "*",
@@ -145,7 +153,14 @@ impl App {
                 .max_height((ui.available_height() - 110.).max(45.))
                 .show(ui, |ui| {
                     for (tag, count) in counts {
-                        if entry(ui, c, ic::TAG, &tag, Some(count), self.scope == tag) {
+                        if entry(
+                            ui,
+                            c,
+                            EntryIcon::Fluent(ic::TAG),
+                            &tag,
+                            Some(count),
+                            self.scope == tag,
+                        ) {
                             self.filter(&tag)
                         }
                     }
@@ -153,17 +168,20 @@ impl App {
         }
         ui.with_layout(Layout::bottom_up(Align::Min), |ui| {
             ui.add_space(8.);
-            if entry(ui, c, ic::SETTINGS, "Настройки", None, false) {
+            if entry(
+                ui,
+                c,
+                EntryIcon::Fluent(ic::SETTINGS),
+                "Настройки",
+                None,
+                false,
+            ) {
                 self.settings = true
             }
             if entry(
                 ui,
                 c,
-                if self.online {
-                    ic::CLOUD_SYNC
-                } else {
-                    ic::PERSON_CIRCLE
-                },
+                EntryIcon::Google(self.google_mark.id()),
                 if self.online {
                     "Google Drive"
                 } else {

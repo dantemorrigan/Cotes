@@ -214,3 +214,12 @@ pub fn pane(
             draw(&mut panel);
         });
 }
+
+pub fn google_icon(ui: &Ui, center: Pos2, texture: TextureId) {
+    ui.painter().image(
+        texture,
+        Rect::from_center_size(center, Vec2::splat(20.)),
+        Rect::from_min_max(Pos2::ZERO, pos2(1., 1.)),
+        Color32::WHITE,
+    );
+}
