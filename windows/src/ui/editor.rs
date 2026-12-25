@@ -60,15 +60,31 @@ impl App {
             if let Some(n) = self.book.notes.get_mut(&self.active) {
                 separator(ui, c);
                 if !self.preview {
+                    if ui.memory(|m| m.has_focus(body_id))
+                        && !self.settings
+                        && !self.confirm
+                        && !self.drawer
+                    {
+                        for (key, left, right) in [
+                            (Key::B, "**", "**"),
+                            (Key::I, "*", "*"),
+                            (Key::K, "[", "](https://)"),
+                        ] {
+                            if ui.input_mut(|input| input.consume_key(Modifiers::CTRL, key)) {
+                                format_selection(ui.ctx(), body_id, &mut n.content, left, right);
+                                edited = true;
+                            }
+                        }
+                    }
                     let items = [
                         (ic::TEXT_HEADER_1, "Заголовок", "# ", ""),
-                        (ic::TEXT_BOLD, "Полужирный", "**", "**"),
-                        (ic::TEXT_ITALIC, "Курсив", "*", "*"),
+                        (ic::TEXT_BOLD, "Полужирный   Ctrl+B", "**", "**"),
+                        (ic::TEXT_ITALIC, "Курсив   Ctrl+I", "*", "*"),
                         (ic::TEXT_STRIKETHROUGH, "Зачёркнутый", "~~", "~~"),
                         (ic::TEXT_BULLET_LIST_LTR, "Список", "- ", ""),
                         (ic::CHECKBOX_CHECKED, "Задача", "- [ ] ", ""),
                         (ic::TEXT_QUOTE, "Цитата", "> ", ""),
-                        (ic::LINK, "Ссылка", "[", "](https://)"),
+                        (ic::LINK, "Ссылка   Ctrl+K", "[", "](https://)"),
                         (ic::CODE, "Код", "`", "`"),
                     ];
                     for (code, label, left, right) in items {

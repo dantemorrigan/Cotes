@@ -416,13 +416,14 @@ impl App {
                 ctx.request_repaint()
             }
             ui.add_space(11.);
-            ui.allocate_ui_with_layout(vec2(540., 248.), Layout::top_down(Align::Min), |ui| {
+            let height = (ctx.screen_rect().height() - 186.).clamp(120., 340.);
+            ui.allocate_ui_with_layout(vec2(540., height), Layout::top_down(Align::Min), |ui| {
                 ui.set_opacity(0.25 + 0.75 * t);
                 ui.add_space((1. - t) * 7.);
                 ScrollArea::vertical()
                     .id_salt(("page", self.page as u8))
-                    .max_height((ctx.screen_rect().height() - 186.).max(120.))
-                    .auto_shrink([false, true])
+                    .max_height(height)
+                    .auto_shrink([false, false])
                     .show(ui, |ui| match self.page {
                         Page::Appearance => self.appearance(ui, c),
                         Page::Files => self.files(ui, c),
