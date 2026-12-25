@@ -7,7 +7,7 @@ mod fluent;
 mod icons;
 mod layout;
 mod navigation;
-use crate::{google, model::*};
+use crate::{google, model::*, sound::Sound};
 use anyhow::{Context as _, Result};
 use eframe::egui::{self, *};
 use egui_commonmark::{CommonMarkCache, CommonMarkViewer};
@@ -23,14 +23,7 @@ use std::{
 
 pub fn run() -> Result<()> {
     let exe = std::env::current_exe()?;
-    let dir = if exe.with_file_name("portable.flag").is_file() {
-        exe.with_file_name("CotesData")
-    } else {
-        PathBuf::from(std::env::var_os("LOCALAPPDATA").context("Нет LOCALAPPDATA")?).join("Cotes")
-    };
-    fs::create_dir_all(&dir)?;
-    let lock = fs::File::create(dir.join("instance.lock"))?;
-    fs2::FileExt::try_lock_exclusive(&lock).context("Cotes уже запущен")?;
+    let (_guard, dir, migrated) = crate::storage::open(&exe)?;
     crate::tray::refresh_exe_icon(&exe);
     let path = dir.join("notes.json");
     let book = Book::load(&path).with_context(|| {
@@ -65,7 +58,11 @@ pub fn run() -> Result<()> {
         active: String::new(),
         query: String::new(),
         rows: vec![],
-        status: String::new(),
+        status: if migrated {
+            "Заметки перенесены в постоянное хранилище".into()
+        } else {
+            String::new()
+        },
         preview: false,
         cache: Default::default(),
         undo: None,
@@ -83,9 +80,7 @@ pub fn run() -> Result<()> {
         &google.rgba,
     );
 
-    let icon = eframe::icon_data::from_png_bytes(include_bytes!(
-        "../../fastlane/metadata/android/ru-RU/images/icon.png"
-    ))?;
+    let icon = eframe::icon_data::from_png_bytes(include_bytes!("../assets/Cotes.png"))?;
     let logo =
         ColorImage::from_rgba_unmultiplied([icon.width as usize, icon.height as usize], &icon.rgba);
     let options = eframe::NativeOptions {
@@ -139,10 +134,16 @@ pub fn run() -> Result<()> {
     .map_err(|e| anyhow::anyhow!("{e}"))
 }
 
+enum Request {
+    Login(google::Client),
+    Manual,
+    Background,
+}
+
 enum Event {
     Progress(usize, usize, Vec<Note>),
     Login(Result<google::Profile>),
-    Sync(Book, Book, Result<()>),
+    Sync(Book, Book, Result<()>, bool),
 }
 struct App {
     google_mark: TextureHandle,
@@ -268,6 +269,7 @@ impl App {
         self.select(n.id.clone());
         self.book.add(n);
         self.refresh();
+        Sound::Create.play(self.workspace.muted);
         self.focus = true;
     }
     fn set_profile(&mut self, ctx: &Context, profile: google::Profile) {
@@ -283,7 +285,7 @@ impl App {
         });
         self.online = true;
     }
-    fn start(&mut self, ctx: &Context, config: Option<google::Client>) {
+    fn start(&mut self, ctx: &Context, request: Request) {
         if self.worker.is_some() || !self.flush() {
             return;
         }
@@ -293,14 +295,14 @@ impl App {
         let token = self.token.clone();
         let start = self.book.clone();
         let ctx = ctx.clone();
-        self.status = if config.is_some() {
+        self.status = if matches!(request, Request::Login(_)) {
             "Войдите в браузере…"
         } else {
             "Получение списка Google Drive…"
         }
         .into();
         std::thread::spawn(move || {
-            let event = if let Some(client) = config {
+            let event = if let Request::Login(client) = request {
                 Event::Login(google::login(client, &token, start.owner.as_deref()))
             } else {
                 let mut end = start.clone();
@@ -308,7 +310,7 @@ impl App {
                     let _ = tx.send(Event::Progress(done, total, notes));
                     ctx.request_repaint();
                 });
-                Event::Sync(start, end, result)
+                Event::Sync(start, end, result, matches!(request, Request::Manual))
             };
             let _ = tx.send(event);
             ctx.request_repaint();
@@ -358,11 +360,15 @@ impl App {
                         self.undo = None;
                     }
                     self.set_profile(ctx, profile);
+                    Sound::SignedIn.play(self.workspace.muted);
                     self.sync_at = now;
                     self.flush();
                 }
                 Event::Login(Err(e)) => self.status = format!("Вход: {e}"),
-                Event::Sync(start, end, result) => {
+                Event::Sync(start, end, result, manual) => {
+                    if manual && result.is_ok() {
+                        Sound::SyncDone.play(self.workspace.muted);
+                    }
                     let pending =
                         self.book.notes.iter().any(|(k, n)| {
                             start.notes.get(k) != Some(n) && end.notes.get(k) != Some(n)
@@ -396,7 +402,7 @@ impl App {
             self.flush();
         }
         if self.online && self.worker.is_none() && self.save_at.is_none() && now >= self.sync_at {
-            self.start(ctx, None)
+            self.start(ctx, Request::Background)
         }
         if self.worker.is_some() {
             ctx.request_repaint_after(Duration::from_millis(250));
@@ -445,6 +451,7 @@ impl App {
                 self.online = false;
                 self.avatar = None;
                 self.display_name.clear();
+                Sound::SignOut.play(self.workspace.muted);
                 self.status = "Локальные заметки сохранены".into();
             }
             Err(e) => self.status = e.to_string(),
@@ -452,7 +459,7 @@ impl App {
     }
     fn begin_login(&mut self, ctx: &Context) {
         match google::desktop_client(&self.path.with_file_name("google-client.json")) {
-            Ok(client) => self.start(ctx, Some(client)),
+            Ok(client) => self.start(ctx, Request::Login(client)),
             Err(e) => self.status = e.to_string(),
         }
     }
@@ -568,6 +575,7 @@ impl App {
                                 .link(RichText::new("Настройки").size(12.).color(c.muted))
                                 .clicked()
                         {
+                            Sound::Gear.play(self.workspace.muted);
                             self.page = Page::Appearance;
                             self.settings = true
                         }
@@ -581,6 +589,7 @@ impl App {
                             n.touch(false);
                             self.select(n.id.clone());
                             self.book.add(n);
+                            Sound::Restore.play(self.workspace.muted);
                             self.dirty();
                         }
                     });

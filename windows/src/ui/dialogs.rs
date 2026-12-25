@@ -264,7 +264,29 @@ impl App {
             }
         });
         ui.add_space(8.);
-        let (rect, r) = ui.allocate_exact_size(vec2(ui.available_width(), 66.), Sense::click());
+        Self::switch(
+            ui,
+            c,
+            "Плавные анимации",
+            "Переходы между заметками и панелями",
+            &mut self.motion,
+        );
+        let mut sounds = !self.workspace.muted;
+        Self::switch(
+            ui,
+            c,
+            "Звуки приложения",
+            "Действия в приложении и ручная синхронизация",
+            &mut sounds,
+        );
+        if self.workspace.muted == sounds {
+            self.workspace.muted = !sounds;
+            self.save_layout();
+            Sound::Pin.play(self.workspace.muted);
+        }
+    }
+    fn switch(ui: &mut Ui, c: Colors, label: &str, detail: &str, enabled: &mut bool) {
+        let (rect, r) = ui.allocate_exact_size(vec2(ui.available_width(), 60.), Sense::click());
         let hover_t = hover(ui, &r);
         ui.painter().rect(
             rect,
@@ -276,7 +298,7 @@ impl App {
         caption(
             ui,
             rect.left_center() + vec2(15., -10.),
-            "Плавные анимации",
+            label,
             bold(14.),
             c.ink,
             320.,
@@ -284,7 +306,7 @@ impl App {
         caption(
             ui,
             rect.left_center() + vec2(15., 11.),
-            "Переходы между заметками и панелями",
+            detail,
             FontId::proportional(13.),
             c.muted,
             380.,
@@ -293,11 +315,11 @@ impl App {
             .on_hover_cursor(CursorIcon::PointingHand)
             .clicked()
         {
-            self.motion = !self.motion
+            *enabled = !*enabled
         }
         let t = ui
             .ctx()
-            .animate_bool_with_time(r.id.with("toggle"), self.motion, 0.15);
+            .animate_bool_with_time(r.id.with("toggle"), *enabled, 0.15);
         let mid = rect.right_center() - vec2(39., 0.);
         ui.painter().rect_filled(
             Rect::from_center_size(mid, vec2(42., 23.)),
@@ -470,6 +492,17 @@ impl App {
                 }
             }
         }
+        if let Some(dir) = self.path.parent() {
+            if ui
+                .link("Открыть папку данных")
+                .on_hover_text(dir.display().to_string())
+                .clicked()
+            {
+                if let Err(e) = std::process::Command::new("explorer.exe").arg(dir).spawn() {
+                    self.status = format!("Не удалось открыть папку: {e}");
+                }
+            }
+        }
         if !self.status.is_empty() {
             ui.label(RichText::new(&self.status).size(12.).color(c.muted));
         }
@@ -514,7 +547,7 @@ impl App {
                         ui.horizontal(|ui| {
                             if action(ui, c, "Синхронизировать", 177., Some(c.accent))
                             {
-                                self.start(ctx, None)
+                                self.start(ctx, Request::Manual)
                             }
                             if action(ui, c, "Выйти", 95., None) {
                                 self.sign_out()

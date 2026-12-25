@@ -4,6 +4,7 @@ use super::*;
 #[serde(default)]
 pub(super) struct Workspace {
     pub width: Option<f32>,
+    pub muted: bool,
     pins: Vec<String>,
 }
 
@@ -36,7 +37,7 @@ impl Workspace {
 }
 
 impl App {
-    fn save_layout(&mut self) {
+    pub(super) fn save_layout(&mut self) {
         if let Err(e) = atomic(
             &self.path.with_file_name("layout.json"),
             &serde_json::to_vec(&self.workspace).unwrap(),

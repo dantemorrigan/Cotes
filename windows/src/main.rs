@@ -2,6 +2,10 @@
 #[cfg(windows)]
 mod google;
 mod model;
+#[cfg(windows)]
+mod sound;
+#[cfg(any(windows, test))]
+mod storage;
 mod sync;
 #[cfg(windows)]
 mod tray;

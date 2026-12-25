@@ -31,7 +31,6 @@ jobs:
           Copy-Item README.md portable/
           Copy-Item assets/Cotes.ico portable/
           Copy-Item assets/*.txt portable/
-          New-Item -ItemType File -Path portable/portable.flag
       - uses: actions/upload-artifact@v4
         with:
           name: Cotes-Windows-x64

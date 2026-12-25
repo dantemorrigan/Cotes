@@ -98,6 +98,7 @@ impl App {
                         n.pinned,
                     ) {
                         n.pinned = !n.pinned;
+                        Sound::Pin.play(self.workspace.muted);
                         n.touch(false);
                         changed = true;
                     }
@@ -264,6 +265,9 @@ impl App {
         }
         if remove {
             self.undo = self.book.delete(&self.active);
+            if self.undo.is_some() {
+                Sound::Delete.play(self.workspace.muted);
+            }
             self.confirm = false;
             changed = true
         }

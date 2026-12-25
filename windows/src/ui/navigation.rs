@@ -87,9 +87,19 @@ impl App {
         let (head, _) = ui.allocate_exact_size(vec2(ui.available_width(), 55.), Sense::hover());
         let center = head.left_center() + vec2(18., 0.);
         if let Some(logo) = &self.logo {
-            egui::Image::new((logo.id(), Vec2::splat(36.)))
-                .corner_radius(7.)
-                .paint_at(ui, Rect::from_center_size(center, Vec2::splat(36.)));
+            let tile = Rect::from_center_size(center, Vec2::splat(36.));
+            let cat = ui
+                .interact(tile, Id::new("cat"), Sense::click())
+                .on_hover_cursor(CursorIcon::PointingHand);
+            if cat.clicked() {
+                Sound::Meow.play(self.workspace.muted);
+            }
+            let bounce = ui.ctx().animate_bool_with_time(
+                cat.id.with("press"),
+                cat.is_pointer_button_down_on(),
+                ui.style().animation_time * 0.5,
+            );
+            egui::Image::new((logo.id(), tile.size())).paint_at(ui, tile.shrink(2. * bounce));
         }
         caption(ui, center + vec2(27., 0.), "Cotes", bold(22.), c.ink, 130.);
         ui.add_space(8.);
@@ -173,6 +183,7 @@ impl App {
                 None,
                 false,
             ) {
+                Sound::Gear.play(self.workspace.muted);
                 self.page = Page::Appearance;
                 self.settings = true
             }
