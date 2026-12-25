@@ -10,6 +10,10 @@ pub enum Sound {
     SignOut,
     Gear,
     Meow,
+    Unpin,
+    Reorder,
+    Import,
+    Export,
 }
 
 impl Sound {
@@ -17,7 +21,7 @@ impl Sound {
         if muted {
             return;
         }
-        // Original Android clips decoded to PCM with the gains from Sounds.kt.
+        // Short Sound effects, trimmed and mixed offline.
         let wav: &'static [u8] = match self {
             Self::Create => include_bytes!("../assets/sounds/create.wav"),
             Self::Pin => include_bytes!("../assets/sounds/pin.wav"),
@@ -27,6 +31,10 @@ impl Sound {
             Self::SignedIn => include_bytes!("../assets/sounds/signed_in.wav"),
             Self::SignOut => include_bytes!("../assets/sounds/sign_out.wav"),
             Self::Gear => include_bytes!("../assets/sounds/gear.wav"),
+            Self::Unpin => include_bytes!("../assets/sounds/unpin.wav"),
+            Self::Reorder => include_bytes!("../assets/sounds/reorder.wav"),
+            Self::Import => include_bytes!("../assets/sounds/import.wav"),
+            Self::Export => include_bytes!("../assets/sounds/export.wav"),
             Self::Meow => include_bytes!("../assets/sounds/meow.wav"),
         };
         // With SND_MEMORY the pointer identifies a RIFF buffer, not a path.

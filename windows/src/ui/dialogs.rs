@@ -467,7 +467,10 @@ impl App {
                 .save_file()
             {
                 self.status = match self.book.backup().and_then(|data| atomic(&p, &data)) {
-                    Ok(()) => "Копия сохранена".into(),
+                    Ok(()) => {
+                        Sound::Export.play(self.workspace.muted);
+                        "Копия сохранена".into()
+                    }
                     Err(e) => e.to_string(),
                 };
             }
@@ -488,6 +491,8 @@ impl App {
                     };
                     if let Err(e) = atomic(&p, text.as_bytes()) {
                         self.status = e.to_string()
+                    } else {
+                        Sound::Export.play(self.workspace.muted);
                     }
                 }
             }
@@ -551,6 +556,27 @@ impl App {
                             }
                             if action(ui, c, "Выйти", 95., None) {
                                 self.sign_out()
+                            }
+                        });
+                    } else if let Some(old) = self.recovery.clone() {
+                        ui.label("В CotesData найден ранее сохранённый вход Google.");
+                        ui.horizontal(|ui| {
+                            if action(ui, c, "Восстановить сеанс", 190., Some(c.accent))
+                            {
+                                self.recovery = None;
+                                match google::recover(&self.token, &old, self.book.owner.as_deref())
+                                {
+                                    Ok(profile) => {
+                                        self.set_profile(ctx, profile);
+                                        self.sync_at = Instant::now();
+                                        Sound::SignedIn.play(self.workspace.muted);
+                                    }
+                                    Err(e) => self.status = format!("Google: {e}"),
+                                }
+                            }
+                            if action(ui, c, "Войти заново", 150., None) {
+                                self.recovery = None;
+                                self.begin_login(ctx);
                             }
                         });
                     } else if self.confirm_merge {

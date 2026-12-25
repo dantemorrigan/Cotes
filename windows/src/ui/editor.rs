@@ -98,7 +98,8 @@ impl App {
                         n.pinned,
                     ) {
                         n.pinned = !n.pinned;
-                        Sound::Pin.play(self.workspace.muted);
+                        let sound = if n.pinned { Sound::Pin } else { Sound::Unpin };
+                        sound.play(self.workspace.muted);
                         n.touch(false);
                         changed = true;
                     }

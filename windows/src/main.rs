@@ -2,6 +2,8 @@
 #[cfg(windows)]
 mod google;
 mod model;
+#[cfg(any(windows, test))]
+mod session;
 #[cfg(windows)]
 mod sound;
 #[cfg(any(windows, test))]

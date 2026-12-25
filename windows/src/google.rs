@@ -82,15 +82,39 @@ impl Session {
         }
     }
 }
-fn read_session(path: &Path) -> Result<Session> {
-    Ok(serde_json::from_slice(&protect(
-        &mut fs::read(path)?,
-        false,
-    )?)?)
+fn decode_session(data: &[u8]) -> Result<Session> {
+    let plain = protect(&mut data.to_vec(), false)
+        .context("Windows не смогла открыть сеанс Google в этом профиле")?;
+    let session: Session =
+        serde_json::from_slice(&plain).context("Файл сеанса Google повреждён")?;
+    ensure!(
+        !session.refresh.is_empty() && !session.email.is_empty(),
+        "Неполные данные сеанса Google"
+    );
+    Ok(session)
 }
-pub fn restore(path: &Path, owner: Option<&str>) -> Result<Profile> {
-    let session = read_session(path)?;
-    ensure!(owner == Some(&session.email), "Аккаунт не совпадает");
+
+fn save_session(path: &Path, session: &Session) -> Result<()> {
+    atomic(path, &protect(&mut serde_json::to_vec(session)?, true)?)
+        .context("Не удалось сохранить вход Google")
+}
+
+pub fn restore(path: &Path, library: &Path, book: &Book) -> Result<Option<Profile>> {
+    crate::session::restore(path, library, book, |data| {
+        let session = decode_session(data)?;
+        Ok((session.email.clone(), session.profile()))
+    })
+}
+
+// Old portable folders can outlive a logout in an earlier version. Only
+// reconnect their session after a user action and an exact account match.
+pub fn recover(path: &Path, old: &Path, owner: Option<&str>) -> Result<Profile> {
+    let session = decode_session(&fs::read(old)?)?;
+    ensure!(
+        Some(session.email.as_str()) == owner,
+        "Эта копия относится к другому аккаунту"
+    );
+    save_session(path, &session)?;
     Ok(session.profile())
 }
 
@@ -295,7 +319,7 @@ pub fn login(client: Client, path: &Path, owner: Option<&str>) -> Result<Profile
         name,
         avatar,
     };
-    atomic(path, &protect(&mut serde_json::to_vec(&session)?, true)?)?;
+    save_session(path, &session)?;
     Ok(session.profile())
 }
 pub fn sync(
@@ -303,7 +327,7 @@ pub fn sync(
     book: &mut Book,
     progress: impl FnMut(usize, usize, Vec<Note>),
 ) -> Result<()> {
-    let s = read_session(path).map_err(|_| Reconnect)?;
+    let mut s = decode_session(&fs::read(path).context("Не удалось прочитать сеанс Google")?)?;
     ensure!(book.owner.as_ref() == Some(&s.email), "Войдите снова");
     let response = http()
         .post(TOKEN)
@@ -327,7 +351,15 @@ pub fn sync(
             }
             e => e.into(),
         })?;
-    let drive = Google::new(&response.into_json()?)?;
+    let tokens: Value = response.into_json()?;
+    let drive = Google::new(&tokens)?;
+    if let Some(next) = tokens["refresh_token"]
+        .as_str()
+        .filter(|v| !v.is_empty() && *v != s.refresh)
+    {
+        s.refresh = next.to_owned();
+        save_session(path, &s)?;
+    }
     run_sync(book, &drive, progress)
 }
 

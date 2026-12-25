@@ -23,7 +23,7 @@ use std::{
 
 pub fn run() -> Result<()> {
     let exe = std::env::current_exe()?;
-    let (_guard, dir, migrated) = crate::storage::open(&exe)?;
+    let (_guard, dir, token, migrated) = crate::storage::open(&exe)?;
     crate::tray::refresh_exe_icon(&exe);
     let path = dir.join("notes.json");
     let book = Book::load(&path).with_context(|| {
@@ -32,8 +32,11 @@ pub fn run() -> Result<()> {
             path.display()
         )
     })?;
-    let token = dir.join("account.dat");
-    let online = token.exists() && book.owner.is_some();
+    let restored = google::restore(&token, &dir, &book);
+    let old = exe.with_file_name("CotesData").join("account.dat");
+    let recovery =
+        (matches!(restored, Ok(None)) && !token.exists() && book.owner.is_some() && old.is_file())
+            .then_some(old);
     let make_app = move |google_mark| App {
         google_mark,
         logo: None,
@@ -52,7 +55,8 @@ pub fn run() -> Result<()> {
         book,
         path,
         token,
-        online,
+        online: false,
+        recovery,
         display_name: String::new(),
         avatar: None,
         active: String::new(),
@@ -100,14 +104,19 @@ pub fn run() -> Result<()> {
                 google_image,
                 TextureOptions::LINEAR,
             ));
-            if app.online {
-                match google::restore(&app.token, app.book.owner.as_deref()) {
-                    Ok(profile) => app.set_profile(&cc.egui_ctx, profile),
-                    Err(_) => {
-                        app.online = false;
-                        app.status = "Войдите в Google снова".into();
+            match restored {
+                Ok(Some(profile)) => {
+                    let unbound = app.book.owner.is_none();
+                    app.set_profile(&cc.egui_ctx, profile);
+                    if unbound {
+                        app.flush();
                     }
                 }
+                Ok(None) if app.recovery.is_some() => {
+                    app.status = "Найден прежний сеанс. Откройте настройки Google Drive.".into();
+                }
+                Ok(None) => {}
+                Err(e) => app.status = format!("Google: {e}"),
             }
             app.reindex();
             app.refresh();
@@ -164,6 +173,7 @@ struct App {
     path: PathBuf,
     token: PathBuf,
     online: bool,
+    recovery: Option<PathBuf>,
     display_name: String,
     avatar: Option<TextureHandle>,
     active: String,
@@ -283,6 +293,7 @@ impl App {
                 TextureOptions::LINEAR,
             )
         });
+        self.recovery = None;
         self.online = true;
     }
     fn start(&mut self, ctx: &Context, request: Request) {
@@ -446,7 +457,7 @@ impl App {
         response.on_hover_cursor(CursorIcon::PointingHand)
     }
     fn sign_out(&mut self) {
-        match fs::remove_file(&self.token) {
+        match crate::session::sign_out(&self.token) {
             Ok(()) => {
                 self.online = false;
                 self.avatar = None;
@@ -489,6 +500,9 @@ impl App {
                 });
             self.status = match result {
                 Ok(count) => {
+                    if count > 0 {
+                        Sound::Import.play(self.workspace.muted);
+                    }
                     self.reindex();
                     self.scope.clear();
                     self.query.clear();

@@ -68,6 +68,7 @@ impl App {
         let moved = pins.remove(a);
         pins.insert(b, moved);
         self.workspace.pins = pins;
+        Sound::Reorder.play(self.workspace.muted);
         self.refresh();
         self.save_layout();
     }

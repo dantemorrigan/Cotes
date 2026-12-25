@@ -114,7 +114,7 @@ fn migrate(old: &Path, dir: &Path) -> Result<bool> {
 }
 
 #[cfg(windows)]
-pub fn open(exe: &Path) -> Result<(File, PathBuf, bool)> {
+pub fn open(exe: &Path) -> Result<(File, PathBuf, PathBuf, bool)> {
     use windows_sys::{Win32::Storage::FileSystem::GetDriveTypeW, core::w};
     let profile =
         PathBuf::from(std::env::var_os("LOCALAPPDATA").context("Нет LOCALAPPDATA")?).join("Cotes");
@@ -125,7 +125,7 @@ pub fn open(exe: &Path) -> Result<(File, PathBuf, bool)> {
     let dir = directory(&profile, Path::new(r"E:\Cotes.UserData"), on_e)?;
     let copied = migrate(&exe.with_file_name("CotesData"), &dir)
         .context("Не удалось перенести данные из CotesData. Исходные файлы сохранены")?;
-    Ok((guard, dir, copied))
+    Ok((guard, dir, profile.join("google-session.dat"), copied))
 }
 
 #[cfg(test)]
