@@ -10,6 +10,10 @@ on:
       version:
         description: 'Version without "v", e.g. 1.0.0'
         required: true
+      build_only:
+        description: 'Prepare signed APK and AAB without publishing or tagging'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -68,17 +72,24 @@ jobs:
           }
           { notes en-US; printf '\n\n---\n\n'; notes ru-RU; } > dist/notes.md
           cat dist/notes.md
+      - name: Save verified release candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cotes-Android-${{ env.TAG }}
+          path: android/dist/
+          if-no-files-found: error
       - name: Create tag
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && !inputs.build_only
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git tag -a "$TAG" -m "Cotes ${TAG#v}"
           git push origin "$TAG"
       - name: Publish GitHub release
+        if: github.event_name == 'push' || !inputs.build_only
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           v="${TAG#v}"
           gh release create "$TAG" "dist/Cotes-$v.apk" "dist/Cotes-$v.aab" dist/SHA256SUMS.txt \
-            --title "Cotes $v" --notes-file dist/notes.md --verify-tag
+            --title "Cotes для Android $v" --notes-file dist/notes.md --verify-tag

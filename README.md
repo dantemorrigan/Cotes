@@ -91,7 +91,7 @@ docs/STORES.md              как публиковать в Google Play, RuStor
 
 **Версии.** `versionCode` — число коммитов, `versionName` берётся из тега `vX.Y.Z` (между релизами — `X.Y.Z-dev.N`).
 
-**Релиз.** Actions → `Release` → Run workflow, версия `X.Y.Z` (или `git push origin vX.Y.Z`). Workflow создаст тег, соберёт APK и AAB, проверит подпись и опубликует GitHub Release с заметками из `fastlane/metadata/android/*/changelogs/` (`<versionCode>.txt`, иначе `default.txt`).
+**Релиз.** Actions → `Release` → Run workflow, версия `X.Y.Z` (или `git push origin vX.Y.Z`). При ручном запуске по умолчанию создаются подписанные APK и AAB с проверкой сертификата и контрольными суммами. Для публикации после регрессии снимите флажок `build_only`. Пуш тега также публикует GitHub Release с заметками из `fastlane/metadata/android/*/changelogs/` (`<versionCode>.txt`, иначе `default.txt`).
 
 **Вход через Google.** Ключей в коде нет: Google узнаёт приложение по имени пакета и отпечатку подписи. В Google Cloud (проект Cotes) включён Drive API, на экране согласия (Google Auth Platform) — только область `drive.appdata`, статус «In production», и создан OAuth-клиент Android: пакет `io.github.dantemorrigan.cotes` + SHA-1 релизного ключа (его печатает CI в шаге «Signing certificate fingerprint»). Сборки, подписанные другим ключом, войти не смогут. Синхронизация — `android/app/src/main/java/.../sync/`: `SyncMerge` (слияние, покрыто юнит-тестами), `DriveApi` (REST Drive), `SyncManager` (когда и как синхронизировать).
 
