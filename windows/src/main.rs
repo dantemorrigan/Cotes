@@ -7,6 +7,14 @@ mod sync;
 mod tray;
 #[cfg(windows)]
 mod ui;
+
+// RTSS reads this exported DWORD before attaching its in-app overlay.
+// Keep the opt-out local to this executable, including portable copies.
+#[cfg(windows)]
+#[used]
+#[unsafe(export_name = "RTSSHooksCompatibility")]
+pub static RTSS_HOOKS_COMPATIBILITY: u32 = 0;
+
 #[cfg(windows)]
 fn main() {
     if let Err(e) = ui::run() {

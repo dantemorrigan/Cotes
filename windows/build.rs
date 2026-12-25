@@ -3,6 +3,14 @@ use std::{env, fs, path::PathBuf};
 fn main() {
     if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
         embed_icon();
+        // Rust binaries do not automatically export named statics on Windows.
+        if env::var("CARGO_CFG_TARGET_ENV").unwrap() == "msvc" {
+            println!("cargo:rustc-link-arg-bin=cotes=/EXPORT:RTSSHooksCompatibility,DATA");
+        } else {
+            let def = PathBuf::from(env::var_os("OUT_DIR").unwrap()).join("cotes.def");
+            fs::write(&def, "EXPORTS\n    RTSSHooksCompatibility DATA\n").unwrap();
+            println!("cargo:rustc-link-arg-bin=cotes={}", def.display());
+        }
     }
     println!("cargo:rerun-if-changed=google-client.json");
     let output = PathBuf::from(env::var_os("OUT_DIR").unwrap()).join("desktop.json");
