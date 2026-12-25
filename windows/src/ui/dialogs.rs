@@ -451,7 +451,7 @@ impl App {
             c,
             ic::ADD,
             "Импортировать заметки",
-            "Копия Cotes, Markdown или текстовый файл",
+            "Копия Cotes, Markdown, TXT или ZIP с текстами",
         ) {
             self.import();
         }
@@ -475,6 +475,26 @@ impl App {
                 };
             }
         }
+        if file_row(
+            ui,
+            c,
+            ic::DOCUMENT_TEXT,
+            "Экспортировать все заметки",
+            "ZIP с отдельным файлом Markdown для каждой заметки",
+        ) {
+            if let Some(p) = rfd::FileDialog::new()
+                .set_file_name("Cotes.zip")
+                .save_file()
+            {
+                self.status = match self.book.markdown_zip().and_then(|data| atomic(&p, &data)) {
+                    Ok(()) => {
+                        Sound::Export.play(self.workspace.muted);
+                        "Архив сохранён".into()
+                    }
+                    Err(e) => e.to_string(),
+                };
+            }
+        }
         if let Some(n) = self.book.notes.get(&self.active) {
             if file_row(
                 ui,
@@ -484,11 +504,7 @@ impl App {
                 "Открытая заметка в формате Markdown",
             ) {
                 if let Some(p) = rfd::FileDialog::new().set_file_name("Cotes.md").save_file() {
-                    let text = if n.title.is_empty() {
-                        n.content.clone()
-                    } else {
-                        format!("# {}\n\n{}", n.title, n.content)
-                    };
+                    let text = n.markdown();
                     if let Err(e) = atomic(&p, text.as_bytes()) {
                         self.status = e.to_string()
                     } else {

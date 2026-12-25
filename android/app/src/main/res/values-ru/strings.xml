@@ -186,7 +186,7 @@
     <string name="profile_local">Локальный профиль</string>
     <string name="profile_local_sub">Заметки хранятся только на этом устройстве</string>
     <string name="sign_in_google">Войти через Google</string>
-    <string name="sign_in_google_sub">Заметки на всех ваших Android-устройствах</string>
+    <string name="sign_in_google_sub">Заметки на телефоне и компьютере</string>
     <string name="sign_in_no_play">Нужны сервисы Google Play, а на этом устройстве их нет</string>
     <string name="sync_now">Синхронизировать</string>
     <string name="sync_reconnect">Войти снова</string>
@@ -209,7 +209,7 @@
     <string name="welcome_title">Где хранить заметки?</string>
     <string name="welcome_text">Выбор можно поменять позже в настройках.</string>
     <string name="welcome_google">Войти через Google</string>
-    <string name="welcome_google_text">Заметки хранятся в вашем Google Drive и появляются на всех Android-устройствах, где вы вошли.</string>
+    <string name="welcome_google_text">Заметки хранятся в вашем Google Drive и появляются на устройствах, где вы вошли в Cotes.</string>
     <string name="welcome_local">Только на этом устройстве</string>
     <string name="welcome_local_text">Без аккаунта и интернета. Войти можно позже в настройках.</string>
     <string name="welcome_connecting">Подключаемся к Google и загружаем заметки…</string>
@@ -232,4 +232,15 @@
     <string name="fmt_task">Список дел</string>
     <string name="fmt_quote">Цитата</string>
     <string name="fmt_link">Ссылка</string>
+    <string name="sort_notes">Сортировка</string>
+    <string name="sort_newest">От новых к старым</string>
+    <string name="sort_oldest">От старых к новым</string>
+    <string name="sort_recent">Сначала новые правки</string>
+    <string name="sort_least">Сначала старые правки</string>
+    <string name="sort_title">По алфавиту · А–Я</string>
+    <string name="sort_reverse">По алфавиту · Я–А</string>
+    <string name="sort_manual">Свой порядок закреплённых</string>
+    <string name="reorder_pin">Перетащить закреплённую заметку</string>
+    <string name="pin_up">Переместить выше</string>
+    <string name="pin_down">Переместить ниже</string>
 </resources>

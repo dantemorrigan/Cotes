@@ -36,6 +36,9 @@ data class AppSettings(
     val textSize: TextSize = TextSize.M,
     val compactList: Boolean = false,
     val showPreview: Boolean = true,
+    val sort: NoteSort = NoteSort.RECENT,
+    val manualPins: Boolean = true,
+    val pinOrder: List<String> = emptyList(),
     val sounds: Boolean = true,
 ) {
     fun isDark(systemDark: Boolean): Boolean = when (theme) {
@@ -86,6 +89,12 @@ class SettingsRepository private constructor(context: Context) {
             textSize = enumOr(prefs.getString("textSize", null), d.textSize),
             compactList = prefs.getBoolean("compactList", d.compactList),
             showPreview = prefs.getBoolean("showPreview", d.showPreview),
+            sort = enumOr(prefs.getString("sort", null), d.sort),
+            manualPins = prefs.getBoolean("manualPins", true),
+            pinOrder = runCatching {
+                val ids = org.json.JSONArray(prefs.getString("pinOrder", "[]") ?: "[]")
+                List(ids.length()) { ids.getString(it) }
+            }.getOrDefault(emptyList()),
             sounds = prefs.getBoolean("sounds", d.sounds),
         )
     }
@@ -100,6 +109,9 @@ class SettingsRepository private constructor(context: Context) {
             .remove("editorFont")
             .putBoolean("compactList", s.compactList)
             .putBoolean("showPreview", s.showPreview)
+            .putString("sort", s.sort.name)
+            .putBoolean("manualPins", s.manualPins)
+            .putString("pinOrder", org.json.JSONArray(s.pinOrder).toString())
             .putBoolean("sounds", s.sounds)
             .apply()
     }

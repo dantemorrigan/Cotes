@@ -1,6 +1,7 @@
 package io.github.dantemorrigan.cotes
 
 import android.content.Intent
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -31,6 +32,24 @@ import java.io.File
 /** Мини-регресс основных сценариев на текущем языке и теме эмулятора. */
 @RunWith(AndroidJUnit4::class)
 class RegressionTest : CotesTest() {
+
+    @Test
+    fun dragPin_changesOrder_withoutEditingOrUnpinning() {
+        seed("Первая" to "один", "Вторая" to "два")
+        repo.notes.value.forEach { repo.togglePin(it.id) }
+        val before = repo.notes.value
+        val sorted = NoteSort.RECENT.sorted(before, emptyList())
+        launch()
+        fun handle(index: Int) = compose.onNodeWithTag("drag-${sorted[index].id}", useUnmergedTree = true)
+        val distance = handle(1).fetchSemanticsNode().boundsInRoot.center.y -
+            handle(0).fetchSemanticsNode().boundsInRoot.center.y
+        handle(0).performTouchInput { swipe(center, center.copy(y = center.y + distance), 350) }
+        compose.waitUntil(5_000) { settingsRepo.settings.value.pinOrder == sorted.reversed().map { it.id } }
+        compose.waitForIdle()
+        assertEquals(before, repo.notes.value)
+        assertTrue(handle(1).fetchSemanticsNode().boundsInRoot.top < handle(0).fetchSemanticsNode().boundsInRoot.top)
+        shot("07b-reordered")
+    }
 
     @Test
     fun createNote_autosaves_andShowsInList() {

@@ -1,8 +1,8 @@
 ![image](https://github.com/user-attachments/assets/a3d57505-bcec-4754-be39-19fc55a4ed06)
 
-**Cotes** — минималистичные заметки для Android. Хранятся на вашем телефоне, а если захотите — синхронизируются между вашими устройствами через ваш собственный Google Drive. Никаких подписок, рекламы и серверов разработчика. Открыл — и пишешь.
+**Cotes** — минималистичные заметки для Android и Windows. Хранятся на устройстве, а если захотите — синхронизируются между вашими устройствами через ваш собственный Google Drive. Никаких подписок, рекламы и серверов разработчика. Открыл — и пишешь.
 
-_Cotes is a minimal notes app for Android that keeps your notes on your phone — or, if you sign in with Google, syncs them through your own Google Drive. No tracking. Available in English and Russian._
+_Cotes is a minimal notes app for Android and Windows that keeps your notes on your device — or, if you sign in with Google, syncs them through your own Google Drive. No tracking. Android supports English and Russian. The Windows preview is in Russian._
 
 <p>
   <img src="docs/screenshots/android-light-list.png" width="200" alt="Список заметок">
@@ -11,11 +11,26 @@ _Cotes is a minimal notes app for Android that keeps your notes on your phone �
   <img src="docs/screenshots/android-dark-pinned.png" width="200" alt="Закреплённая заметка">
 </p>
 
-## Windows 10 и 11
+## Две версии Cotes
 
-[Экспериментальный клиент на Rust](windows/README.md) для x64. Автономное редактирование и импорт резервных копий Android доступны в первой сборке. Для проверки Google Drive нужен OAuth-клиент Desktop app.
+![Cotes для Windows в тёмной теме](docs/screenshots/windows-dark.png)
 
-# 📲 Установка
+[Светлая тема](docs/screenshots/windows-light.png)
+
+**Android 1.2.7** работает на телефонах и планшетах с Android 8 и новее. **[Windows 0.9.0](windows/README.md)** — ранняя версия для Windows 10 и 11 x64 на Rust. Перед первым обменом сохраните резервную копию. Для входа в Google при самостоятельной сборке Windows нужен OAuth-клиент Desktop из того же проекта Google Cloud.
+
+| Возможность | Android | Windows |
+|---|---|---|
+| Офлайн, автосохранение, поиск, Markdown, JSON и Google Drive | Да | Да |
+| Сортировка по созданию, изменению и названию в обоих направлениях | Кнопка над поиском | Меню под поиском |
+| Перестановка закреплённых | Потяните за две полоски справа | Перетащите карточку мышью |
+| Импорт MD, TXT и архивов с текстами, экспорт всех заметок в Markdown ZIP | Да | Да |
+| 13 звуков действий | Можно отключить, учитывается беззвучный режим | Можно отключить |
+| Особенности | Свайпы, групповой выбор, обмен через системное меню, импорт из Keep, Evernote и других приложений | Боковая панель тегов, изменение ширины панелей, фокус, горячие клавиши и трей |
+
+Google Drive переносит текст, заголовки, закрепление и удаления. Порядок закреплённых и выбор сортировки хранятся на каждом устройстве отдельно. В меню сортировки можно отключить «Свой порядок закреплённых» и позже вернуть его.
+
+## Установка на Android
 
 Последняя версия — во вкладке [Releases](https://github.com/dantemorrigan/Cotes/releases): скачайте `Cotes-X.Y.Z.apk`, откройте его на телефоне и разрешите установку из этого источника. Нужен Android 8.0 или новее. Новые версии ставятся поверх старых, заметки сохраняются.
 
@@ -26,7 +41,7 @@ _Cotes is a minimal notes app for Android that keeps your notes on your phone �
 
 Тестовые сборки из ветки `main` — в [Actions → Android build](https://github.com/dantemorrigan/Cotes/actions/workflows/android.yml), архив `Cotes-android-N`.
 
-# 🚀 Возможности
+# 🚀 Возможности Android
 
 - 💾 **Автосохранение.** Кнопки «Сохранить» нет: текст записывается, пока вы печатаете.
 - ✍️ **Лёгкий Markdown:** заголовки, жирный, курсив, зачёркнутый, код, цитаты и выноски, списки подсвечиваются прямо в редакторе; заметка открывается для чтения — оформленный текст без значков; карандаш (или нажатие на текст) включает правку, где разметка видна бледной. В правке над клавиатурой — панель: заголовок, жирный, курсив, зачёркнутый, код, списки, список дел, цитата, ссылка. Сам текст остаётся обычным Markdown. Нажатие на ☐ / `[ ]` отмечает пункт, Enter продолжает список, курсор в ссылке — кнопка «Открыть ссылку». В списке заметок превью без разметки, `[[ссылки]]` из Obsidian подсвечиваются.
@@ -43,7 +58,7 @@ _Cotes is a minimal notes app for Android that keeps your notes on your phone �
 - ⚙️ **Оформление:** системная, светлая или тёмная тема, чёрный фон для AMOLED, пять цветов акцента или цвета обоев (Material You), размер текста, компактный список.
 - 📐 **Планшеты и альбомная ориентация:** список и заметка рядом.
 - ☁️ **Синхронизация (по желанию).** При первом запуске — выбор: «Войти через Google» или «Только на этом устройстве»; войти или выйти можно и потом, в настройках (раздел «Аккаунт» с профилем и состоянием синхронизации).
-  - Заметки хранятся в скрытой папке приложения в вашем Google Drive и появляются на всех Android-устройствах, где вы вошли. Остальные файлы Drive приложение не видит.
+  - Заметки хранятся в скрытой папке приложения в вашем Google Drive и появляются на устройствах, где вы вошли в Cotes. Остальные файлы Drive приложение не видит.
   - Синхронизация идёт сама: при открытии, через пару секунд после правки, раз в минуту, пока приложение открыто, и при сворачивании. Сразу — жестом «потянуть список вниз».
   - Правки, закрепление и удаление доходят до всех устройств; если одну заметку правили на двух устройствах одновременно, сохраняются обе версии.
   - При первом входе заметки с телефона и из облака объединяются — ничего не удаляется. Выход из аккаунта оставляет заметки на устройстве.
@@ -54,6 +69,7 @@ _Cotes is a minimal notes app for Android that keeps your notes on your phone �
 # 🛠 Для разработчиков
 
 ```
+windows/                    клиент Windows 10 и 11 x64 на Rust
 android/                    приложение: Kotlin, Jetpack Compose, Material 3
   app/src/main/             код и ресурсы (тексты — res/values и res/values-ru)
   app/src/test/             юнит-тесты (JVM)
@@ -65,7 +81,7 @@ fastlane/metadata/android/  тексты, иконка и скриншоты д�
 docs/STORES.md              как публиковать в Google Play, RuStore, F-Droid
 ```
 
-Текущая версия — **1.2.6**.
+Версии исходного кода — Android **1.2.7**, Windows **0.9.0** (ранняя версия).
 
 Сборка: `cd android && ./gradlew assembleDebug` (JDK 17, Android SDK 37). Проверки, как в CI: `./scripts/check-strings.sh && ./gradlew testDebugUnitTest lintRelease`.
 

@@ -36,7 +36,11 @@ impl Workspace {
         rows.sort_by_cached_key(|id| {
             (
                 !book.notes[id].pinned,
-                ranks.get(id).copied().unwrap_or(usize::MAX),
+                if book.notes[id].pinned {
+                    ranks.get(id).copied().unwrap_or(usize::MAX)
+                } else {
+                    usize::MAX
+                },
             )
         });
     }

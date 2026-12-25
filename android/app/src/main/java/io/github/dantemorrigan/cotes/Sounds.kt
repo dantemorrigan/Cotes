@@ -7,17 +7,21 @@ import android.media.SoundPool
 import androidx.annotation.RawRes
 import java.util.concurrent.ConcurrentHashMap
 
-/** Короткие звуки действий. Громкость у каждого своя: частые — тише, редкие — чуть заметнее. */
-enum class Sound(@RawRes val res: Int, val volume: Float) {
-    Create(R.raw.snd_create, 0.45f),
-    Pin(R.raw.snd_pin, 0.45f),
-    Delete(R.raw.snd_delete, 0.4f),
-    Restore(R.raw.snd_restore, 0.35f),
-    SyncDone(R.raw.snd_sync_done, 0.3f),
-    SignedIn(R.raw.snd_signed_in, 0.4f),
-    SignOut(R.raw.snd_sign_out, 0.35f),
-    Gear(R.raw.snd_gear, 0.4f),
-    Meow(R.raw.snd_meow, 0.5f),
+/** Короткие звуки действий. Громкость выровнена в самих WAV, как в Windows. */
+enum class Sound(@RawRes val res: Int) {
+    Create(R.raw.snd_create),
+    Pin(R.raw.snd_pin),
+    Unpin(R.raw.snd_unpin),
+    Reorder(R.raw.snd_reorder),
+    Import(R.raw.snd_import),
+    Export(R.raw.snd_export),
+    Delete(R.raw.snd_delete),
+    Restore(R.raw.snd_restore),
+    SyncDone(R.raw.snd_sync_done),
+    SignedIn(R.raw.snd_signed_in),
+    SignOut(R.raw.snd_sign_out),
+    Gear(R.raw.snd_gear),
+    Meow(R.raw.snd_meow),
 }
 
 /**
@@ -49,7 +53,7 @@ class Sounds private constructor(context: Context) {
         if (!settings.settings.value.sounds) return
         if (audio?.ringerMode != AudioManager.RINGER_MODE_NORMAL) return
         val id = ids[sound]?.takeIf { it in loaded } ?: return
-        pool.play(id, sound.volume, sound.volume, 1, 0, 1f)
+        pool.play(id, 1f, 1f, 1, 0, 1f)
     }
 
     companion object {

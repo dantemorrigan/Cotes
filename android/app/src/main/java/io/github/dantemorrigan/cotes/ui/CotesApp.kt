@@ -174,6 +174,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.dantemorrigan.cotes.AppLanguage
 import io.github.dantemorrigan.cotes.ImportResult
 import io.github.dantemorrigan.cotes.ImportSource
+import io.github.dantemorrigan.cotes.movePin
 import io.github.dantemorrigan.cotes.NoteExport
 import io.github.dantemorrigan.cotes.NoteImport
 import io.github.dantemorrigan.cotes.Note
@@ -192,8 +193,6 @@ import kotlinx.coroutines.withContext
 import java.time.LocalDate
 
 private enum class SaveStatus { Failed, New, Saving, Saved }
-
-private val byPinThenRecent = compareByDescending<Note> { it.pinned }.thenByDescending { it.updated }
 
 @Composable
 fun CotesApp(
@@ -235,7 +234,10 @@ fun CotesApp(
     }
 
     val q = query.trim()
-    val visible = remember(notes, q) { notes.filter { it.matches(q) }.sortedWith(byPinThenRecent) }
+    val ordered = remember(notes, settings.sort, settings.manualPins, settings.pinOrder) {
+        settings.sort.sorted(notes, if (settings.manualPins) settings.pinOrder else emptyList())
+    }
+    val visible = remember(ordered, q) { ordered.filter { it.matches(q) } }
     val total = notes.count { !it.isBlank }
     val selected = notes.firstOrNull { it.id == selectedId }
 
@@ -320,7 +322,8 @@ fun CotesApp(
 
     fun togglePin(id: String) {
         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-        sounds.play(Sound.Pin)
+        val note = repo.find(id) ?: return
+        sounds.play(if (note.pinned) Sound.Unpin else Sound.Pin)
         repo.togglePin(id)
     }
 
@@ -342,6 +345,7 @@ fun CotesApp(
                     context.contentResolver.openOutputStream(uri)?.use { it.write(json.toByteArray(Charsets.UTF_8)) } != null
                 }.getOrDefault(false)
             }
+            if (ok) sounds.play(Sound.Export)
             message(
                 if (ok) res.getString(R.string.backup_saved, res.notesCount(total))
                 else res.getString(R.string.backup_failed)
@@ -357,6 +361,7 @@ fun CotesApp(
                 uris.fold(ImportResult.Empty) { acc, uri -> acc + readImport(context, uri) }
             }
             val added = if (result.notes.isEmpty()) null else repo.importNotes(result.notes)
+            if ((added ?: 0) > 0) sounds.play(Sound.Import)
             val from = result.sources.sorted().joinToString(", ") { source ->
                 when (source) {
                     ImportSource.Text -> res.getString(R.string.import_source_text)
@@ -385,6 +390,7 @@ fun CotesApp(
                     context.contentResolver.openOutputStream(uri)?.use { NoteExport.markdownZip(list, it) } != null
                 }.getOrDefault(false)
             }
+            if (ok) sounds.play(Sound.Export)
             message(
                 if (ok) res.getString(R.string.export_md_done, res.notesCount(list.size))
                 else res.getString(R.string.backup_failed)
@@ -448,6 +454,12 @@ fun CotesApp(
                 val list = @Composable { modifier: Modifier ->
                     NoteListPane(
                         notes = visible,
+                        onMovePin = { from, to ->
+                            ordered.movePin(from, to)?.let { ids ->
+                                settingsRepo.update { it.copy(pinOrder = ids, manualPins = true) }
+                                sounds.play(Sound.Reorder)
+                            }
+                        },
                         total = total,
                         query = query,
                         onQuery = { query = it },
@@ -720,6 +732,7 @@ private fun BrandTile(size: Int) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun NoteListPane(
+    onMovePin: (String, String) -> Unit,
     notes: List<Note>,
     total: Int,
     query: String,
@@ -750,6 +763,9 @@ private fun NoteListPane(
     val noteListContext = LocalContext.current
     val sounds = remember { Sounds.get(noteListContext) }
     val listState = rememberLazyListState()
+    val pinIds = remember(notes) { notes.takeWhile { it.pinned }.map { it.id } }
+    var dropTarget by remember(pinIds) { mutableStateOf<String?>(null) }
+    val settingsRepo = remember(noteListContext) { SettingsRepository.get(noteListContext) }
     val scrolled by remember { derivedStateOf { listState.canScrollBackward } }
     val headerColor by animateColorAsState(
         if (selecting) colors.secondaryContainer else if (scrolled) colors.surfaceContainerHigh else colors.surfaceContainerLow,
@@ -817,6 +833,7 @@ private fun NoteListPane(
                                 Spacer(Modifier.width(12.dp))
                                 Text("Cotes", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                 Spacer(Modifier.weight(1f))
+                                SortMenu(settingsRepo)
                                 AnimatedVisibility(total > 0, enter = fadeIn() + scaleIn(), exit = fadeOut() + scaleOut()) {
                                     IconButton(onClick = { focus.clearFocus(); onStartSelection(null) }) {
                                         Icon(painterResource(R.drawable.ic_select), contentDescription = stringResource(R.string.select))
@@ -932,6 +949,12 @@ private fun NoteListPane(
                                 SwipeableNoteRow(
                                     note = note,
                                     first = index == 0,
+                                    dropTarget = note.id == dropTarget,
+                                    handle = {
+                                        if (!selecting && note.pinned && pinIds.size > 1) {
+                                            PinHandle(pinIds, index, listState, { dropTarget = it }, onMovePin)
+                                        }
+                                    },
                                     query = q,
                                     selected = note.id == selectedId,
                                     checked = if (selecting) note.id in selection else null,
@@ -994,6 +1017,8 @@ private enum class SwipeAction { Pin, Delete }
  */
 @Composable
 private fun SwipeableNoteRow(
+    dropTarget: Boolean,
+    handle: @Composable () -> Unit,
     note: Note,
     first: Boolean,
     query: String,
@@ -1068,7 +1093,7 @@ private fun SwipeableNoteRow(
                     },
                 )
         ) {
-            NoteRow(note, query, selected, checked, onClick, onLongClick)
+            NoteRow(note, query, selected || dropTarget, checked, onClick, onLongClick, handle)
         }
     }
 }
@@ -1128,8 +1153,10 @@ private fun NoteRow(
     checked: Boolean?,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
+    handle: @Composable () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
+    val sort by rememberSetting { it.sort }
     val compact by rememberSetting { it.compactList }
     val showPreview by rememberSetting { it.showPreview }
     val mark = SpanStyle(background = LocalCotesColors.current.mark, color = colors.onSurface)
@@ -1186,9 +1213,10 @@ private fun NoteRow(
                             .size(12.dp),
                     )
                 }
-                Text(shortDate(LocalContext.current, note.updated), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+                Text(shortDate(LocalContext.current, sort.date(note)), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
             }
         }
+        handle()
     }
 }
 

@@ -471,29 +471,11 @@ impl App {
         }
     }
     fn import(&mut self) {
-        if let Some(p) = rfd::FileDialog::new()
-            .add_filter("Заметки", &["json", "md", "txt"])
-            .pick_file()
+        if let Some(paths) = rfd::FileDialog::new()
+            .add_filter("Заметки", &["json", "md", "markdown", "txt", "zip"])
+            .pick_files()
         {
-            let result = fs::read_to_string(&p)
-                .map_err(anyhow::Error::from)
-                .and_then(|data| {
-                    if p.extension()
-                        .is_some_and(|e| e.eq_ignore_ascii_case("json"))
-                    {
-                        self.book.import(data.as_bytes())
-                    } else {
-                        let mut n = Note::new();
-                        n.content = data;
-                        n.title = p
-                            .file_stem()
-                            .unwrap_or_default()
-                            .to_string_lossy()
-                            .into_owned();
-                        self.book.add(n);
-                        Ok(1)
-                    }
-                });
+            let result = self.book.import_files(&paths);
             self.status = match result {
                 Ok(count) => {
                     if count > 0 {

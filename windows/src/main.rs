@@ -1,6 +1,8 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
 #[cfg(windows)]
 mod google;
+#[cfg(any(windows, test))]
+mod markdown;
 mod model;
 #[cfg(any(windows, test))]
 mod session;
