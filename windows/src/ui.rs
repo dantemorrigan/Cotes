@@ -1,7 +1,14 @@
+mod editor;
+mod fluent;
+mod icons;
+mod navigation;
 use crate::{google, model::*};
 use anyhow::{Context as _, Result};
 use eframe::egui::{self, *};
 use egui_commonmark::{CommonMarkCache, CommonMarkViewer};
+use fluent::*;
+use icons as ic;
+use std::collections::{BTreeMap, BTreeSet};
 use std::{
     fs,
     path::PathBuf,
@@ -29,6 +36,15 @@ pub fn run() -> Result<()> {
     let token = dir.join("account.dat");
     let online = token.exists() && book.owner.is_some();
     let mut app = App {
+        logo: None,
+        settings: false,
+        drawer: false,
+        scope: String::new(),
+        tags: Default::default(),
+        alpha: false,
+        zen: false,
+        motion: true,
+        opened: Instant::now(),
         book,
         path,
         token,
@@ -46,29 +62,45 @@ pub fn run() -> Result<()> {
         focus: false,
         confirm: false,
     };
+    app.reindex();
     app.refresh();
     let icon = eframe::icon_data::from_png_bytes(include_bytes!(
         "../../fastlane/metadata/android/ru-RU/images/icon.png"
     ))?;
+    let mask = ColorImage::from_rgba_unmultiplied(
+        [icon.width as usize, icon.height as usize],
+        &icon
+            .rgba
+            .chunks_exact(4)
+            .flat_map(|rgba| [255, 255, 255, 255 - rgba[0]])
+            .collect::<Vec<_>>(),
+    );
     let options = eframe::NativeOptions {
         viewport: ViewportBuilder::default()
             .with_icon(icon)
-            .with_inner_size([1060., 700.])
-            .with_min_inner_size([770., 470.]),
+            .with_inner_size([1230., 790.])
+            .with_min_inner_size([780., 520.]),
         ..Default::default()
     };
     eframe::run_native(
         "Cotes",
         options,
         Box::new(move |cc| {
-            cc.egui_ctx.style_mut(|s| {
-                s.spacing.item_spacing = vec2(8., 8.);
-                s.spacing.button_padding = vec2(10., 6.);
-                s.text_styles
-                    .insert(TextStyle::Body, FontId::proportional(17.));
-                s.text_styles
-                    .insert(TextStyle::Button, FontId::proportional(15.));
-            });
+            install(&cc.egui_ctx);
+            if let Ok(bytes) = fs::read(app.path.with_file_name("appearance.json")) {
+                if let Ok((theme, motion)) = serde_json::from_slice::<(String, bool)>(&bytes) {
+                    app.motion = motion;
+                    cc.egui_ctx.set_theme(match theme.as_str() {
+                        "dark" => ThemePreference::Dark,
+                        "light" => ThemePreference::Light,
+                        _ => ThemePreference::System,
+                    });
+                }
+            }
+            app.logo = Some(
+                cc.egui_ctx
+                    .load_texture("Cotes", mask, TextureOptions::LINEAR),
+            );
             Ok(Box::new(app))
         }),
     )
@@ -80,6 +112,15 @@ enum Event {
     Sync(Book, Book, Result<()>),
 }
 struct App {
+    logo: Option<TextureHandle>,
+    settings: bool,
+    drawer: bool,
+    scope: String,
+    tags: BTreeMap<String, BTreeSet<String>>,
+    alpha: bool,
+    zen: bool,
+    motion: bool,
+    opened: Instant,
     book: Book,
     path: PathBuf,
     token: PathBuf,
@@ -98,12 +139,25 @@ struct App {
     confirm: bool,
 }
 impl App {
+    fn reindex(&mut self) {
+        self.tags = self
+            .book
+            .notes
+            .iter()
+            .map(|(key, n)| (key.clone(), navigation::tags(n)))
+            .collect();
+    }
     fn refresh(&mut self) {
         let q = self.query.trim().to_lowercase();
         self.rows = self
             .book
             .notes
             .values()
+            .filter(|n| match self.scope.as_str() {
+                "" => true,
+                "*" => n.pinned,
+                tag => self.tags.get(&n.id).is_some_and(|set| set.contains(tag)),
+            })
             .filter(|n| {
                 q.is_empty()
                     || n.title.to_lowercase().contains(&q)
@@ -115,6 +169,10 @@ impl App {
             let n = &self.book.notes[k];
             std::cmp::Reverse((n.pinned, n.updated))
         });
+        if self.alpha {
+            self.rows
+                .sort_by_cached_key(|key| self.book.notes[key].label().to_lowercase());
+        }
         if !self.book.notes.contains_key(&self.active) {
             self.active = self.rows.first().cloned().unwrap_or_default();
             self.preview = false;
@@ -122,6 +180,11 @@ impl App {
         }
     }
     fn dirty(&mut self) {
+        if let Some(n) = self.book.notes.get(&self.active) {
+            self.tags.insert(n.id.clone(), navigation::tags(n));
+        } else {
+            self.tags.remove(&self.active);
+        }
         self.save_at = Some(Instant::now() + Duration::from_millis(300));
         self.sync_at = Instant::now() + Duration::from_secs(3);
         self.refresh();
@@ -151,10 +214,12 @@ impl App {
             self.dirty();
         }
         self.active = k;
+        self.opened = Instant::now();
         self.preview = false;
         self.confirm = false;
     }
     fn new_note(&mut self) {
+        self.scope.clear();
         self.query.clear();
         let n = Note::new();
         self.select(n.id.clone());
@@ -211,6 +276,7 @@ impl App {
                     let pending =
                         start.notes != self.book.notes || start.deleted != self.book.deleted;
                     self.book.apply(&start, end);
+                    self.reindex();
                     self.refresh();
                     self.status = match result {
                         Ok(()) => format!(
@@ -270,317 +336,271 @@ impl App {
             }
         }
     }
+    fn import(&mut self) {
+        if let Some(p) = rfd::FileDialog::new()
+            .add_filter("Заметки", &["json", "md", "txt"])
+            .pick_file()
+        {
+            let result = fs::read_to_string(&p)
+                .map_err(anyhow::Error::from)
+                .and_then(|data| {
+                    if p.extension()
+                        .is_some_and(|e| e.eq_ignore_ascii_case("json"))
+                    {
+                        self.book.import(data.as_bytes())
+                    } else {
+                        let mut n = Note::new();
+                        n.content = data;
+                        n.title = p
+                            .file_stem()
+                            .unwrap_or_default()
+                            .to_string_lossy()
+                            .into_owned();
+                        self.book.add(n);
+                        Ok(1)
+                    }
+                });
+            self.status = match result {
+                Ok(count) => {
+                    self.reindex();
+                    self.scope.clear();
+                    self.query.clear();
+                    self.dirty();
+                    format!("Добавлено: {count}")
+                }
+                Err(e) => e.to_string(),
+            };
+        }
+    }
     fn files(&mut self, ui: &mut Ui) {
-        ui.menu_button("Файл", |ui| {
-            if ui.button("Создать копию JSON").clicked() {
-                ui.close_menu();
-                if let Some(p) = rfd::FileDialog::new()
-                    .set_file_name("Cotes-backup.json")
-                    .save_file()
-                {
-                    self.status = match self.book.backup().and_then(|data| atomic(&p, &data)) {
-                        Ok(()) => "Копия сохранена".into(),
-                        Err(e) => e.to_string(),
+        if ui.button("Импорт Cotes, MD, TXT").clicked() {
+            self.import();
+        }
+        if ui.button("Создать копию JSON").clicked() {
+            if let Some(p) = rfd::FileDialog::new()
+                .set_file_name("Cotes-backup.json")
+                .save_file()
+            {
+                self.status = match self.book.backup().and_then(|data| atomic(&p, &data)) {
+                    Ok(()) => "Копия сохранена".into(),
+                    Err(e) => e.to_string(),
+                };
+            }
+        }
+        if let Some(n) = self.book.notes.get(&self.active) {
+            if ui.button("Экспорт заметки .md").clicked() {
+                if let Some(p) = rfd::FileDialog::new().set_file_name("Cotes.md").save_file() {
+                    let text = if n.title.is_empty() {
+                        n.content.clone()
+                    } else {
+                        format!("# {}\n\n{}", n.title, n.content)
                     };
+                    if let Err(e) = atomic(&p, text.as_bytes()) {
+                        self.status = e.to_string()
+                    }
                 }
             }
-            if ui.button("Импорт Cotes, MD, TXT").clicked() {
-                ui.close_menu();
-                if let Some(p) = rfd::FileDialog::new()
-                    .add_filter("Заметки", &["json", "md", "txt"])
-                    .pick_file()
-                {
-                    let result = fs::read_to_string(&p)
-                        .map_err(anyhow::Error::from)
-                        .and_then(|data| {
-                            if p.extension()
-                                .is_some_and(|e| e.eq_ignore_ascii_case("json"))
-                            {
-                                self.book.import(data.as_bytes())
+        }
+    }
+    fn view(&mut self, ctx: &Context) {
+        let c = Colors::new(ctx.style().visuals.dark_mode);
+        let compact = ctx.screen_rect().width() < 1000.;
+        let duration = if self.motion { 0.18 } else { 0. };
+        if ctx.style().animation_time != duration {
+            ctx.style_mut(|s| s.animation_time = duration)
+        }
+        if !self.confirm && !self.settings && !self.drawer {
+            if ctx.input_mut(|i| i.consume_key(Modifiers::CTRL | Modifiers::SHIFT, Key::F)) {
+                self.zen = !self.zen
+            }
+            if ctx.input_mut(|i| i.consume_key(Modifiers::CTRL, Key::F)) {
+                self.zen = false;
+                ctx.memory_mut(|m| m.request_focus(Id::new("search")))
+            }
+            if ctx.input_mut(|i| i.consume_key(Modifiers::CTRL, Key::N)) {
+                self.new_note()
+            }
+        }
+        TopBottomPanel::bottom("status")
+            .frame(
+                Frame::NONE
+                    .fill(c.list)
+                    .inner_margin(Margin::symmetric(12, 4)),
+            )
+            .show(ctx, |ui| {
+                ui.horizontal(|ui| {
+                    ui.spacing_mut().interact_size.y = 22.;
+                    if self.worker.is_some() {
+                        ui.spinner();
+                    } else {
+                        ui.label(
+                            RichText::new(if self.online {
+                                ic::CLOUD
                             } else {
-                                let mut n = Note::new();
-                                n.content = data;
-                                n.title = p
-                                    .file_stem()
-                                    .unwrap_or_default()
-                                    .to_string_lossy()
-                                    .into_owned();
-                                self.book.add(n);
-                                Ok(1)
+                                ic::CHECKMARK
+                            })
+                            .font(glyph(16.))
+                            .color(c.muted),
+                        );
+                    }
+                    let status = if self.status.starts_with("Ошибка записи") {
+                        &self.status
+                    } else if self.save_at.is_some() {
+                        "Сохранение…"
+                    } else if self.status.is_empty() {
+                        "Сохранено на устройстве"
+                    } else {
+                        &self.status
+                    };
+                    let (r, resp) = ui.allocate_exact_size(
+                        vec2((ui.available_width() - 270.).max(170.), 22.),
+                        Sense::hover(),
+                    );
+                    caption(
+                        ui,
+                        r.left_center(),
+                        status,
+                        FontId::proportional(12.),
+                        c.muted,
+                        r.width(),
+                    );
+                    resp.on_hover_text(status);
+                    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                        if (compact || self.zen)
+                            && ui
+                                .link(RichText::new("Настройки").size(12.).color(c.muted))
+                                .clicked()
+                        {
+                            self.settings = true
+                        }
+                        if self.undo.is_some()
+                            && ui
+                                .link(RichText::new("Отменить удаление").size(12.).color(c.accent))
+                                .clicked()
+                        {
+                            let mut n = self.undo.take().unwrap();
+                            n.changed = self.book.time(&n.id).unwrap_or(n.changed);
+                            n.touch(false);
+                            self.select(n.id.clone());
+                            self.book.add(n);
+                            self.dirty();
+                        }
+                    });
+                });
+            });
+        pane(ctx, "nav", 213., !compact && !self.zen, c.rail, |ui| {
+            self.navigation(ui, c)
+        });
+        pane(
+            ctx,
+            "list",
+            if compact { 272. } else { 300. },
+            !self.zen,
+            c.list,
+            |ui| self.list(ui, c, compact),
+        );
+        CentralPanel::default()
+            .frame(Frame::NONE.fill(c.paper))
+            .show(ctx, |ui| {
+                ui.painter().vline(
+                    ui.max_rect().left(),
+                    ui.max_rect().y_range(),
+                    Stroke::new(1., c.line),
+                );
+                self.editor(ui, c);
+            });
+        if self.drawer {
+            let modal = Modal::new(Id::new("nav-drawer"))
+                .frame(Frame::NONE.fill(c.rail).inner_margin(12).corner_radius(10))
+                .show(ctx, |ui| {
+                    ui.set_width(210.);
+                    ui.set_height(420.);
+                    self.navigation(ui, c);
+                });
+            if modal.should_close()
+                || self.settings
+                || (ctx.input(|i| i.pointer.any_click()) && modal.response.contains_pointer())
+            {
+                self.drawer = false
+            }
+        }
+        if self.settings {
+            let old = (ctx.options(|o| o.theme_preference), self.motion);
+            let modal = Modal::new(Id::new("settings"))
+                .frame(Frame::NONE.fill(c.paper).inner_margin(24).corner_radius(12))
+                .show(ctx, |ui| {
+                    ui.set_width(410.);
+                    ui.horizontal(|ui| {
+                        ui.heading("Настройки");
+                        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                            if tool(ui, c, ic::DISMISS, "Закрыть", false) {
+                                self.settings = false
                             }
                         });
-                    self.status = match result {
-                        Ok(count) => {
-                            self.dirty();
-                            format!("Добавлено: {count}")
+                    });
+                    ui.add_space(10.);
+                    ui.label(RichText::new("Оформление").font(bold(16.)));
+                    ui.horizontal(|ui| {
+                        ui.label("Тема");
+                        for (pref, title) in [
+                            (ThemePreference::System, "Системная"),
+                            (ThemePreference::Light, "Светлая"),
+                            (ThemePreference::Dark, "Тёмная"),
+                        ] {
+                            if ui.selectable_label(old.0 == pref, title).clicked() {
+                                ctx.set_theme(pref)
+                            }
                         }
-                        Err(e) => e.to_string(),
-                    };
-                }
-            }
-            if let Some(n) = self.book.notes.get(&self.active) {
-                if ui.button("Экспорт заметки .md").clicked() {
-                    ui.close_menu();
-                    if let Some(p) = rfd::FileDialog::new().set_file_name("Cotes.md").save_file() {
-                        let text = if n.title.is_empty() {
-                            n.content.clone()
-                        } else {
-                            format!("# {}\n\n{}", n.title, n.content)
-                        };
-                        if let Err(e) = atomic(&p, text.as_bytes()) {
-                            self.status = e.to_string()
-                        }
-                    }
-                }
-            }
-            ui.separator();
-            ui.horizontal(|ui| {
-                ui.label("Тема");
-                egui::widgets::global_theme_preference_buttons(ui);
-            });
-        });
-    }
-    fn sidebar(&mut self, ui: &mut Ui, accent: Color32) {
-        ui.add_space(10.);
-        ui.horizontal(|ui| {
-            ui.label(RichText::new("Cotes").size(28.).strong().color(accent));
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| self.files(ui));
-        });
-        ui.add_space(6.);
-        if ui
-            .add_sized(
-                [ui.available_width(), 38.],
-                Button::new(RichText::new("+    Новая заметка").color(Color32::WHITE))
-                    .fill(Color32::from_rgb(106, 63, 181)),
-            )
-            .clicked()
-        {
-            self.new_note()
-        }
-        let search = ui.add(
-            TextEdit::singleline(&mut self.query)
-                .hint_text("Поиск     Ctrl+F")
-                .desired_width(f32::INFINITY),
-        );
-        if ui.input_mut(|i| i.consume_key(Modifiers::CTRL, Key::F)) {
-            search.request_focus()
-        }
-        if search.changed() {
-            self.refresh()
-        }
-        ui.separator();
-        let mut clicked = None;
-        ScrollArea::vertical().show_rows(ui, 52., self.rows.len(), |ui, range| {
-            for i in range {
-                let k = &self.rows[i];
-                let n = &self.book.notes[k];
-                let (rect, r) =
-                    ui.allocate_exact_size(vec2(ui.available_width(), 52.), Sense::click());
-                let active = k == &self.active;
-                if active || r.hovered() {
-                    ui.painter().rect_filled(
-                        rect,
-                        7.,
-                        if active {
-                            accent.gamma_multiply(0.2)
-                        } else {
-                            ui.visuals().widgets.hovered.bg_fill
-                        },
-                    );
-                }
-                let painter = ui.painter_at(rect.shrink(4.));
-                let title = format!(
-                    "{}{}",
-                    if n.pinned { "★  " } else { "" },
-                    n.label().chars().take(80).collect::<String>()
-                );
-                painter.text(
-                    rect.min + vec2(8., 6.),
-                    Align2::LEFT_TOP,
-                    title,
-                    FontId::proportional(16.),
-                    ui.visuals().text_color(),
-                );
-                let excerpt = n
-                    .content
-                    .lines()
-                    .map(str::trim)
-                    .find(|s| !s.is_empty() && *s != n.label())
-                    .unwrap_or("");
-                painter.text(
-                    rect.min + vec2(8., 29.),
-                    Align2::LEFT_TOP,
-                    excerpt.chars().take(70).collect::<String>(),
-                    FontId::proportional(13.),
-                    ui.visuals().weak_text_color(),
-                );
-                if r.clicked() {
-                    clicked = Some(k.clone())
-                }
-            }
-        });
-        if let Some(k) = clicked {
-            self.select(k)
-        }
-    }
-    fn editor(&mut self, ui: &mut Ui) {
-        let Some(n) = self.book.notes.get_mut(&self.active) else {
-            ui.vertical_centered(|ui| {
-                ui.add_space(ui.available_height() * 0.35);
-                ui.heading("Заметок пока нет");
-                ui.label("Нажмите Ctrl+N или импортируйте копию через «Файл».");
-            });
-            return;
-        };
-        let mut changed = false;
-        let mut remove = false;
-        ui.horizontal(|ui| {
-            if ui
-                .selectable_label(
-                    self.preview,
-                    if self.preview {
-                        "Редактировать"
-                    } else {
-                        "Читать"
-                    },
-                )
-                .clicked()
-            {
-                self.preview = !self.preview
-            }
-            if ui
-                .selectable_label(
-                    n.pinned,
-                    if n.pinned {
-                        "Открепить"
-                    } else {
-                        "Закрепить"
-                    },
-                )
-                .clicked()
-            {
-                n.pinned = !n.pinned;
-                n.touch(false);
-                changed = true;
-            }
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if self.confirm {
-                    if ui.button("Отмена").clicked() {
-                        self.confirm = false
-                    }
-                    remove = ui.button("Да, удалить").clicked();
-                } else if ui.button("Удалить").clicked() {
-                    self.confirm = true
-                }
-            });
-        });
-        ui.separator();
-        let mut edited = false;
-        ui.push_id((&n.id, self.preview), |ui| {
-            ScrollArea::vertical().show(ui, |ui| {
-                if self.preview {
-                    if !n.title.is_empty() {
-                        ui.heading(&n.title);
-                    }
-                    let before = n.content.clone();
-                    CommonMarkViewer::new().show_mut(ui, &mut self.cache, &mut n.content);
-                    edited = before != n.content;
-                } else {
-                    let title = ui.add(
-                        TextEdit::singleline(&mut n.title)
-                            .font(FontId::proportional(26.))
-                            .hint_text("Заголовок")
-                            .frame(false)
-                            .desired_width(f32::INFINITY),
-                    );
-                    if self.focus {
-                        title.request_focus();
-                        self.focus = false
-                    }
-                    let body = ui.add(
-                        TextEdit::multiline(&mut n.content)
-                            .hint_text("Текст заметки…")
-                            .frame(false)
-                            .desired_width(f32::INFINITY)
-                            .desired_rows(24),
-                    );
-                    if title.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
-                        body.request_focus()
-                    }
-                    edited = title.changed() || body.changed();
-                }
-            });
-        });
-        if edited {
-            n.touch(true);
-            changed = true
-        }
-        if remove {
-            self.undo = self.book.delete(&self.active);
-            self.confirm = false;
-            changed = true
-        }
-        if changed {
-            // Typing only moves this note to the top of its pin group.
-            if edited && !remove && self.query.is_empty() {
-                self.save_at = Some(Instant::now() + Duration::from_millis(300));
-                self.sync_at = Instant::now() + Duration::from_secs(3);
-                self.rows.retain(|k| k != &self.active);
-                let pos = if self.book.notes[&self.active].pinned {
-                    0
-                } else {
-                    self.rows.partition_point(|k| self.book.notes[k].pinned)
+                    });
+                    ui.checkbox(&mut self.motion, "Плавные анимации");
+                    ui.separator();
+                    ui.label(RichText::new("Google Drive").font(bold(16.)));
+                    ui.add_enabled_ui(self.worker.is_none(), |ui| self.account(ui, ctx));
+                    ui.separator();
+                    ui.label(RichText::new("Файлы и резервные копии").font(bold(16.)));
+                    self.files(ui);
+                });
+            let theme = ctx.options(|o| o.theme_preference);
+            if old != (theme, self.motion) {
+                let theme = match theme {
+                    ThemePreference::Dark => "dark",
+                    ThemePreference::Light => "light",
+                    ThemePreference::System => "system",
                 };
-                self.rows.insert(pos, self.active.clone());
-            } else {
-                self.dirty()
+                if let Err(e) = atomic(
+                    &self.path.with_file_name("appearance.json"),
+                    &serde_json::to_vec(&(theme, self.motion)).unwrap(),
+                ) {
+                    self.status = e.to_string()
+                }
+            }
+            if modal.should_close() {
+                self.settings = false
             }
         }
+    }
+}
+fn stamp(time: i64, long: bool) -> String {
+    let Some(dt) = chrono::DateTime::from_timestamp_millis(time) else {
+        return String::new();
+    };
+    let t = dt.with_timezone(&chrono::Local);
+    let today = chrono::Local::now().date_naive();
+    let day = match (today - t.date_naive()).num_days() {
+        0 => "Сегодня".into(),
+        1 => "Вчера".into(),
+        _ => t.format("%d.%m.%Y").to_string(),
+    };
+    if long || t.date_naive() == today {
+        format!("{day}, {}", t.format("%H:%M"))
+    } else {
+        day
     }
 }
 impl eframe::App for App {
     fn update(&mut self, ctx: &Context, _: &mut eframe::Frame) {
         self.tick(ctx);
-        if ctx.input_mut(|i| i.consume_key(Modifiers::CTRL, Key::N)) {
-            self.new_note()
-        }
-        let accent = if ctx.style().visuals.dark_mode {
-            Color32::from_rgb(206, 177, 255)
-        } else {
-            Color32::from_rgb(106, 63, 181)
-        };
-        TopBottomPanel::bottom("account").show(ctx, |ui| {
-            ui.horizontal_wrapped(|ui| {
-                ui.add_enabled_ui(self.worker.is_none(), |ui| self.account(ui, ctx));
-                if self.worker.is_some() {
-                    ui.spinner();
-                }
-                ui.small(if self.status.starts_with("Ошибка записи") {
-                    &self.status
-                } else if self.save_at.is_some() {
-                    "Сохранение…"
-                } else if self.status.is_empty() {
-                    "На этом компьютере"
-                } else {
-                    &self.status
-                });
-                if self.undo.is_some() && ui.button("Вернуть удалённую").clicked() {
-                    let mut n = self.undo.take().unwrap();
-                    n.changed = self.book.time(&n.id).unwrap_or(n.changed);
-                    n.touch(false);
-                    self.select(n.id.clone());
-                    self.book.add(n);
-                    self.dirty();
-                }
-            });
-        });
-        SidePanel::left("notes")
-            .default_width(285.)
-            .width_range(220.0..=420.)
-            .show(ctx, |ui| self.sidebar(ui, accent));
-        CentralPanel::default()
-            .frame(Frame::central_panel(&ctx.style()).inner_margin(20))
-            .show(ctx, |ui| self.editor(ui));
+        self.view(ctx);
         ctx.output_mut(|o| {
             o.commands.retain(|cmd| match cmd {
                 OutputCommand::OpenUrl(u) => {
