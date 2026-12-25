@@ -11,6 +11,10 @@ _Cotes is a minimal notes app for Android that keeps your notes on your phone �
   <img src="docs/screenshots/android-dark-pinned.png" width="200" alt="Закреплённая заметка">
 </p>
 
+## Windows 10 и 11
+
+[Экспериментальный клиент на Rust](windows/README.md) для x64. Автономное редактирование и импорт резервных копий Android доступны в первой сборке. Для проверки Google Drive нужен OAuth-клиент Desktop app.
+
 # 📲 Установка
 
 Последняя версия — во вкладке [Releases](https://github.com/dantemorrigan/Cotes/releases): скачайте `Cotes-X.Y.Z.apk`, откройте его на телефоне и разрешите установку из этого источника. Нужен Android 8.0 или новее. Новые версии ставятся поверх старых, заметки сохраняются.

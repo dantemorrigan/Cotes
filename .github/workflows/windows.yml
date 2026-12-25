@@ -1,0 +1,31 @@
+name: Windows
+on:
+  workflow_dispatch:
+  push:
+    paths: ['windows/**', '.github/workflows/windows.yml']
+  pull_request:
+    paths: ['windows/**', '.github/workflows/windows.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    defaults:
+      run:
+        working-directory: windows
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - run: cargo fmt --check
+      - run: cargo test --locked --release
+      - run: cargo build --locked --release
+      - run: |
+          New-Item -ItemType Directory -Path portable
+          Copy-Item target/release/cotes.exe portable/Cotes.exe
+          Copy-Item README.md portable/
+          New-Item -ItemType File -Path portable/portable.flag
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cotes-Windows-x64
+          path: windows/portable/
+          if-no-files-found: error
