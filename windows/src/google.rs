@@ -1,4 +1,4 @@
-use crate::{model::*, sync::*};
+use crate::{model::*, sign_in_page::Outcome, sync::*};
 use anyhow::{Context, Result, bail, ensure};
 use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
 use serde::{Deserialize, Serialize};
@@ -7,7 +7,7 @@ use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeMap,
     fs,
-    io::{BufRead, BufReader, Read, Write},
+    io::{BufRead, BufReader, Read},
     net::TcpListener,
     path::Path,
     ptr::{null, null_mut},
@@ -174,7 +174,7 @@ fn http() -> ureq::Agent {
         .redirects(0)
         .build()
 }
-fn authorize(c: &Client) -> Result<Value> {
+pub fn login(client: Client, path: &Path, owner: Option<&str>) -> Result<Profile> {
     let listener = TcpListener::bind("127.0.0.1:0")?;
     listener.set_nonblocking(true)?;
     let redirect = format!("http://{}/", listener.local_addr()?);
@@ -183,7 +183,7 @@ fn authorize(c: &Client) -> Result<Value> {
     let challenge = URL_SAFE_NO_PAD.encode(Sha256::digest(verifier.as_bytes()));
     let mut url = Url::parse("https://accounts.google.com/o/oauth2/v2/auth")?;
     url.query_pairs_mut().extend_pairs([
-        ("client_id", c.client_id.as_str()),
+        ("client_id", client.client_id.as_str()),
         ("redirect_uri", &redirect),
         ("response_type", "code"),
         ("scope", SCOPE),
@@ -197,7 +197,7 @@ fn authorize(c: &Client) -> Result<Value> {
     let start = Instant::now();
     loop {
         ensure!(start.elapsed().as_secs() < 180, "Время входа истекло");
-        let mut socket = match listener.accept() {
+        let socket = match listener.accept() {
             Ok((s, _)) => s,
             Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
                 std::thread::sleep(Duration::from_millis(80));
@@ -226,20 +226,41 @@ fn authorize(c: &Client) -> Result<Value> {
         if args.get("state").map(|s| s.as_ref()) != Some(&state) {
             continue;
         }
-        let _=socket.write_all("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nCache-Control: no-store\r\nConnection: close\r\n\r\nВернитесь в Cotes. Эту вкладку можно закрыть.".as_bytes());
-        drop(socket);
-        let code = args.get("code").context("Вход отменён")?;
-        return Ok(http()
-            .post(TOKEN)
-            .send_form(&[
-                ("code", code),
-                ("client_id", &c.client_id),
-                ("client_secret", &c.client_secret),
-                ("redirect_uri", &redirect),
-                ("grant_type", "authorization_code"),
-                ("code_verifier", &verifier),
-            ])?
-            .into_json()?);
+        drop(listener);
+        let cancelled = args.get("error").is_some_and(|e| e == "access_denied");
+        let result = (|| {
+            ensure!(!cancelled, "Вход отменён");
+            ensure!(!args.contains_key("error"), "Google не подтвердил вход");
+            let code = args
+                .get("code")
+                .filter(|s| !s.is_empty())
+                .context("Google не передал код входа")?;
+            let tokens = http()
+                .post(TOKEN)
+                .send_form(&[
+                    ("code", code.as_ref()),
+                    ("client_id", &client.client_id),
+                    ("client_secret", &client.client_secret),
+                    ("redirect_uri", &redirect),
+                    ("grant_type", "authorization_code"),
+                    ("code_verifier", &verifier),
+                ])?
+                .into_json()?;
+            finish_login(client, path, owner, tokens)
+        })();
+        let outcome = match &result {
+            Ok(_) => Outcome::Success,
+            Err(_) if cancelled => Outcome::Cancelled,
+            Err(_) => Outcome::Error,
+        };
+        // Closing the browser tab must not undo a completed sign-in.
+        if socket
+            .set_write_timeout(Some(Duration::from_secs(2)))
+            .is_ok()
+        {
+            let _ = outcome.respond(socket);
+        }
+        return result;
     }
 }
 
@@ -301,8 +322,12 @@ impl Google {
     }
 }
 
-pub fn login(client: Client, path: &Path, owner: Option<&str>) -> Result<Profile> {
-    let tokens = authorize(&client)?;
+fn finish_login(
+    client: Client,
+    path: &Path,
+    owner: Option<&str>,
+    tokens: Value,
+) -> Result<Profile> {
     let (email, name, avatar) = Google::new(&tokens)?.profile()?;
     ensure!(
         owner.is_none_or(|o| o == email),

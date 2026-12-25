@@ -1,0 +1,63 @@
+use base64::{Engine, engine::general_purpose::STANDARD};
+use sha2::{Digest, Sha256};
+use std::io::{self, Write};
+
+pub enum Outcome {
+    Success,
+    Cancelled,
+    Error,
+}
+
+impl Outcome {
+    pub fn respond(self, mut socket: impl Write) -> io::Result<()> {
+        // Only fixed text goes into the browser. All account and error details
+        // stay in the app. Clear the temporary OAuth query from browser history.
+        let (status, symbol, heading, message) = match self {
+            Self::Success => (
+                "success",
+                "M5 12l5 5L20 7",
+                "Вы вошли в Cotes",
+                "Вернитесь к заметкам в приложении. Эту вкладку можно закрыть.",
+            ),
+            Self::Cancelled => (
+                "cancel",
+                "M6 6l12 12M18 6L6 18",
+                "Вход отменён",
+                "Чтобы выбрать аккаунт, вернитесь в Cotes и начните вход заново.",
+            ),
+            Self::Error => (
+                "error",
+                "M12 5v9M12 19v.1",
+                "Не удалось войти",
+                "Вернитесь в Cotes. В настройках Google Drive можно проверить причину и повторить вход.",
+            ),
+        };
+        let script = "history.replaceState(null, '', location.pathname)";
+        let hash = STANDARD.encode(Sha256::digest(script));
+        let body = include_str!("../assets/sign-in.html")
+            .replace("{{script}}", script)
+            .replace("{{status}}", status)
+            .replace("{{symbol}}", symbol)
+            .replace("{{heading}}", heading)
+            .replace("{{message}}", message)
+            .replace(
+                "{{cat}}",
+                &STANDARD.encode(include_bytes!("../assets/Cotes.png")),
+            )
+            .replace(
+                "{{google}}",
+                &STANDARD.encode(include_bytes!("../assets/google-g.png")),
+            );
+        write!(
+            socket,
+            "HTTP/1.1 200 OK\r\n\
+            Content-Type: text/html; charset=utf-8\r\n\
+            Cache-Control: no-store\r\n\
+            Referrer-Policy: no-referrer\r\n\
+            Content-Security-Policy: default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-{hash}'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'\r\n\
+            Content-Length: {}\r\nConnection: close\r\n\r\n",
+            body.len()
+        )?;
+        socket.write_all(body.as_bytes())
+    }
+}

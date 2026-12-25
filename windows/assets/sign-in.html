@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{heading}} · Cotes</title>
+<script>{{script}}</script>
+<link rel="icon" href="data:image/png;base64,{{cat}}">
+<style>
+:root {
+  color-scheme:light dark;
+  --bg:#f4f3fb; --surface:#fff; --text:#201e30; --quiet:#646277;
+  --edge:#e6e3f1; --mist:#dfd6ff; --ink:#8058df; --orbit:#dbd0fa;
+  --key:#f7f6fc; --shadow:#52427c15; --mark:#188565;
+  font: 16px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+}
+@media(prefers-color-scheme:dark) {
+  :root {
+    --bg:#14131b; --surface:#22212c; --text:#f7f5ff; --quiet:#bbb8cd;
+    --edge:#383644; --mist:#33255b; --ink:#be9fff; --orbit:#51416f;
+    --key:#2d2b39; --shadow:#09071055; --mark:#238466;
+  }
+}
+* { box-sizing:border-box }
+body {
+  margin:0; min-height:100vh; min-height:100svh; padding:24px 14px;
+  display:grid; place-items:center; color:var(--text);
+  background:radial-gradient(ellipse at 50% 35%,var(--mist),transparent 68%),var(--bg);
+}
+body::before {
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background:radial-gradient(var(--ink) .85px,transparent 1px) center/22px 22px;
+  opacity:.19; mask-image:radial-gradient(ellipse,#000 15%,transparent 76%);
+}
+main {
+  position:relative; width:min(100%,460px); text-align:center;
+  background:var(--surface); border:1px solid var(--edge); border-radius:26px;
+  box-shadow:0 24px 68px var(--shadow),0 3px 10px var(--shadow);
+  padding:32px clamp(18px,5vw,40px) 23px;
+}
+header, footer { display:flex; align-items:center; justify-content:center; gap:9px; color:var(--quiet); font-size:14px }
+header { font-weight:500 }
+.art { width:244px; max-width:100%; position:relative; margin:18px auto 8px; aspect-ratio:244 / 154; color:var(--ink) }
+.art > svg { display:block; width:100% }
+.tile {
+  position:absolute; width:36%; left:32%; top:21%; aspect-ratio:1;
+  filter:drop-shadow(0 8px 10px #2b146427) drop-shadow(0 1px 1px #38276120);
+}
+.tile img { width:100%; display:block }
+.badge {
+  position:absolute; bottom:-7%; right:-10%; width:43%; border:3px solid white;
+  background:var(--mark); color:white; border-radius:50%; padding:5px;
+}
+.cancel { --mark:#746c8f }
+.error { --mark:#be4a55 }
+h1 { font-size:clamp(24px,5vw,32px); line-height:1.2; letter-spacing:-.035em; margin:0; font-weight:650 }
+p { margin:14px auto 30px; color:var(--quiet); max-width:34ch; text-wrap:balance }
+footer { border-top:1px solid var(--edge); padding-top:21px; flex-wrap:wrap; gap:6px; font-size:13px }
+footer span { margin-right:6px }
+kbd { font-size:12px; line-height:20px; font-family:inherit; font-weight:500; padding:2px 7px; min-width:26px;
+  border:1px solid var(--edge); border-bottom-width:2px; border-radius:6px; background:var(--key); color:var(--text) }
+@media (prefers-reduced-motion:no-preference) {
+  main { animation:enter .38s ease-out }
+  .tile { animation:enter .5s ease-out }
+  .badge { animation:pop .42s .24s both }
+  .stars { transform-origin:center; animation:shimmer 1s .1s ease-out both }
+  @keyframes enter { from {opacity:0;transform:translateY(10px)} }
+  @keyframes pop { 0% {transform:scale(0)} 70% {transform:scale(1.12)} 100% {transform:scale(1)} }
+  @keyframes shimmer { from {opacity:0; transform:scale(.75)} }
+}
+@media (max-height:510px) {
+  body {padding:10px} main {padding-block:16px} .art {width:164px;margin:5px auto} p {margin:9px auto 15px}
+  footer {padding-top:12px}
+}
+</style>
+<body class="{{status}}">
+<main>
+  <header><img src="data:image/png;base64,{{google}}" width="18" height="18" alt="">Вход через Google</header>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 244 154" fill="none">
+      <ellipse cx="122" cy="78" rx="104" ry="38" transform="rotate(-13 122 78)" stroke="var(--orbit)" stroke-dasharray="3 5" stroke-linecap="round"/>
+      <rect x="72" y="33" width="85" height="88" rx="16" transform="rotate(-14 114 77)" fill="#9271e9"/>
+      <rect x="87" y="31" width="84" height="87" rx="16" transform="rotate(12 129 74)" fill="#c8b5ff"/>
+      <g class="stars" fill="currentColor">
+        <path d="M43 37q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11M190 18q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M201 93q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7"/>
+        <circle cx="59" cy="111" r="3.5"/><circle cx="215" cy="44" r="2.5"/><circle cx="69" cy="26" r="2"/>
+      </g>
+    </svg>
+    <div class="tile">
+      <img src="data:image/png;base64,{{cat}}" alt="">
+      <svg class="badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="{{symbol}}"/></svg>
+    </div>
+  </div>
+  <h1>{{heading}}</h1>
+  <p>{{message}}</p>
+  <footer><span>Закрыть вкладку</span><kbd>Ctrl</kbd> + <kbd>W</kbd></footer>
+</main>
+</body>
+</html>

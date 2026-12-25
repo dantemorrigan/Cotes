@@ -5,6 +5,8 @@ mod model;
 #[cfg(any(windows, test))]
 mod session;
 #[cfg(windows)]
+mod sign_in_page;
+#[cfg(windows)]
 mod sound;
 #[cfg(any(windows, test))]
 mod storage;
