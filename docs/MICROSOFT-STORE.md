@@ -16,7 +16,21 @@
 
 ## Что нового
 
-0.9.2 — ранняя версия Cotes для Windows 10 и 11 x64. Перед первой синхронизацией рекомендуем сделать резервную копию на телефоне.
+В версии 0.9.2 можно выбрать русский, английский или язык системы. Переведены настройки, меню трея, сообщения об ошибках и страницы входа через Google. Перед первой синхронизацией рекомендуем сделать резервную копию на телефоне.
+
+## English (United States)
+
+Notes with Markdown, search and optional sync through your own Google Drive.
+
+Start a note on your phone and finish it on your PC. Cotes saves as you type, even offline. Sign in with the same Google account on Windows and Android to sync through a hidden app folder in your own Drive.
+
+Drag pinned notes into order, sort the rest by title or date, and find a note by its text or tags. Resize the editor, switch to focus mode or preview Markdown. Choose a light, dark or system theme and turn sounds and animations on or off independently.
+
+Import Markdown and text files, including ZIP archives. Export notes as a ZIP of Markdown files or back up the whole library as JSON. No ads or subscriptions. Local notes need no account.
+
+### What's new
+
+Version 0.9.2 adds English and Russian language settings. The tray menu, error messages and Google sign-in pages follow your language choice. Back up your phone notes before your first sync.
 
 ## Материалы для карточки
 

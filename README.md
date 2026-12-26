@@ -2,7 +2,7 @@
 
 **Cotes** — минималистичные заметки для Android и Windows. Хранятся на устройстве, а если захотите — синхронизируются между вашими устройствами через ваш собственный Google Drive. Никаких подписок, рекламы и серверов разработчика. Открыл — и пишешь.
 
-_Cotes is a minimal notes app for Android and Windows that keeps your notes on your device — or, if you sign in with Google, syncs them through your own Google Drive. No tracking. Android supports English and Russian. The Windows preview is in Russian._
+_Cotes is a minimal notes app for Android and Windows that keeps your notes on your device — or, if you sign in with Google, syncs them through your own Google Drive. No tracking. Both Android 1.2.8 and Windows 0.9.2 (preview) support English and Russian. [Download the APK or the Windows x64 ZIP](https://github.com/dantemorrigan/Cotes/releases). Extract the entire ZIP before running Cotes.exe. Back up your notes before syncing for the first time._
 
 <p>
   <img src="docs/screenshots/android-light-list.png" width="200" alt="Список заметок">
@@ -17,7 +17,7 @@ _Cotes is a minimal notes app for Android and Windows that keeps your notes on y
 
 [Светлая тема](docs/screenshots/windows-light.png)
 
-**Android 1.2.7** работает на телефонах и планшетах с Android 8 и новее. **[Windows 0.9.2](windows/README.md)** — ранняя версия для Windows 10 и 11 x64 на Rust. Перед первым обменом сохраните резервную копию. Для входа в Google при самостоятельной сборке Windows нужен OAuth-клиент Desktop из того же проекта Google Cloud.
+**Android 1.2.8** работает на телефонах и планшетах с Android 8 и новее. **[Windows 0.9.2](windows/README.md)** — ранняя версия для Windows 10 и 11 x64 на Rust. Перед первым обменом сохраните резервную копию. Для входа в Google при самостоятельной сборке Windows нужен OAuth-клиент Desktop из того же проекта Google Cloud.
 
 | Возможность | Android | Windows |
 |---|---|---|
@@ -29,6 +29,10 @@ _Cotes is a minimal notes app for Android and Windows that keeps your notes on y
 | Особенности | Свайпы, групповой выбор, обмен через системное меню, импорт из Keep, Evernote и других приложений | Боковая панель тегов, изменение ширины панелей, фокус, горячие клавиши и трей |
 
 Google Drive переносит текст, заголовки, закрепление и удаления. Порядок закреплённых и выбор сортировки хранятся на каждом устройстве отдельно. В меню сортировки можно отключить «Свой порядок закреплённых» и позже вернуть его.
+
+## Установка на Windows
+
+На странице [релизов](https://github.com/dantemorrigan/Cotes/releases) скачайте Cotes-Windows-x64-0.9.2.zip. Распакуйте все файлы и откройте Cotes.exe. Для портативной сборки нет подписи Authenticode. Нужен видеодрайвер с поддержкой OpenGL. Язык меняется в разделе «Настройки → Оформление». Локальные заметки хранятся без шифрования.
 
 ## Установка на Android
 
