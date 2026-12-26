@@ -100,8 +100,97 @@ fn file_row(ui: &mut Ui, c: Colors, mark: &str, title: &str, hint: &str) -> bool
     r.on_hover_cursor(CursorIcon::PointingHand).clicked()
 }
 
+use crate::lang::Language;
+
+fn language_mark(ui: &Ui, c: Colors, center: Pos2, mode: Language) {
+    let rect = Rect::from_center_size(center, vec2(24., 16.));
+    let p = ui.painter();
+    match mode {
+        Language::System => {
+            let stroke = Stroke::new(1.45, c.accent);
+            p.circle_stroke(center, 9., stroke);
+            p.add(egui::epaint::EllipseShape::stroke(
+                center,
+                vec2(4., 9.),
+                stroke,
+            ));
+            p.hline(center.x - 9. ..=center.x + 9., center.y, stroke);
+        }
+        Language::Ru => {
+            p.rect_filled(rect, 3., Color32::WHITE);
+            p.rect_filled(rect.with_min_y(center.y), 3., rgb(0xd52b1e));
+            p.rect_filled(rect.shrink2(vec2(0., 16. / 3.)), 0., rgb(0x0039a6));
+        }
+        Language::En => {
+            let red = rgb(0xc8102e);
+            p.rect_filled(rect, 3., rgb(0x012169));
+            let inner = ui.painter_at(rect.shrink(0.7));
+            for corner in [
+                rect.left_top(),
+                rect.left_bottom(),
+                rect.right_top(),
+                rect.right_bottom(),
+            ] {
+                let direction = corner - center;
+                let offset = direction.rot90().normalized() * 0.65;
+                inner.line_segment([center, corner], Stroke::new(3., Color32::WHITE));
+                inner.line_segment([center + offset, corner + offset], Stroke::new(1.2, red));
+            }
+            for (width, ink) in [(5.2, Color32::WHITE), (3.1, red)] {
+                p.hline(rect.x_range(), center.y, Stroke::new(width, ink));
+                p.vline(center.x, rect.y_range(), Stroke::new(width, ink));
+            }
+        }
+    }
+    if mode != Language::System {
+        p.rect_stroke(
+            rect,
+            3.,
+            Stroke::new(0.8, Color32::from_black_alpha(42)),
+            StrokeKind::Inside,
+        );
+    }
+}
+
+fn language_tile(ui: &mut Ui, c: Colors, width: f32, mode: Language, label: &str) -> bool {
+    let (rect, response) = ui.allocate_exact_size(vec2(width, 42.), Sense::click());
+    let selected = mode == Language::current();
+    response
+        .widget_info(|| WidgetInfo::selected(WidgetType::SelectableLabel, true, selected, label));
+    let t = ui
+        .ctx()
+        .animate_bool(response.id.with("language"), selected);
+    let edge = mix(
+        mix(c.line, c.muted, hover(ui, &response) * 0.45),
+        c.accent,
+        t,
+    );
+    ui.painter().rect(
+        rect,
+        9.,
+        mix(c.list, c.tint, t),
+        Stroke::new(1. + t, edge),
+        StrokeKind::Inside,
+    );
+    language_mark(ui, c, rect.left_center() + vec2(24., 0.), mode);
+    caption(
+        ui,
+        rect.left_center() + vec2(46., 0.),
+        label,
+        bold(13.),
+        mix(c.ink, c.accent, t),
+        width - 78.,
+    );
+    if t > 0. {
+        let pos = rect.right_center() - vec2(20., 0.);
+        ui.painter().circle_filled(pos, 9. * t, c.accent);
+        icon(ui, pos, ic::CHECKMARK, 14., c.on_accent.gamma_multiply(t));
+    }
+    response.on_hover_cursor(CursorIcon::PointingHand).clicked() && !selected
+}
+
 fn theme_tile(ui: &mut Ui, c: Colors, width: f32, pref: ThemePreference, title: &str) {
-    let (rect, r) = ui.allocate_exact_size(vec2(width, 114.), Sense::click());
+    let (rect, r) = ui.allocate_exact_size(vec2(width, 104.), Sense::click());
     let selected = ui.ctx().options(|o| o.theme_preference == pref);
     let t = ui.ctx().animate_bool(r.id.with("selected"), selected);
     let edge = mix(mix(c.line, c.muted, hover(ui, &r) * 0.45), c.accent, t);
@@ -252,25 +341,21 @@ impl App {
         remove
     }
     fn appearance(&mut self, ui: &mut Ui, c: Colors) {
-        use crate::lang::Language;
+        ui.label(
+            RichText::new(tr!("Язык", "Language"))
+                .font(bold(16.))
+                .color(c.ink),
+        );
+        ui.add_space(4.);
         ui.horizontal(|ui| {
-            ui.label(
-                RichText::new(tr!("Язык", "Language"))
-                    .font(bold(16.))
-                    .color(c.ink),
-            );
-            ui.add_space(12.);
-            let current = Language::current();
+            ui.spacing_mut().item_spacing.x = 12.;
+            let width = (ui.available_width() - 24.) / 3.;
             for (mode, label) in [
                 (Language::System, tr!("Системный", "System")),
                 (Language::Ru, "Русский"),
                 (Language::En, "English"),
             ] {
-                if ui
-                    .selectable_label(mode == current, RichText::new(label).size(14.))
-                    .clicked()
-                    && mode != current
-                {
+                if language_tile(ui, c, width, mode, label) {
                     match mode.save(&self.token.with_file_name("language.txt")) {
                         Ok(()) => {
                             self.status.clear();
@@ -331,7 +416,7 @@ impl App {
         }
     }
     fn switch(ui: &mut Ui, c: Colors, label: &str, detail: &str, enabled: &mut bool) {
-        let (rect, r) = ui.allocate_exact_size(vec2(ui.available_width(), 60.), Sense::click());
+        let (rect, r) = ui.allocate_exact_size(vec2(ui.available_width(), 54.), Sense::click());
         let hover_t = hover(ui, &r);
         ui.painter().rect(
             rect,
@@ -465,7 +550,7 @@ impl App {
                 ctx.request_repaint()
             }
             ui.add_space(11.);
-            let height = (ctx.screen_rect().height() - 186.).clamp(120., 340.);
+            let height = (ctx.screen_rect().height() - 186.).clamp(120., 370.);
             ui.allocate_ui_with_layout(vec2(540., height), Layout::top_down(Align::Min), |ui| {
                 ui.set_opacity(0.25 + 0.75 * t);
                 ui.add_space((1. - t) * 7.);
