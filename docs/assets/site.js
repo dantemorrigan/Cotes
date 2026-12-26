@@ -65,7 +65,7 @@ function setLanguage(lang) {
   document.title = t.title;
   document.querySelector('meta[name="description"]').content = t.description;
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = t[el.dataset.t]);
-  for (const link of document.querySelectorAll('.downloads a')) link.title = t[link.className];
+  for (const link of document.querySelectorAll('.downloads a:not(.rustore)')) link.title = t[link.className];
   switcher.querySelector('span').textContent = lang.toUpperCase();
   for (const link of menu.children) link.setAttribute('aria-current', link.lang === lang);
   document.querySelector('.brand').href = '?lang=' + lang;
@@ -131,7 +131,7 @@ function message(text) {
   timeout = setTimeout(() => notice.hidden = true, 9000);
 }
 dismiss.onclick = () => notice.hidden = true;
-for (const link of document.querySelectorAll('.downloads a')) {
+for (const link of document.querySelectorAll('.downloads a:not(.rustore)')) {
   link.onclick = () => message(t[link.className]);
 }
 
