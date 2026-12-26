@@ -70,8 +70,17 @@ function setLanguage(lang) {
   notice.hidden = true;
 }
 
-const requested = new URLSearchParams(location.search).get('lang') || preference('cotes-lang');
-setLanguage(['ru', 'en'].includes(requested) ? requested : navigator.language.startsWith('ru') ? 'ru' : 'en');
+function initialLanguage() {
+  const requested = new URLSearchParams(location.search).get('lang');
+  const locales = [requested, navigator.language, ...(navigator.languages || [])];
+  for (const locale of locales) {
+    const lang = locale?.toLowerCase().split('-')[0];
+    if (Object.hasOwn(copy, lang)) return lang;
+  }
+  return 'en';
+}
+
+setLanguage(initialLanguage());
 
 function toggleMenu(show) {
   menu.hidden = !show;
@@ -82,7 +91,6 @@ for (const link of menu.children) {
   link.onclick = event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    preference('cotes-lang', link.lang);
     setLanguage(link.lang);
     toggleMenu(false);
     switcher.focus();

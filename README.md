@@ -1,8 +1,7 @@
 [![Cotes — Открыл — и пишешь.](docs/assets/cover.jpg)](https://dantemorrigan.github.io/Cotes/)
 
 <p align="center">
-  <a href="https://dantemorrigan.github.io/Cotes/?lang=ru">Официальный сайт</a> ·
-  <a href="https://dantemorrigan.github.io/Cotes/?lang=en">Website in English</a> ·
+  <a href="https://dantemorrigan.github.io/Cotes/">Официальный сайт / Website</a> ·
   <a href="https://github.com/dantemorrigan/Cotes/releases">Все версии / All releases</a>
 </p>
 
