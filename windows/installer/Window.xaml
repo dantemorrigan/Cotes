@@ -1,0 +1,111 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="740" Height="450" WindowStyle="None" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" AllowsTransparency="True" Background="Transparent"
+        FontFamily="Segoe UI" Foreground="#FFFAF0" UseLayoutRounding="True" Title="Cotes">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#FFFAF0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border CornerRadius="15" Background="{TemplateBinding Background}">
+              <Grid>
+                <Border Name="Hover" CornerRadius="15"/>
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Hover" Property="Background" Value="#30D3B2FF"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Hover" Property="Background" Value="#60BC9AF2"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Hover" Property="BorderBrush" Value="#F6AC61"/>
+                <Setter TargetName="Hover" Property="BorderThickness" Value="2"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value=".6"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Viewbox>
+    <Border Name="Scene" CornerRadius="20" Width="740" Height="450"
+            BorderBrush="#45FFFFFF" BorderThickness="1" Background="#171334">
+      <Grid>
+        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="34,24,0,0" Orientation="Horizontal">
+          <Image Name="Logo" Width="34" Height="34" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <TextBlock Name="VersionText" Margin="12,0,0,0" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#EEE9FF"/>
+        </StackPanel>
+        <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,18,18,0" Orientation="Horizontal">
+          <Border CornerRadius="18" Background="#30181439" BorderBrush="#57FFFFFF" BorderThickness="1" Padding="3">
+            <StackPanel Orientation="Horizontal">
+              <Button Name="Russian" Width="40" Height="28" Content="RU" ToolTip="Русский" AutomationProperties.Name="Русский"/>
+              <Button Name="English" Width="40" Height="28" Content="EN" ToolTip="English" AutomationProperties.Name="English"/>
+            </StackPanel>
+          </Border>
+          <Button Name="CloseButton" Margin="12,0,0,0" Width="36" Height="36">
+            <Path Data="M0 0L13 13M13 0L0 13" Stroke="#FFFAF0" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+          </Button>
+        </StackPanel>
+        <Canvas Margin="48,0,0,0" Width="340" HorizontalAlignment="Left">
+          <StackPanel Orientation="Horizontal" Canvas.Top="72" Canvas.Left="-4">
+            <TextBlock Text="Cotes" FontSize="78" FontWeight="Bold" Foreground="#FFFAF0"/>
+            <Path Margin="2,16,0,0" Fill="#FFDEAA" VerticalAlignment="Top"
+                  Data="M11 7Q12 23 22 24Q12 25 11 41Q10 25 0 24Q10 23 11 7 M27 0Q28 8 33 9Q28 10 27 18Q26 10 21 9Q26 8 27 0"/>
+          </StackPanel>
+          <TextBlock Name="Headline" Canvas.Top="171" FontSize="25" FontWeight="SemiBold" Foreground="#E1CBFF"/>
+          <TextBlock Name="Message" Canvas.Top="221" Width="333" FontSize="15.5" Foreground="#EEEAFD"
+                     LineHeight="22" TextWrapping="Wrap"/>
+          <CheckBox Name="Desktop" Canvas.Top="286" FontSize="15" Foreground="#FFF9F3" Cursor="Hand">
+            <CheckBox.Template>
+              <ControlTemplate TargetType="CheckBox">
+                <StackPanel Orientation="Horizontal" Height="32" Background="Transparent">
+                  <Border Name="Box" CornerRadius="5" Width="20" Height="20" BorderBrush="#CCDDD0FC"
+                          BorderThickness="1.4" Background="#40150C34">
+                    <Path Name="Check" Visibility="Collapsed" Data="M1 5L5 9L12 1" Stroke="#251544" StrokeThickness="2.1"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                          VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                  </Border>
+                  <ContentPresenter VerticalAlignment="Center" Margin="10,0,0,1"/>
+                </StackPanel>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="IsChecked" Value="True">
+                    <Setter TargetName="Box" Property="Background" Value="#E1CAFF"/>
+                    <Setter TargetName="Check" Property="Visibility" Value="Visible"/>
+                  </Trigger>
+                  <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Box" Property="BorderBrush" Value="White"/>
+                  </Trigger>
+                  <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter TargetName="Box" Property="BorderBrush" Value="#FFCC85"/>
+                  </Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </CheckBox.Template>
+          </CheckBox>
+          <Button Name="Action" Canvas.Top="338" IsDefault="True" Width="276" Height="54"
+                  Background="#FFFAF0" Foreground="#201738" FontSize="18">
+            <StackPanel Orientation="Horizontal">
+              <Path Name="Arrow" Data="M10 1V14M4 8L10 14L16 8M1 14V18Q1 20 3 20H17Q19 20 19 18V14"
+                    Margin="0,0,12,0" Stroke="#291D45" StrokeThickness="2" StrokeStartLineCap="Round"
+                    StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center"/>
+              <TextBlock Name="ActionText"/>
+            </StackPanel>
+          </Button>
+          <ProgressBar Name="Progress" Canvas.Top="322" Width="276" Height="6" Visibility="Collapsed"
+                       Foreground="#E7CCFC" Background="#474174" BorderThickness="0"/>
+        </Canvas>
+      </Grid>
+    </Border>
+  </Viewbox>
+</Window>

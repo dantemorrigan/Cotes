@@ -1,0 +1,33 @@
+name: Windows installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['windows/installer/**', '.github/workflows/setup.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the published Windows build
+        shell: pwsh
+        run: |
+          $url = 'https://github.com/dantemorrigan/Cotes/releases/download/windows-v0.9.2/Cotes-Windows-x64-0.9.2.zip'
+          Invoke-WebRequest $url -OutFile portable.zip
+          if ((Get-FileHash portable.zip).Hash -ne 'b75ff68975839095260a0c1875b7e4cd809eb0d204f9d1df9f8f906e2dc281e1') {
+            throw 'Unexpected portable ZIP checksum'
+          }
+          Expand-Archive -LiteralPath portable.zip -DestinationPath portable
+      - name: Build the bilingual offline installer
+        run: ./windows/installer/Build.ps1 -Portable portable -OutDir dist
+      - name: Verify install, repair, shortcuts and removal
+        run: ./windows/installer/Smoke.ps1 -Setup dist/Cotes-Setup-0.9.2-x64.exe -Portable portable
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cotes-Setup-0.9.2-x64
+          path: dist/Cotes-Setup-0.9.2-x64.exe*
+          if-no-files-found: error
+          compression-level: 0

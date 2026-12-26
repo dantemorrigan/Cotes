@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="$(var.ProductCode)" Name="Cotes" Manufacturer="Cotes" Language="1033"
+           Version="$(var.Version)" UpgradeCode="1ACBABC8-7932-4463-92ED-C5C563C87F47">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" />
+    <MajorUpgrade AllowSameVersionUpgrades="yes" Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="A newer version of Cotes is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Condition Message="Cotes requires 64-bit Windows.">Installed OR VersionNT64</Condition>
+    <Icon Id="Cotes.ico" SourceFile="$(var.Payload)\Cotes.ico" />
+    <Property Id="ARPPRODUCTICON" Value="Cotes.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://dantemorrigan.github.io/Cotes/" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+    <Property Id="MSIRESTARTMANAGERCONTROL" Value="DisableShutdown" />
+    <Property Id="CREATE_DESKTOP" Value="0" Secure="yes" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="UserPrograms" Name="Programs">
+          <Directory Id="INSTALLFOLDER" Name="Cotes">
+            <Component Id="Files" Guid="5CB612C3-60A1-4BD9-BEAB-E2D357E0C968" Win64="yes">
+              <File Id="CotesExe" Source="$(var.Payload)\Cotes.exe" />
+              <File Id="CotesIcon" Source="$(var.Payload)\Cotes.ico" />
+              <File Id="Readme" Source="$(var.Payload)\README.md" />
+              <File Id="FluentLicense" Source="$(var.Payload)\Fluent-LICENSE.txt" />
+              <File Id="InterLicense" Source="$(var.Payload)\Inter-OFL.txt" />
+              <RegistryValue Root="HKCU" Key="Software\Cotes\Setup" Name="Version"
+                             Type="string" Value="[ProductVersion]" KeyPath="yes" />
+              <RemoveFolder Id="AppDir" On="uninstall" />
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Component Id="StartMenu" Guid="37AE7403-C1D9-45A9-9F8D-B65DDF34D4BB" Win64="yes">
+          <Shortcut Id="StartLink" Name="Cotes" Target="[#CotesExe]" WorkingDirectory="INSTALLFOLDER" />
+          <RegistryValue Root="HKCU" Key="Software\Cotes\Setup" Name="Menu" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Directory>
+      <Directory Id="DesktopFolder">
+        <Component Id="Desktop" Guid="A79BE31B-E7B4-41D5-904B-C09B6B816F16" Win64="yes" Transitive="yes">
+          <Condition>CREATE_DESKTOP = "1"</Condition>
+          <Shortcut Id="DesktopLink" Name="Cotes" Target="[#CotesExe]" WorkingDirectory="INSTALLFOLDER" />
+          <RegistryValue Root="HKCU" Key="Software\Cotes\Setup" Name="Desktop" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </Directory>
+    <Feature Id="Core" Level="1">
+      <ComponentRef Id="Files" />
+      <ComponentRef Id="StartMenu" />
+      <ComponentRef Id="Desktop" />
+    </Feature>
+  </Product>
+</Wix>
