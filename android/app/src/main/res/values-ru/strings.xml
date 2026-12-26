@@ -154,7 +154,7 @@
     <string name="import_help_notion">Settings → General → Export all workspace content → Markdown &amp; CSV. Выберите .zip.</string>
     <string name="import_help_obsidian_name">Obsidian</string>
     <string name="import_help_obsidian">Заметки — обычные файлы .md в папке хранилища. Выберите файлы или .zip с папкой.</string>
-    <string name="import_help_other_name">Markor, others</string>
+    <string name="import_help_other_name">Markor и другие</string>
     <string name="import_help_other">Любые файлы Markdown или текст, либо .zip с ними.</string>
     <string name="import_help_footer">Можно выбрать сразу несколько файлов. Заметки, которые уже есть в Cotes, пропускаются, теги становятся #тегами в конце заметки, а заметки из корзины не переносятся.</string>
     <string name="import_source_text">текстовых файлов</string>
@@ -201,7 +201,10 @@
     <string name="sign_out_text">Заметки останутся на этом устройстве и в вашем Google Drive. Просто перестанут синхронизироваться, пока вы снова не войдёте.</string>
     <string name="sign_in_failed_title">Не удалось войти</string>
     <string name="sign_in_failed">Что-то пошло не так (%1$s). Попробуйте ещё раз.</string>
-    <string name="sign_in_offline">Нет подключения к интернету. Подключитесь и попробуйте снова.</string>
+    <string name="sign_in_offline">Не удалось связаться с Google. Проверьте соединение и повторите попытку.</string>
+    <string name="sign_in_expired">Google отклонил авторизацию. Войдите ещё раз.</string>
+    <string name="sign_in_tls">Не удалось установить защищённое соединение с Google. Проверьте дату, время и сеть.</string>
+    <string name="sign_in_unknown">Не удалось подтвердить аккаунт Google. Повторите попытку.</string>
     <string name="sign_in_setup_error">Вход через Google ещё не настроен для этой версии приложения.</string>
     <string name="signed_in">Вы вошли как %1$s</string>
     <string name="signed_out">Вы вышли. Заметки остались на этом устройстве.</string>

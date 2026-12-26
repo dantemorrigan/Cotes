@@ -64,6 +64,9 @@ import androidx.compose.ui.unit.sp
 import io.github.dantemorrigan.cotes.R
 import io.github.dantemorrigan.cotes.Sound
 import io.github.dantemorrigan.cotes.Sounds
+import io.github.dantemorrigan.cotes.sync.resolveAuthorization
+import io.github.dantemorrigan.cotes.sync.DriveException
+import io.github.dantemorrigan.cotes.sync.AuthExpiredException
 import io.github.dantemorrigan.cotes.sync.GoogleAuth
 import io.github.dantemorrigan.cotes.sync.SignInResult
 import io.github.dantemorrigan.cotes.sync.SyncAccount
@@ -125,10 +128,13 @@ fun rememberGoogleSignIn(sync: SyncManager, onResult: (SignInResult?) -> Unit): 
             return@rememberLauncherForActivityResult
         }
         busy = true
-        when (val t = GoogleAuth.tokenFromConsent(context, res.data)) {
-            is GoogleAuth.Result.Token -> scope.launch { finish(email, t.token) }
-            is GoogleAuth.Result.Failed -> failed(t.error)
-            is GoogleAuth.Result.NeedsConsent -> done(null)
+        scope.launch {
+            val result = GoogleAuth.tokenFromConsent(context, res.data)
+            when (val t = resolveAuthorization(result) { GoogleAuth.token(context, email) }) {
+                is GoogleAuth.Result.Token -> finish(email, t.token)
+                is GoogleAuth.Result.Failed -> failed(t.error)
+                is GoogleAuth.Result.NeedsConsent -> done(null)
+            }
         }
     }
 
@@ -136,7 +142,7 @@ fun rememberGoogleSignIn(sync: SyncManager, onResult: (SignInResult?) -> Unit): 
         busy = true
         pendingEmail = email
         scope.launch {
-            when (val t = GoogleAuth.token(context, email)) {
+            when (val t = resolveAuthorization { GoogleAuth.token(context, email) }) {
                 is GoogleAuth.Result.Token -> finish(email, t.token)
                 is GoogleAuth.Result.NeedsConsent ->
                     runCatching { consent.launch(IntentSenderRequest.Builder(t.intent).build()) }
@@ -175,7 +181,13 @@ fun Resources.signInError(result: SignInResult?): String? = when (result) {
     null, SignInResult.Success -> null
     SignInResult.Offline -> getString(R.string.sign_in_offline)
     SignInResult.SetupError -> getString(R.string.sign_in_setup_error)
-    is SignInResult.Failed -> getString(R.string.sign_in_failed, result.error.message ?: result.error.javaClass.simpleName)
+    is SignInResult.Failed -> when (val error = result.error) {
+        is AuthExpiredException -> getString(R.string.sign_in_expired)
+        is DriveException -> getString(R.string.sign_in_failed, "HTTP ${error.code}")
+        is javax.net.ssl.SSLException -> getString(R.string.sign_in_tls)
+        is com.google.android.gms.common.api.ApiException -> getString(R.string.sign_in_failed, "Google ${error.statusCode}")
+        else -> getString(R.string.sign_in_unknown)
+    }
 }
 
 @Composable

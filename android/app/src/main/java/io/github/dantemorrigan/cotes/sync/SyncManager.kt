@@ -158,11 +158,21 @@ class SyncManager private constructor(private val context: Context, private val 
     suspend fun signIn(email: String, token: String): SignInResult = scope.async { doSignIn(email, token) }.await()
 
     private suspend fun doSignIn(email: String, token: String): SignInResult {
-        val profile = try {
-            DriveApi(token).profile()
+        val verified = try {
+            verifyProfile(email, token, renew = { expired ->
+                GoogleAuth.clearToken(context, expired)
+                when (val fresh = GoogleAuth.token(context, email)) {
+                    is GoogleAuth.Result.Token -> fresh.token
+                    is GoogleAuth.Result.Failed -> throw fresh.error
+                    is GoogleAuth.Result.NeedsConsent -> throw AuthExpiredException()
+                }
+            }) { DriveApi(it).profile() }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
         } catch (e: Exception) {
             return failure(e)
         }
+        val profile = verified.profile
         // Прошлый вход мог быть в другой аккаунт: начинаем сравнение с нуля.
         writeBase(emptyMap())
         val avatar = profile.photoUrl?.let { downloadAvatar(it) }
@@ -173,7 +183,7 @@ class SyncManager private constructor(private val context: Context, private val 
             .apply()
         _state.value = SyncState(SyncAccount(email, profile.name.ifEmpty { email }, avatar), SyncStatus.Idle, 0L)
         // Заметки догружаются в фоне и появляются в списке по мере поступления: вход не ждёт сотен запросов.
-        scope.launch { sync(token) }
+        scope.launch { sync(verified.token) }
         return SignInResult.Success
     }
 
@@ -364,7 +374,7 @@ class SyncManager private constructor(private val context: Context, private val 
         e is DriveException && e.code == 403 && e.reason == "accessNotConfigured" -> SyncStatus.SetupError
         e is AuthExpiredException -> SyncStatus.NeedsSignIn
         e is DriveException -> SyncStatus.Failed
-        e is IOException -> SyncStatus.Offline
+        transientConnection(e) -> SyncStatus.Offline
         else -> SyncStatus.Failed
     }
 

@@ -193,7 +193,10 @@
     <string name="sign_out_text">Notes stay on this device and in your Google Drive. They just won’t sync until you sign in again.</string>
     <string name="sign_in_failed_title">Couldn’t sign in</string>
     <string name="sign_in_failed">Something went wrong (%1$s). Please try again.</string>
-    <string name="sign_in_offline">No internet connection. Connect and try again.</string>
+    <string name="sign_in_offline">Couldn’t reach Google. Check your connection and try again.</string>
+    <string name="sign_in_expired">Google rejected the sign-in. Please sign in again.</string>
+    <string name="sign_in_tls">Couldn’t establish a secure connection to Google. Check the device clock and network.</string>
+    <string name="sign_in_unknown">Couldn’t verify the Google account. Please try again.</string>
     <string name="sign_in_setup_error">Google sign-in isn’t set up for this version of the app yet.</string>
     <string name="signed_in">Signed in as %1$s</string>
     <string name="signed_out">Signed out. Notes stay on this device.</string>

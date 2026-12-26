@@ -13,6 +13,7 @@ import com.google.android.gms.common.GoogleApiAvailability
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.gms.common.api.Scope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
@@ -52,18 +53,20 @@ object GoogleAuth {
         val token = result.accessToken
         when {
             result.hasResolution() && pending != null -> Result.NeedsConsent(pending)
-            token != null -> Result.Token(token)
+            !token.isNullOrBlank() -> Result.Token(token)
             else -> Result.Failed(IllegalStateException("no token"))
         }
     } catch (e: Exception) {
+        if (e is CancellationException) throw e
         Result.Failed(e)
     }
 
     /** Ответ экрана согласия. */
     fun tokenFromConsent(context: Context, data: Intent?): Result = try {
         val token = Identity.getAuthorizationClient(context).getAuthorizationResultFromIntent(data).accessToken
-        if (token != null) Result.Token(token) else Result.Failed(IllegalStateException("no token"))
+        if (!token.isNullOrBlank()) Result.Token(token) else Result.Failed(IllegalStateException("no token"))
     } catch (e: Exception) {
+        if (e is CancellationException) throw e
         Result.Failed(e)
     }
 
