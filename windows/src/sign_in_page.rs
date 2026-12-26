@@ -16,25 +16,37 @@ impl Outcome {
             Self::Success => (
                 "success",
                 "M5 12l5 5L20 7",
-                "Вы вошли в Cotes",
-                "Вернитесь к заметкам в приложении. Эту вкладку можно закрыть.",
+                tr!("Вы вошли в Cotes", "Signed in to Cotes"),
+                tr!(
+                    "Вернитесь к заметкам в приложении. Эту вкладку можно закрыть.",
+                    "Return to your notes in Cotes. You can close this tab."
+                ),
             ),
             Self::Cancelled => (
                 "cancel",
                 "M6 6l12 12M18 6L6 18",
-                "Вход отменён",
-                "Чтобы выбрать аккаунт, вернитесь в Cotes и начните вход заново.",
+                tr!("Вход отменён", "Sign-in cancelled"),
+                tr!(
+                    "Чтобы выбрать аккаунт, вернитесь в Cotes и начните вход заново.",
+                    "Return to Cotes and start sign-in again to choose an account."
+                ),
             ),
             Self::Error => (
                 "error",
                 "M12 5v9M12 19v.1",
-                "Не удалось войти",
-                "Вернитесь в Cotes. В настройках Google Drive можно проверить причину и повторить вход.",
+                tr!("Не удалось войти", "Could not sign in"),
+                tr!(
+                    "Вернитесь в Cotes. В настройках Google Drive можно проверить причину и повторить вход.",
+                    "Return to Cotes. Open Google Drive settings to see what happened and try again."
+                ),
             ),
         };
         let script = "history.replaceState(null, '', location.pathname)";
         let hash = STANDARD.encode(Sha256::digest(script));
         let body = include_str!("../assets/sign-in.html")
+            .replace("{{lang}}", tr!("ru", "en"))
+            .replace("{{signin}}", tr!("Вход через Google", "Google sign-in"))
+            .replace("{{close}}", tr!("Закрыть вкладку", "Close tab"))
             .replace("{{script}}", script)
             .replace("{{status}}", status)
             .replace("{{symbol}}", symbol)

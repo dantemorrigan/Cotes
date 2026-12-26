@@ -1,4 +1,6 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
+#[macro_use]
+mod lang;
 #[cfg(windows)]
 mod google;
 #[cfg(any(windows, test))]
@@ -31,10 +33,11 @@ pub static RTSS_HOOKS_COMPATIBILITY: u32 = 0;
 
 #[cfg(windows)]
 fn main() {
+    lang::init();
     if let Err(e) = ui::run() {
         rfd::MessageDialog::new()
             .set_title("Cotes")
-            .set_description(format!("{e:#}"))
+            .set_description(lang::error(&e))
             .show();
     }
 }

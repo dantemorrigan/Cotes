@@ -1,6 +1,6 @@
 [package]
 name = "cotes"
-version = "0.9.1"
+version = "0.9.2"
 edition = "2024"
 
 [dependencies]
@@ -28,7 +28,7 @@ egui_commonmark = {version="0.20", default-features=false}
 rfd = {version="0.15", default-features=false}
 webbrowser = "1"
 raw-window-handle = "0.6"
-windows-sys = {version="0.59", features=["Win32_Media_Audio","Win32_Security_Authorization","Win32_Storage_FileSystem","Win32_Security_Cryptography","Win32_Foundation","Win32_UI_Shell","Win32_UI_WindowsAndMessaging","Win32_System_LibraryLoader"]}
+windows-sys = {version="0.59", features=["Win32_Globalization","Win32_Media_Audio","Win32_Security_Authorization","Win32_Storage_FileSystem","Win32_Security_Cryptography","Win32_Foundation","Win32_UI_Shell","Win32_UI_WindowsAndMessaging","Win32_System_LibraryLoader"]}
 
 [profile.release]
 strip = true

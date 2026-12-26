@@ -2,7 +2,7 @@ param(
     [Parameter(Mandatory)][string]$Name,
     [Parameter(Mandatory)][string]$Publisher,
     [Parameter(Mandatory)][string]$PublisherDisplayName,
-    [string]$Zip = "$PSScriptRoot\..\Cotes-Windows-x64-0.9.1.zip",
+    [string]$Zip = "$PSScriptRoot\..\Cotes-Windows-x64-0.9.2.zip",
     [string]$DisplayName = 'Cotes'
 )
 $ErrorActionPreference = 'Stop'
@@ -12,7 +12,7 @@ $sdk = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\makeapp
 $work = Join-Path $PSScriptRoot ([guid]::NewGuid())
 $stage = Join-Path $work 'package'
 $check = Join-Path $work 'verify'
-$out = Join-Path (Split-Path -Parent $PSScriptRoot) 'Cotes-Windows-x64-0.9.1.msix'
+$out = Join-Path (Split-Path -Parent $PSScriptRoot) 'Cotes-Windows-x64-0.9.2.msix'
 if (Test-Path $out) { throw "Move previous package first: $out" }
 if (Test-Path "$Zip.sha256") {
     if ((Get-FileHash $Zip).Hash -ne ((Get-Content "$Zip.sha256" -First 1) -split '\s+')[0]) { throw 'ZIP checksum mismatch' }

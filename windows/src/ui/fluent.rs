@@ -155,7 +155,7 @@ pub fn primary(ui: &mut Ui, c: Colors, width: f32) -> bool {
     let (rect, r) = ui.allocate_exact_size(vec2(width, 38.), Sense::click());
     let r = r
         .on_hover_cursor(CursorIcon::PointingHand)
-        .on_hover_text("Новая заметка   Ctrl+N");
+        .on_hover_text(tr!("Новая заметка   Ctrl+N", "New note   Ctrl+N"));
     let t = hover(ui, &r);
     let fill = mix(
         c.accent,
@@ -172,7 +172,7 @@ pub fn primary(ui: &mut Ui, c: Colors, width: f32) -> bool {
     ui.painter().text(
         mid + vec2(12., 0.),
         Align2::CENTER_CENTER,
-        "Новая заметка",
+        tr!("Новая заметка", "New note"),
         bold(14.),
         c.on_accent,
     );

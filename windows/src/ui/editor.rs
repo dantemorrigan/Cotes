@@ -52,7 +52,10 @@ impl App {
                 } else {
                     ic::PANEL_LEFT_CONTRACT
                 },
-                "Показать или скрыть панели   Ctrl+Shift+F",
+                tr!(
+                    "Показать или скрыть панели   Ctrl+Shift+F",
+                    "Show or hide panels   Ctrl+Shift+F"
+                ),
                 self.zen,
             ) {
                 self.zen = !self.zen
@@ -77,15 +80,35 @@ impl App {
                         }
                     }
                     let items = [
-                        (ic::TEXT_HEADER_1, "Заголовок", "# ", ""),
-                        (ic::TEXT_BOLD, "Полужирный   Ctrl+B", "**", "**"),
-                        (ic::TEXT_ITALIC, "Курсив   Ctrl+I", "*", "*"),
-                        (ic::TEXT_STRIKETHROUGH, "Зачёркнутый", "~~", "~~"),
-                        (ic::TEXT_BULLET_LIST_LTR, "Список", "- ", ""),
-                        (ic::CHECKBOX_CHECKED, "Задача", "- [ ] ", ""),
-                        (ic::TEXT_QUOTE, "Цитата", "> ", ""),
-                        (ic::LINK, "Ссылка   Ctrl+K", "[", "](https://)"),
-                        (ic::CODE, "Код", "`", "`"),
+                        (ic::TEXT_HEADER_1, tr!("Заголовок", "Heading"), "# ", ""),
+                        (
+                            ic::TEXT_BOLD,
+                            tr!("Полужирный   Ctrl+B", "Bold   Ctrl+B"),
+                            "**",
+                            "**",
+                        ),
+                        (
+                            ic::TEXT_ITALIC,
+                            tr!("Курсив   Ctrl+I", "Italic   Ctrl+I"),
+                            "*",
+                            "*",
+                        ),
+                        (
+                            ic::TEXT_STRIKETHROUGH,
+                            tr!("Зачёркнутый", "Strikethrough"),
+                            "~~",
+                            "~~",
+                        ),
+                        (ic::TEXT_BULLET_LIST_LTR, tr!("Список", "List"), "- ", ""),
+                        (ic::CHECKBOX_CHECKED, tr!("Задача", "Task"), "- [ ] ", ""),
+                        (ic::TEXT_QUOTE, tr!("Цитата", "Quote"), "> ", ""),
+                        (
+                            ic::LINK,
+                            tr!("Ссылка   Ctrl+K", "Link   Ctrl+K"),
+                            "[",
+                            "](https://)",
+                        ),
+                        (ic::CODE, tr!("Код", "Code"), "`", "`"),
                     ];
                     for (code, label, left, right) in items {
                         if ui.available_width() < 160. {
@@ -99,7 +122,7 @@ impl App {
                 }
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     ui.add_space(10.);
-                    if tool(ui, c, ic::DELETE, "Удалить", false) {
+                    if tool(ui, c, ic::DELETE, tr!("Удалить", "Delete"), false) {
                         self.confirm = true
                     }
                     if tool(
@@ -107,9 +130,9 @@ impl App {
                         c,
                         if n.pinned { ic::PIN_OFF } else { ic::PIN },
                         if n.pinned {
-                            "Открепить"
+                            tr!("Открепить", "Unpin")
                         } else {
-                            "Закрепить"
+                            tr!("Закрепить", "Pin")
                         },
                         n.pinned,
                     ) {
@@ -128,9 +151,9 @@ impl App {
                             ic::BOOK_OPEN
                         },
                         if self.preview {
-                            "Редактировать"
+                            tr!("Редактировать", "Edit")
                         } else {
-                            "Читать Markdown"
+                            tr!("Читать Markdown", "Preview Markdown")
                         },
                         self.preview,
                     ) {
@@ -155,18 +178,27 @@ impl App {
                 ui.painter().circle_filled(center, 44., c.tint);
                 icon(ui, center, ic::COMPOSE, 46., c.accent);
                 ui.add_space(10.);
-                ui.label(RichText::new("С чего начнём?").font(bold(25.)).color(c.ink));
                 ui.label(
-                    RichText::new("Создайте заметку или перенесите записи с телефона.")
-                        .size(14.)
-                        .color(c.muted),
+                    RichText::new(tr!("С чего начнём?", "Where would you like to start?"))
+                        .font(bold(25.))
+                        .color(c.ink),
+                );
+                ui.label(
+                    RichText::new(tr!(
+                        "Создайте заметку или перенесите записи с телефона.",
+                        "Create a note or bring your notes over from your phone."
+                    ))
+                    .size(14.)
+                    .color(c.muted),
                 );
                 ui.add_space(14.);
                 if primary(ui, c, 180.) {
                     self.new_note()
                 }
                 if ui
-                    .link(RichText::new("Импортировать заметки").color(c.accent))
+                    .link(
+                        RichText::new(tr!("Импортировать заметки", "Import notes")).color(c.accent),
+                    )
                     .clicked()
                 {
                     self.import();
@@ -204,7 +236,10 @@ impl App {
                                 let title = ui.add(WordEdit(
                                     TextEdit::singleline(&mut n.title)
                                         .font(bold(if width > 530. { 31. } else { 26. }))
-                                        .hint_text(RichText::new("Заголовок").color(c.faint))
+                                        .hint_text(
+                                            RichText::new(tr!("Заголовок", "Heading"))
+                                                .color(c.faint),
+                                        )
                                         .margin(0)
                                         .text_color(c.ink)
                                         .frame(false)
@@ -228,8 +263,9 @@ impl App {
                                 );
                                 ui.label(RichText::new("·").color(c.faint));
                                 ui.label(
-                                    RichText::new(format!(
+                                    RichText::new(tf!(
                                         "Слов: {}",
+                                        "Words: {}",
                                         n.content.split_whitespace().count()
                                     ))
                                     .size(12.5)
@@ -257,7 +293,10 @@ impl App {
                                 let body = ui.add(WordEdit(
                                     TextEdit::multiline(&mut n.content)
                                         .id(body_id)
-                                        .hint_text(RichText::new("Начните писать…").color(c.faint))
+                                        .hint_text(
+                                            RichText::new(tr!("Начните писать…", "Start writing…"))
+                                                .color(c.faint),
+                                        )
                                         .layouter(&mut layout)
                                         .frame(false)
                                         .margin(0)

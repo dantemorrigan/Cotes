@@ -112,7 +112,7 @@ impl App {
             ui,
             c,
             EntryIcon::Fluent(ic::DOCUMENT_TEXT),
-            "Все заметки",
+            tr!("Все заметки", "All notes"),
             Some(self.book.notes.len()),
             self.scope.is_empty(),
         ) {
@@ -122,7 +122,7 @@ impl App {
             ui,
             c,
             EntryIcon::Fluent(ic::PIN),
-            "Закреплённые",
+            tr!("Закреплённые", "Pinned"),
             Some(pinned),
             self.scope == "*",
         ) {
@@ -133,7 +133,7 @@ impl App {
         caption(
             ui,
             section.left_center() + vec2(11., 0.),
-            "Теги",
+            tr!("Теги", "Tags"),
             bold(13.),
             c.muted,
             120.,
@@ -149,7 +149,7 @@ impl App {
             ui.horizontal_wrapped(|ui| {
                 ui.add_space(6.);
                 ui.label(
-                    RichText::new("Добавьте #тег в текст")
+                    RichText::new(tr!("Добавьте #тег в текст", "Add a #tag to a note"))
                         .size(12.)
                         .color(c.muted),
                 );
@@ -179,7 +179,7 @@ impl App {
                 ui,
                 c,
                 EntryIcon::Fluent(ic::SETTINGS),
-                "Настройки",
+                tr!("Настройки", "Settings"),
                 None,
                 false,
             ) {
@@ -194,7 +194,7 @@ impl App {
                 if self.online {
                     "Google Drive"
                 } else {
-                    "Аккаунт Google"
+                    tr!("Аккаунт Google", "Google account")
                 },
                 None,
                 false,
@@ -210,12 +210,13 @@ impl App {
         ui.spacing_mut().item_spacing = vec2(3., 4.);
         ui.add_space(12.);
         ui.horizontal(|ui| {
-            if compact && tool(ui, c, ic::PANEL_LEFT, "Навигация", false) {
+            if compact && tool(ui, c, ic::PANEL_LEFT, tr!("Навигация", "Navigation"), false)
+            {
                 self.drawer = true
             }
             let label = match self.scope.as_str() {
-                "" => "Все заметки",
-                "*" => "Закреплённые",
+                "" => tr!("Все заметки", "All notes"),
+                "*" => tr!("Закреплённые", "Pinned"),
                 tag => tag,
             };
             let width = ui.available_width() - if compact { 34. } else { 0. };
@@ -228,7 +229,15 @@ impl App {
                 c.ink,
                 width - 4.,
             );
-            if compact && tool(ui, c, ic::COMPOSE, "Новая заметка   Ctrl+N", false) {
+            if compact
+                && tool(
+                    ui,
+                    c,
+                    ic::COMPOSE,
+                    tr!("Новая заметка   Ctrl+N", "New note   Ctrl+N"),
+                    false,
+                )
+            {
                 self.new_note()
             }
         });
@@ -255,7 +264,7 @@ impl App {
                     .id(Id::new("search"))
                     .frame(false)
                     .font(FontId::proportional(14.))
-                    .hint_text(RichText::new("Поиск").color(c.faint))
+                    .hint_text(RichText::new(tr!("Поиск", "Search")).color(c.faint))
                     .desired_width(f32::INFINITY),
             ),
         );
@@ -302,9 +311,9 @@ impl App {
                 ui.add_space(24.);
                 ui.label(
                     RichText::new(if !self.query.is_empty() {
-                        "Ничего не найдено"
+                        tr!("Ничего не найдено", "No results")
                     } else {
-                        "Здесь пока пусто"
+                        tr!("Здесь пока пусто", "No notes yet")
                     })
                     .size(14.)
                     .color(c.muted),
@@ -441,7 +450,7 @@ impl App {
                         ui,
                         pos2(x, y + 39.),
                         if text.is_empty() {
-                            "Нет текста"
+                            tr!("Нет текста", "No text")
                         } else {
                             &text
                         },
@@ -505,12 +514,14 @@ impl App {
 impl Sort {
     fn label(self) -> &'static str {
         match self {
-            Self::RecentlyEdited => "Сначала новые правки",
-            Self::LeastRecentlyEdited => "Сначала старые правки",
-            Self::Newest => "От новых к старым",
-            Self::Oldest => "От старых к новым",
-            Self::Title => "По алфавиту · А–Я",
-            Self::TitleReverse => "По алфавиту · Я–А",
+            Self::RecentlyEdited => tr!("Сначала новые правки", "Recently edited first"),
+            Self::LeastRecentlyEdited => {
+                tr!("Сначала старые правки", "Least recently edited first")
+            }
+            Self::Newest => tr!("От новых к старым", "Newest first"),
+            Self::Oldest => tr!("От старых к новым", "Oldest first"),
+            Self::Title => tr!("По алфавиту · А–Я", "Alphabetical · A–Z"),
+            Self::TitleReverse => tr!("По алфавиту · Я–А", "Alphabetical · Z–A"),
         }
     }
 }
@@ -577,12 +588,15 @@ impl App {
                     ui.set_min_width(246.);
                     ui.spacing_mut().item_spacing.y = 2.;
                     for (section, choices) in [
-                        ("Дата создания", [Sort::Newest, Sort::Oldest]),
                         (
-                            "Последняя правка",
+                            tr!("Дата создания", "Date created"),
+                            [Sort::Newest, Sort::Oldest],
+                        ),
+                        (
+                            tr!("Последняя правка", "Last edited"),
                             [Sort::RecentlyEdited, Sort::LeastRecentlyEdited],
                         ),
-                        ("Название", [Sort::Title, Sort::TitleReverse]),
+                        (tr!("Название", "Title"), [Sort::Title, Sort::TitleReverse]),
                     ] {
                         let (head, _) =
                             ui.allocate_exact_size(vec2(ui.available_width(), 26.), Sense::hover());
@@ -603,9 +617,10 @@ impl App {
                     if !self.workspace.pins.is_empty() {
                         ui.separator();
                         let mut manual = !self.workspace.auto_pins;
-                        let label = RichText::new("Свой порядок закреплённых")
-                            .size(14.)
-                            .color(c.ink);
+                        let label =
+                            RichText::new(tr!("Свой порядок закреплённых", "Custom pin order"))
+                                .size(14.)
+                                .color(c.ink);
                         if ui.checkbox(&mut manual, label).changed() {
                             self.workspace.auto_pins = !manual;
                         }

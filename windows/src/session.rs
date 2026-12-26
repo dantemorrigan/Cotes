@@ -23,17 +23,26 @@ pub fn restore<T>(
     } else {
         return Ok(None);
     };
-    let data = fs::read(source).context("Не удалось прочитать сеанс Google")?;
+    let data = fs::read(source).context(tr!(
+        "Не удалось прочитать сеанс Google",
+        "Could not read the Google session"
+    ))?;
     if data.is_empty() && source == path {
         return Ok(None);
     }
     let (email, profile) = decode(&data)?;
     ensure!(
         matches_owner(book, &email),
-        "Сеанс Google не соответствует коллекции. Войдите в нужный аккаунт."
+        tr!(
+            "Сеанс Google не соответствует коллекции. Войдите в нужный аккаунт.",
+            "This Google session does not match your library. Sign in with the linked account."
+        )
     );
     if source != path {
-        atomic(path, &data).context("Не удалось перенести сеанс Google")?;
+        atomic(path, &data).context(tr!(
+            "Не удалось перенести сеанс Google",
+            "Could not migrate the Google session"
+        ))?;
         // Only remove the migrated session from the active library; leave backups alone.
         let _ = fs::remove_file(source);
     }

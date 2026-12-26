@@ -52,7 +52,11 @@ impl App {
             &self.path.with_file_name("layout.json"),
             &serde_json::to_vec(&self.workspace).unwrap(),
         ) {
-            self.status = format!("Не удалось сохранить расположение: {e}");
+            self.status = tf!(
+                "Не удалось сохранить расположение: {}",
+                "Could not save layout: {}",
+                crate::lang::error(&e)
+            );
         }
     }
 
@@ -116,6 +120,9 @@ impl App {
                 c.accent,
             );
         }
-        r.on_hover_text("Изменить ширину · Двойной щелчок для сброса");
+        r.on_hover_text(tr!(
+            "Изменить ширину · Двойной щелчок для сброса",
+            "Drag to resize · Double-click to reset"
+        ));
     }
 }

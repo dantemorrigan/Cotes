@@ -30,9 +30,10 @@ pub fn run_sync(
     mut progress: impl FnMut(usize, usize, Vec<Note>),
 ) -> Result<()> {
     use anyhow::Context;
-    let files = drive
-        .list()
-        .context("Получение списка файлов Google Drive")?;
+    let files = drive.list().context(tr!(
+        "Получение списка файлов Google Drive",
+        "Listing files in Google Drive"
+    ))?;
     let keys: BTreeSet<_> = book
         .notes
         .keys()
@@ -73,10 +74,11 @@ pub fn run_sync(
                     received.push(note);
                     done += 1;
                 }
-                Ok(_) => errors.push(anyhow::anyhow!(
-                    "Версия или содержимое заметки не совпадают"
-                )),
-                Err(e) => errors.push(e.context("Скачивание заметки")),
+                Ok(_) => errors.push(anyhow::anyhow!(tr!(
+                    "Версия или содержимое заметки не совпадают",
+                    "Note version or content mismatch"
+                ))),
+                Err(e) => errors.push(e.context(tr!("Скачивание заметки", "Downloading note"))),
             }
         }
         progress(done, total, received);
@@ -86,12 +88,15 @@ pub fn run_sync(
         let remote = files.get(&key);
         match merge_one(book, drive, key, remote) {
             Ok(()) => done += 1,
-            Err(e) => errors.push(e.context("Обмен изменениями")),
+            Err(e) => errors.push(e.context(tr!("Обмен изменениями", "Syncing changes"))),
         }
         progress(done, total, vec![]);
     }
     if let Some(first) = errors.into_iter().next() {
-        return Err(first.context(format!("Обработано {done} из {total}")));
+        return Err(first.context(tf!(
+            "Обработано {done} из {total}",
+            "Processed {done} of {total}"
+        )));
     }
     Ok(())
 }
@@ -122,7 +127,10 @@ fn merge_one(
             }
             ensure!(
                 n.id == k && n.changed == cloud && !n.blank(),
-                "Данные в Drive изменились. Повторите синхронизацию."
+                tr!(
+                    "Данные в Drive изменились. Повторите синхронизацию.",
+                    "Data changed in Drive. Sync again."
+                )
             );
             incoming = Some(n);
         }
@@ -130,7 +138,7 @@ fn merge_one(
             if conflict && !a.same(b) {
                 let mut copy = if local > cloud { b } else { a }.clone();
                 copy.id = id();
-                copy.title = format!("{} (конфликт)", copy.label());
+                copy.title = tf!("{} (конфликт)", "{} (conflict)", copy.label());
                 copy.changed = now();
                 // Persist the losing version before overwriting anything in Drive.
                 drive.write(&copy.id, copy.changed, Some(&copy), None)?;

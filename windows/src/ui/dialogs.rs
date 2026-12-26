@@ -216,7 +216,7 @@ impl App {
             caption(
                 ui,
                 at + vec2(36., 0.),
-                "Удалить заметку?",
+                tr!("Удалить заметку?", "Delete note?"),
                 bold(21.),
                 c.ink,
                 305.,
@@ -227,15 +227,21 @@ impl App {
                 caption(ui, r.left_center(), note.label(), bold(15.), c.ink, 375.);
             }
             let hint = if self.online {
-                "Заметка удалится на всех устройствах. Удаление можно отменить."
+                tr!(
+                    "Заметка удалится на всех устройствах. Удаление можно отменить.",
+                    "This will delete the note on all devices. You can undo this action."
+                )
             } else {
-                "Удаление можно отменить в нижней панели."
+                tr!(
+                    "Удаление можно отменить в нижней панели.",
+                    "You can undo this from the status bar."
+                )
             };
             ui.label(RichText::new(hint).size(14.).color(c.muted));
             ui.add_space(18.);
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                remove = action(ui, c, "Удалить", 112., Some(danger));
-                if action(ui, c, "Отмена", 104., None) {
+                remove = action(ui, c, tr!("Удалить", "Delete"), 112., Some(danger));
+                if action(ui, c, tr!("Отмена", "Cancel"), 104., None) {
                     self.confirm = false
                 }
             });
@@ -246,8 +252,41 @@ impl App {
         remove
     }
     fn appearance(&mut self, ui: &mut Ui, c: Colors) {
+        use crate::lang::Language;
+        ui.horizontal(|ui| {
+            ui.label(
+                RichText::new(tr!("Язык", "Language"))
+                    .font(bold(16.))
+                    .color(c.ink),
+            );
+            ui.add_space(12.);
+            let current = Language::current();
+            for (mode, label) in [
+                (Language::System, tr!("Системный", "System")),
+                (Language::Ru, "Русский"),
+                (Language::En, "English"),
+            ] {
+                if ui
+                    .selectable_label(mode == current, RichText::new(label).size(14.))
+                    .clicked()
+                    && mode != current
+                {
+                    match mode.save(&self.token.with_file_name("language.txt")) {
+                        Ok(()) => {
+                            self.status.clear();
+                            ui.ctx().request_discard("language");
+                        }
+                        Err(_) => {
+                            self.status =
+                                tr!("Не удалось сохранить язык", "Could not save language").into()
+                        }
+                    }
+                }
+            }
+        });
+        ui.add_space(6.);
         ui.label(
-            RichText::new("Тема приложения")
+            RichText::new(tr!("Тема приложения", "App theme"))
                 .font(bold(16.))
                 .color(c.ink),
         );
@@ -256,9 +295,9 @@ impl App {
             ui.spacing_mut().item_spacing.x = 12.;
             let width = (ui.available_width() - 24.) / 3.;
             for (pref, name) in [
-                (ThemePreference::System, "Системная"),
-                (ThemePreference::Light, "Светлая"),
-                (ThemePreference::Dark, "Тёмная"),
+                (ThemePreference::System, tr!("Системная", "System")),
+                (ThemePreference::Light, tr!("Светлая", "Light")),
+                (ThemePreference::Dark, tr!("Тёмная", "Dark")),
             ] {
                 theme_tile(ui, c, width, pref, name)
             }
@@ -267,16 +306,22 @@ impl App {
         Self::switch(
             ui,
             c,
-            "Плавные анимации",
-            "Переходы между заметками и панелями",
+            tr!("Плавные анимации", "Animations"),
+            tr!(
+                "Переходы между заметками и панелями",
+                "Smooth transitions between notes and panels"
+            ),
             &mut self.motion,
         );
         let mut sounds = !self.workspace.muted;
         Self::switch(
             ui,
             c,
-            "Звуки приложения",
-            "Действия в приложении и ручная синхронизация",
+            tr!("Звуки приложения", "App sounds"),
+            tr!(
+                "Действия в приложении и ручная синхронизация",
+                "Actions and manual sync"
+            ),
             &mut sounds,
         );
         if self.workspace.muted == sounds {
@@ -343,9 +388,13 @@ impl App {
             ui.set_width(540.);
             ui.visuals_mut().override_text_color = Some(c.ink);
             ui.horizontal(|ui| {
-                ui.label(RichText::new("Настройки").font(bold(24.)).color(c.ink));
+                ui.label(
+                    RichText::new(tr!("Настройки", "Settings"))
+                        .font(bold(24.))
+                        .color(c.ink),
+                );
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                    if tool(ui, c, ic::DISMISS, "Закрыть", false) {
+                    if tool(ui, c, ic::DISMISS, tr!("Закрыть", "Close"), false) {
                         self.settings = false
                     }
                 });
@@ -355,9 +404,9 @@ impl App {
             ui.painter()
                 .hline(tabs.x_range(), tabs.bottom(), Stroke::new(1., c.line));
             for (i, (page, label)) in [
-                (Page::Appearance, "Оформление"),
+                (Page::Appearance, tr!("Оформление", "Appearance")),
                 (Page::Account, "Google Drive"),
-                (Page::Files, "Файлы"),
+                (Page::Files, tr!("Файлы", "Files")),
             ]
             .into_iter()
             .enumerate()
@@ -442,7 +491,7 @@ impl App {
                 &self.path.with_file_name("appearance.json"),
                 &serde_json::to_vec(&(theme, self.motion)).unwrap(),
             ) {
-                self.status = e.to_string()
+                self.status = crate::lang::error(&e)
             }
         }
         if result.should_close() {
@@ -455,12 +504,13 @@ impl App {
         // Saving a backup over notes.json would discard tombstones and ownership.
         let parent = target
             .parent()
-            .ok_or_else(|| anyhow::anyhow!("Выберите папку"))?
+            .ok_or_else(|| anyhow::anyhow!(tr!("Выберите папку", "Choose a folder")))?
             .canonicalize()?;
         for protected in [&self.path, &self.token] {
             if parent == protected.parent().unwrap().canonicalize()? {
                 anyhow::ensure!(
                     ![
+                        "language.txt",
                         "notes.json",
                         "google-session.dat",
                         "account.dat",
@@ -477,7 +527,10 @@ impl App {
                         .to_string_lossy()
                         .trim_end_matches([' ', '.'])
                         .eq_ignore_ascii_case(name)),
-                    "Выберите другое имя. Это файл данных Cotes."
+                    tr!(
+                        "Выберите другое имя. Это файл данных Cotes.",
+                        "Choose another name. This file is used by Cotes."
+                    )
                 );
             }
         }
@@ -489,8 +542,11 @@ impl App {
             ui,
             c,
             ic::ADD,
-            "Импортировать заметки",
-            "Копия Cotes, Markdown, TXT или ZIP с текстами",
+            tr!("Импортировать заметки", "Import notes"),
+            tr!(
+                "Копия Cotes, Markdown, TXT или ZIP с текстами",
+                "Cotes backup, Markdown, text or ZIP archive"
+            ),
         ) {
             self.import();
         }
@@ -498,19 +554,23 @@ impl App {
             ui,
             c,
             ic::DOCUMENT_TEXT,
-            "Создать резервную копию",
-            "Все заметки в одном файле JSON",
+            tr!("Создать резервную копию", "Create backup"),
+            tr!(
+                "Все заметки в одном файле JSON",
+                "All notes in a single JSON file"
+            ),
         ) {
             if let Some(p) = rfd::FileDialog::new()
+                .set_title(tr!("Создать резервную копию", "Create backup"))
                 .set_file_name("Cotes-backup.json")
                 .save_file()
             {
                 self.status = match self.book.backup().and_then(|data| self.export(&p, &data)) {
                     Ok(()) => {
                         Sound::Export.play(self.workspace.muted);
-                        "Копия сохранена".into()
+                        tr!("Копия сохранена", "Backup saved").into()
                     }
-                    Err(e) => e.to_string(),
+                    Err(e) => crate::lang::error(&e),
                 };
             }
         }
@@ -518,10 +578,14 @@ impl App {
             ui,
             c,
             ic::DOCUMENT_TEXT,
-            "Экспортировать все заметки",
-            "ZIP с отдельным файлом Markdown для каждой заметки",
+            tr!("Экспортировать все заметки", "Export all notes"),
+            tr!(
+                "ZIP с отдельным файлом Markdown для каждой заметки",
+                "ZIP archive with a Markdown file for each note"
+            ),
         ) {
             if let Some(p) = rfd::FileDialog::new()
+                .set_title(tr!("Экспортировать все заметки", "Export all notes"))
                 .set_file_name("Cotes.zip")
                 .save_file()
             {
@@ -532,9 +596,9 @@ impl App {
                 {
                     Ok(()) => {
                         Sound::Export.play(self.workspace.muted);
-                        "Архив сохранён".into()
+                        tr!("Архив сохранён", "Archive saved").into()
                     }
-                    Err(e) => e.to_string(),
+                    Err(e) => crate::lang::error(&e),
                 };
             }
         }
@@ -543,28 +607,40 @@ impl App {
                 ui,
                 c,
                 ic::COMPOSE,
-                "Экспортировать заметку",
-                "Открытая заметка в формате Markdown",
+                tr!("Экспортировать заметку", "Export note"),
+                tr!(
+                    "Открытая заметка в формате Markdown",
+                    "Save the current note as Markdown"
+                ),
             ) {
-                if let Some(p) = rfd::FileDialog::new().set_file_name("Cotes.md").save_file() {
+                if let Some(p) = rfd::FileDialog::new()
+                    .set_title(tr!("Экспортировать заметку", "Export note"))
+                    .set_file_name("Cotes.md")
+                    .save_file()
+                {
                     let text = n.markdown();
                     if let Err(e) = self.export(&p, text.as_bytes()) {
-                        self.status = e.to_string()
+                        self.status = crate::lang::error(&e)
                     } else {
                         Sound::Export.play(self.workspace.muted);
-                        self.status = "Заметка сохранена в Markdown".into();
+                        self.status =
+                            tr!("Заметка сохранена в Markdown", "Markdown file saved").into();
                     }
                 }
             }
         }
         if let Some(dir) = self.path.parent() {
             if ui
-                .link("Открыть папку данных")
+                .link(tr!("Открыть папку данных", "Open data folder"))
                 .on_hover_text(dir.display().to_string())
                 .clicked()
             {
                 if let Err(e) = std::process::Command::new("explorer.exe").arg(dir).spawn() {
-                    self.status = format!("Не удалось открыть папку: {e}");
+                    self.status = tf!(
+                        "Не удалось открыть папку: {}",
+                        "Could not open folder: {}",
+                        crate::lang::error(&e.into())
+                    );
                 }
             }
         }
@@ -576,35 +652,56 @@ impl App {
         let busy = self.worker.is_some();
         let (title, detail) = if self.online && self.confirm_revoke {
             (
-                "Отозвать доступ Cotes в Google?",
-                "Это затронет все устройства этого аккаунта, включая Android. Для синхронизации потребуется новый вход. Заметки сохранятся.",
+                tr!(
+                    "Отозвать доступ Cotes в Google?",
+                    "Revoke Google access for Cotes?"
+                ),
+                tr!(
+                    "Это затронет все устройства этого аккаунта, включая Android. Для синхронизации потребуется новый вход. Заметки сохранятся.",
+                    "This affects all devices using this account, including Android. You’ll need to sign in again to sync. Your notes will stay on this PC."
+                ),
             )
         } else if self.online {
             let name = if self.display_name.is_empty() {
-                "Аккаунт Google"
+                tr!("Аккаунт Google", "Google account")
             } else {
                 self.display_name.as_str()
             };
             (name, self.book.owner.as_deref().unwrap_or_default())
         } else if self.recovery.is_some() {
             (
-                "Восстановить сеанс?",
-                "На компьютере сохранились данные входа. Можно продолжить с прежним аккаунтом Google.",
+                tr!("Восстановить сеанс?", "Restore session?"),
+                tr!(
+                    "На компьютере сохранились данные входа. Можно продолжить с прежним аккаунтом Google.",
+                    "This PC has saved sign-in information. Continue with the previous Google account."
+                ),
             )
         } else if self.confirm_merge {
             (
-                "Объединить заметки?",
-                "После входа заметки с ПК и из Google Drive объединятся. Правки будут видны на компьютере и телефоне.",
+                tr!("Объединить заметки?", "Merge notes?"),
+                tr!(
+                    "После входа заметки с ПК и из Google Drive объединятся. Правки будут видны на компьютере и телефоне.",
+                    "Notes on this PC will merge with Google Drive. Changes will appear on your computer and phone."
+                ),
             )
         } else if busy {
             (
-                "Завершите вход в браузере",
-                "Выберите аккаунт Google и разрешите Cotes синхронизировать заметки.",
+                tr!(
+                    "Завершите вход в браузере",
+                    "Finish signing in using your browser"
+                ),
+                tr!(
+                    "Выберите аккаунт Google и разрешите Cotes синхронизировать заметки.",
+                    "Choose a Google account and allow Cotes to sync your notes."
+                ),
             )
         } else {
             (
-                "Синхронизация заметок",
-                "Войдите в тот же аккаунт, что и на телефоне. Cotes имеет доступ только к своей папке на Google Drive.",
+                tr!("Синхронизация заметок", "Sync your notes"),
+                tr!(
+                    "Войдите в тот же аккаунт, что и на телефоне. Cotes имеет доступ только к своей папке на Google Drive.",
+                    "Sign in with the same account as on your phone. Cotes can only access its own folder in Google Drive."
+                ),
             )
         };
         ui.add(
@@ -626,25 +723,44 @@ impl App {
     }
     fn account_actions(&mut self, ui: &mut Ui, ctx: &Context, c: Colors) {
         if self.online && self.confirm_revoke {
-            if action(ui, c, "Отозвать доступ", 160., Some(c.accent)) {
+            if action(
+                ui,
+                c,
+                tr!("Отозвать доступ", "Revoke access"),
+                160.,
+                Some(c.accent),
+            ) {
                 self.confirm_revoke = false;
                 self.start(ctx, Request::Revoke);
             }
-            if action(ui, c, "Отмена", 92., None) {
+            if action(ui, c, tr!("Отмена", "Cancel"), 92., None) {
                 self.confirm_revoke = false;
             }
         } else if self.online {
-            if action(ui, c, "Синхронизировать", 155., Some(c.accent)) {
+            if action(
+                ui,
+                c,
+                tr!("Синхронизировать", "Sync now"),
+                155.,
+                Some(c.accent),
+            ) {
                 self.start(ctx, Request::Manual)
             }
-            if action(ui, c, "Выйти на ПК", 113., None) {
+            if action(ui, c, tr!("Выйти на ПК", "Sign out here"), 113., None) {
                 self.sign_out(false)
             }
-            if action(ui, c, "Отозвать доступ…", 140., None) {
+            if action(ui, c, tr!("Отозвать доступ…", "Revoke access…"), 140., None)
+            {
                 self.confirm_revoke = true;
             }
         } else if let Some(old) = self.recovery.clone() {
-            if action(ui, c, "Восстановить сеанс", 190., Some(c.accent)) {
+            if action(
+                ui,
+                c,
+                tr!("Восстановить сеанс", "Restore session"),
+                190.,
+                Some(c.accent),
+            ) {
                 self.recovery = None;
                 match google::recover(&self.token, &old, self.book.owner.as_deref()) {
                     Ok(profile) => {
@@ -652,24 +768,33 @@ impl App {
                         self.sync_at = Instant::now();
                         Sound::SignedIn.play(self.workspace.muted);
                     }
-                    Err(e) => self.status = format!("Google: {e}"),
+                    Err(e) => self.status = format!("Google: {}", crate::lang::error(&e)),
                 }
             }
-            if action(ui, c, "Войти заново", 150., None) {
+            if action(ui, c, tr!("Войти заново", "Sign in again"), 150., None) {
                 self.recovery = None;
                 self.begin_login(ctx);
             }
         } else if self.confirm_merge {
-            if action(ui, c, "Продолжить вход", 170., Some(c.accent)) {
+            if action(
+                ui,
+                c,
+                tr!("Продолжить вход", "Continue"),
+                170.,
+                Some(c.accent),
+            ) {
                 self.confirm_merge = false;
                 self.begin_login(ctx);
             }
-            if action(ui, c, "Отмена", 92., None) {
+            if action(ui, c, tr!("Отмена", "Cancel"), 92., None) {
                 self.confirm_merge = false;
             }
         } else if self
             .sign_in_button(ui)
-            .on_hover_text("После входа заметки объединятся с Google Drive.")
+            .on_hover_text(tr!(
+                "После входа заметки объединятся с Google Drive.",
+                "Signing in will merge your notes with Google Drive."
+            ))
             .clicked()
         {
             if self.book.notes.values().any(|n| !n.blank()) || !self.book.deleted.is_empty() {

@@ -28,8 +28,9 @@ pub fn run() -> Result<()> {
     crate::tray::refresh_exe_icon(&exe);
     let path = dir.join("notes.json");
     let book = Book::load(&path).with_context(|| {
-        format!(
+        tf!(
             "Не удалось открыть {}. Файл сохранён без изменений.",
+            "Could not open {}. The original file is unchanged.",
             path.display()
         )
     })?;
@@ -78,10 +79,14 @@ pub fn run() -> Result<()> {
                     }
                 }
                 Ok(None) if app.recovery.is_some() => {
-                    app.status = "Найден прежний сеанс. Откройте настройки Google Drive.".into();
+                    app.status = tr!(
+                        "Найден прежний сеанс. Откройте настройки Google Drive.",
+                        "Previous session found. Open Google Drive settings."
+                    )
+                    .into();
                 }
                 Ok(None) => {}
-                Err(e) => app.status = format!("Google: {e}"),
+                Err(e) => app.status = format!("Google: {}", crate::lang::error(&e)),
             }
             app.reindex();
             app.refresh();
@@ -100,12 +105,21 @@ pub fn run() -> Result<()> {
                     .load_texture("Cotes", logo, TextureOptions::LINEAR),
             );
             if !crate::tray::attach(cc) {
-                app.status = "Не удалось добавить значок в область уведомлений".into();
+                app.status = tr!(
+                    "Не удалось добавить значок в область уведомлений",
+                    "Could not add the notification area icon"
+                )
+                .into();
             }
             Ok(Box::new(app))
         }),
     )
-    .map_err(|e| anyhow::anyhow!("{e}"))
+    .map_err(|_| {
+        anyhow::anyhow!(tr!(
+            "Не удалось запустить окно Cotes. Проверьте драйвер OpenGL.",
+            "Could not open the Cotes window. Check your OpenGL driver."
+        ))
+    })
 }
 
 enum Request {
@@ -192,7 +206,11 @@ impl App {
             query: String::new(),
             rows: vec![],
             status: if migrated {
-                "Заметки перенесены в постоянное хранилище".into()
+                tr!(
+                    "Заметки перенесены в постоянное хранилище",
+                    "Notes moved to permanent storage"
+                )
+                .into()
             } else {
                 String::new()
             },
@@ -264,13 +282,17 @@ impl App {
         match result {
             Ok(()) => {
                 self.save_at = None;
-                if self.status.starts_with("Ошибка записи") {
+                if self.status.starts_with(tr!("Ошибка записи", "Save failed")) {
                     self.status.clear()
                 }
                 true
             }
             Err(e) => {
-                self.status = format!("Ошибка записи: {e}");
+                self.status = tf!(
+                    "Ошибка записи: {}",
+                    "Save failed: {}",
+                    crate::lang::error(&e)
+                );
                 self.save_at = Some(Instant::now() + Duration::from_secs(2));
                 false
             }
@@ -321,11 +343,17 @@ impl App {
         let start = self.book.clone();
         let ctx = ctx.clone();
         self.status = if matches!(request, Request::Revoke) {
-            "Отзываем доступ Cotes в Google…"
+            tr!(
+                "Отзываем доступ Cotes в Google…",
+                "Revoking Google access for Cotes…"
+            )
         } else if matches!(request, Request::Login(_)) {
-            "Войдите в браузере…"
+            tr!("Войдите в браузере…", "Sign in using your browser…")
         } else {
-            "Получение списка Google Drive…"
+            tr!(
+                "Получение списка Google Drive…",
+                "Listing Google Drive files…"
+            )
         }
         .into();
         std::thread::spawn(move || {
@@ -353,7 +381,7 @@ impl App {
                 Err(mpsc::TryRecvError::Empty) => break,
                 Err(mpsc::TryRecvError::Disconnected) => {
                     self.worker = None;
-                    self.status = "Обмен прерван".into();
+                    self.status = tr!("Обмен прерван", "Sync interrupted").into();
                     self.sync_at = now + Duration::from_secs(60);
                     break;
                 }
@@ -365,8 +393,9 @@ impl App {
                 Event::Progress(done, total, notes) => {
                     if total > 0 {
                         self.progress = Some((done, total));
-                        self.status = format!(
+                        self.status = tf!(
                             "Синхронизация · {}%   ({done} из {total})",
+                            "Syncing · {}%   ({done} of {total})",
                             done * 100 / total
                         );
                     }
@@ -384,8 +413,10 @@ impl App {
                 }
                 Event::Revoked(Ok(())) => self.sign_out(true),
                 Event::Revoked(Err(e)) => {
-                    self.status = format!(
-                        "Отзыв не подтверждён. {e}. Повторите или проверьте доступ в Google."
+                    self.status = tf!(
+                        "Отзыв не подтверждён. {}. Повторите или проверьте доступ в Google.",
+                        "Could not confirm revocation. {}. Try again or check access in Google.",
+                        crate::lang::error(&e)
                     );
                     self.sync_at = now + Duration::from_secs(60);
                 }
@@ -400,7 +431,9 @@ impl App {
                     self.sync_at = now;
                     self.flush();
                 }
-                Event::Login(Err(e)) => self.status = format!("Вход: {e}"),
+                Event::Login(Err(e)) => {
+                    self.status = tf!("Вход: {}", "Sign-in: {}", crate::lang::error(&e))
+                }
                 Event::Sync(start, end, result, manual) => {
                     if manual && result.is_ok() {
                         Sound::SyncDone.play(self.workspace.muted);
@@ -413,11 +446,14 @@ impl App {
                     self.reindex();
                     self.refresh();
                     self.status = match result {
-                        Ok(()) if self.book.notes.is_empty() => {
-                            "В папке Cotes на Google Drive нет заметок. Проверьте аккаунт.".into()
-                        }
-                        Ok(()) => format!(
+                        Ok(()) if self.book.notes.is_empty() => tr!(
+                            "В папке Cotes на Google Drive нет заметок. Проверьте аккаунт.",
+                            "The Cotes folder in Google Drive is empty. Check your account."
+                        )
+                        .into(),
+                        Ok(()) => tf!(
                             "100% · Синхронизировано в {} · Заметок: {}",
+                            "100% · Synced at {} · Notes: {}",
                             chrono::Local::now().format("%H:%M"),
                             self.book.notes.len()
                         ),
@@ -425,12 +461,20 @@ impl App {
                             self.online = false;
                             self.avatar = None;
                             self.display_name.clear();
-                            e.to_string()
+                            crate::lang::error(&e)
                         }
-                        Err(e) => format!("Ошибка обмена: {e:#}"),
+                        Err(e) => tf!(
+                            "Ошибка обмена: {}",
+                            "Sync failed: {}",
+                            crate::lang::error(&e)
+                        ),
                     };
                     if pending && self.online && self.status.starts_with("100%") {
-                        self.status = "Новые правки ожидают синхронизации".into();
+                        self.status = tr!(
+                            "Новые правки ожидают синхронизации",
+                            "New changes waiting to sync"
+                        )
+                        .into();
                     }
                     self.sync_at = now + Duration::from_secs(if pending { 3 } else { 60 });
                     self.flush();
@@ -477,7 +521,7 @@ impl App {
         caption(
             ui,
             left + vec2(42., 0.),
-            "Войти через Google",
+            tr!("Войти через Google", "Sign in with Google"),
             FontId::proportional(14.),
             ink,
             rect.width() - 54.,
@@ -493,25 +537,41 @@ impl App {
             Ok(()) => {
                 Sound::SignOut.play(self.workspace.muted);
                 if revoked {
-                    "Google принял отзыв доступа. Заметки сохранены на ПК."
+                    tr!(
+                        "Google принял отзыв доступа. Заметки сохранены на ПК.",
+                        "Google accepted the revocation request. Your notes are still on this PC."
+                    )
                 } else {
-                    "Вы вышли на этом ПК. Разрешение в Google осталось в силе."
+                    tr!(
+                        "Вы вышли на этом ПК. Разрешение в Google осталось в силе.",
+                        "Signed out on this PC. Google access is still granted."
+                    )
                 }
             }
-            Err(_) if revoked => "Google принял отзыв, но файл сеанса не удалось очистить.",
-            Err(_) => "Не удалось очистить сеанс. При перезапуске вход может восстановиться.",
+            Err(_) if revoked => tr!(
+                "Google принял отзыв, но файл сеанса не удалось очистить.",
+                "Google accepted the request, but the local session could not be cleared."
+            ),
+            Err(_) => tr!(
+                "Не удалось очистить сеанс. При перезапуске вход может восстановиться.",
+                "Could not clear the session. You may be signed in again on restart."
+            ),
         }
         .into();
     }
     fn begin_login(&mut self, ctx: &Context) {
         match google::desktop_client(&self.path.with_file_name("google-client.json")) {
             Ok(client) => self.start(ctx, Request::Login(client)),
-            Err(e) => self.status = e.to_string(),
+            Err(e) => self.status = crate::lang::error(&e),
         }
     }
     fn import(&mut self) {
         if let Some(paths) = rfd::FileDialog::new()
-            .add_filter("Заметки", &["json", "md", "markdown", "txt", "zip"])
+            .set_title(tr!("Импортировать заметки", "Import notes"))
+            .add_filter(
+                tr!("Заметки", "Notes"),
+                &["json", "md", "markdown", "txt", "zip"],
+            )
             .pick_files()
         {
             let result = self.book.import_files(&paths);
@@ -524,9 +584,9 @@ impl App {
                     self.scope.clear();
                     self.query.clear();
                     self.dirty();
-                    format!("Добавлено: {count}")
+                    tf!("Добавлено: {count}", "Notes added: {count}")
                 }
-                Err(e) => e.to_string(),
+                Err(e) => crate::lang::error(&e),
             };
         }
     }
@@ -578,12 +638,13 @@ impl App {
                             .color(c.muted),
                         );
                     }
-                    let status = if self.status.starts_with("Ошибка записи") {
+                    let status = if self.status.starts_with(tr!("Ошибка записи", "Save failed"))
+                    {
                         &self.status
                     } else if self.save_at.is_some() && self.worker.is_none() {
-                        "Сохранение…"
+                        tr!("Сохранение…", "Saving…")
                     } else if self.status.is_empty() {
-                        "Сохранено на устройстве"
+                        tr!("Сохранено на устройстве", "Saved on this device")
                     } else {
                         &self.status
                     };
@@ -603,7 +664,11 @@ impl App {
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                         if (compact || self.zen)
                             && ui
-                                .link(RichText::new("Настройки").size(12.).color(c.muted))
+                                .link(
+                                    RichText::new(tr!("Настройки", "Settings"))
+                                        .size(12.)
+                                        .color(c.muted),
+                                )
                                 .clicked()
                         {
                             Sound::Gear.play(self.workspace.muted);
@@ -612,7 +677,11 @@ impl App {
                         }
                         if self.undo.is_some()
                             && ui
-                                .link(RichText::new("Отменить удаление").size(12.).color(c.accent))
+                                .link(
+                                    RichText::new(tr!("Отменить удаление", "Undo deletion"))
+                                        .size(12.)
+                                        .color(c.accent),
+                                )
                                 .clicked()
                         {
                             let mut n = self.undo.take().unwrap();
@@ -681,9 +750,9 @@ fn stamp(time: i64, long: bool) -> String {
     let t = dt.with_timezone(&chrono::Local);
     let today = chrono::Local::now().date_naive();
     let day = match (today - t.date_naive()).num_days() {
-        0 => "Сегодня".into(),
-        1 => "Вчера".into(),
-        _ => t.format("%d.%m.%Y").to_string(),
+        0 => tr!("Сегодня", "Today").into(),
+        1 => tr!("Вчера", "Yesterday").into(),
+        _ => t.format(tr!("%d.%m.%Y", "%b %e, %Y")).to_string(),
     };
     if long || t.date_naive() == today {
         format!("{day}, {}", t.format("%H:%M"))

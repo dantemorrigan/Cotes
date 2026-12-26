@@ -52,14 +52,21 @@ pub fn desktop_client(path: &Path) -> Result<Client> {
             client_secret: DESKTOP_SECRET.into(),
         });
     }
-    let bytes = fs::read(path)
-        .context("В этой сборке не настроен вход Google. Нужна конфигурация Cotes Desktop.")?;
-    let Config { installed } =
-        serde_json::from_slice(&bytes).context("Некорректная конфигурация Google Desktop")?;
+    let bytes = fs::read(path).context(tr!(
+        "В этой сборке не настроен вход Google. Нужна конфигурация Cotes Desktop.",
+        "Google sign-in is not configured in this build. A Cotes Desktop configuration is required."
+    ))?;
+    let Config { installed } = serde_json::from_slice(&bytes).context(tr!(
+        "Некорректная конфигурация Google Desktop",
+        "Invalid Google Desktop configuration"
+    ))?;
     ensure!(
         installed.client_id.ends_with(".apps.googleusercontent.com")
             && !installed.client_secret.trim().is_empty(),
-        "Проверьте параметры клиента Google"
+        tr!(
+            "Проверьте параметры клиента Google",
+            "Check the Google client settings"
+        )
     );
     Ok(installed)
 }
@@ -94,20 +101,25 @@ impl Session {
     }
 }
 fn decode_session(data: &[u8]) -> Result<Session> {
-    let plain = Zeroizing::new(
-        protect(&mut data.to_vec(), false)
-            .context("Windows не смогла открыть сеанс Google в этом профиле")?,
-    );
-    let mut session: Session =
-        serde_json::from_slice(&plain).context("Файл сеанса Google повреждён")?;
+    let plain = Zeroizing::new(protect(&mut data.to_vec(), false).context(tr!(
+        "Windows не смогла открыть сеанс Google в этом профиле",
+        "Windows could not open the Google session for this user"
+    ))?);
+    let mut session: Session = serde_json::from_slice(&plain).context(tr!(
+        "Файл сеанса Google повреждён",
+        "The Google session file is damaged"
+    ))?;
     ensure!(
         !session.refresh.is_empty() && !session.email.is_empty(),
-        "Неполные данные сеанса Google"
+        tr!("Неполные данные сеанса Google", "Incomplete Google session")
     );
     if !DESKTOP_ID.is_empty() {
         ensure!(
             session.client.client_id == DESKTOP_ID,
-            "Сеанс создан другим клиентом. Войдите снова."
+            tr!(
+                "Сеанс создан другим клиентом. Войдите снова.",
+                "This session belongs to another client. Sign in again."
+            )
         );
         session.client.client_secret = DESKTOP_SECRET.into();
     }
@@ -116,7 +128,10 @@ fn decode_session(data: &[u8]) -> Result<Session> {
 
 fn save_session(path: &Path, session: &Session) -> Result<()> {
     let mut plain = Zeroizing::new(serde_json::to_vec(session)?);
-    atomic(path, &protect(&mut plain, true)?).context("Не удалось сохранить вход Google")
+    atomic(path, &protect(&mut plain, true)?).context(tr!(
+        "Не удалось сохранить вход Google",
+        "Could not save the Google session"
+    ))
 }
 
 pub fn restore(path: &Path, library: &Path, book: &Book) -> Result<Option<Profile>> {
@@ -132,7 +147,10 @@ pub fn recover(path: &Path, old: &Path, owner: Option<&str>) -> Result<Profile> 
     let session = decode_session(&fs::read(old)?)?;
     ensure!(
         Some(session.email.as_str()) == owner,
-        "Эта копия относится к другому аккаунту"
+        tr!(
+            "Эта копия относится к другому аккаунту",
+            "This backup belongs to a different account"
+        )
     );
     save_session(path, &session)?;
     Ok(session.profile())
@@ -183,7 +201,10 @@ fn protect(data: &mut [u8], encrypt: bool) -> Result<Vec<u8>> {
 
 pub fn revoke(path: &Path, owner: Option<&str>) -> Result<()> {
     let s = decode_session(&fs::read(path)?)?;
-    ensure!(Some(s.email.as_str()) == owner, "Аккаунт не совпадает");
+    ensure!(
+        Some(s.email.as_str()) == owner,
+        tr!("Аккаунт не совпадает", "Account mismatch")
+    );
     revoke_request(&s.refresh)
 }
 
@@ -192,10 +213,18 @@ pub fn login(client: Client, path: &Path, owner: Option<&str>) -> Result<Profile
     listener.set_nonblocking(true)?;
     let attempt = Attempt::new(listener.local_addr()?.port())?;
     let url = attempt.authorization(&client.client_id)?;
-    webbrowser::open(url.as_str()).map_err(|_| anyhow::anyhow!("Не удалось открыть браузер"))?;
+    webbrowser::open(url.as_str()).map_err(|_| {
+        anyhow::anyhow!(tr!(
+            "Не удалось открыть браузер",
+            "Could not open your browser"
+        ))
+    })?;
     let deadline = Instant::now() + Duration::from_secs(180);
     loop {
-        ensure!(Instant::now() < deadline, "Время входа истекло");
+        ensure!(
+            Instant::now() < deadline,
+            tr!("Время входа истекло", "Sign-in timed out")
+        );
         let socket = match listener.accept() {
             Ok((s, _)) => s,
             Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
@@ -210,9 +239,12 @@ pub fn login(client: Client, path: &Path, owner: Option<&str>) -> Result<Profile
         drop(listener);
         let cancelled = matches!(callback, Callback::Cancelled);
         let result = (|| {
-            ensure!(!cancelled, "Вход отменён");
+            ensure!(!cancelled, tr!("Вход отменён", "Sign-in cancelled"));
             let Callback::Code(code) = callback else {
-                bail!("Google не подтвердил вход")
+                bail!(tr!(
+                    "Google не подтвердил вход",
+                    "Google did not confirm sign-in"
+                ))
             };
             let tokens = http()
                 .post(TOKEN)
@@ -263,7 +295,9 @@ impl Google {
             test_origin: None,
             bearer: format!(
                 "Bearer {}",
-                v["access_token"].as_str().context("Нет токена Google")?
+                v["access_token"]
+                    .as_str()
+                    .context(tr!("Нет токена Google", "Missing Google access token"))?
             ),
         })
     }
@@ -286,11 +320,17 @@ impl Google {
             .call()
             .map_err(drive_error)?
             .into_json()
-            .context("Не удалось прочитать профиль Google")?;
+            .context(tr!(
+                "Не удалось прочитать профиль Google",
+                "Could not read your Google profile"
+            ))?;
         let email = v["user"]["emailAddress"]
             .as_str()
             .filter(|s| !s.is_empty())
-            .context("Нет адреса Google")?
+            .context(tr!(
+                "Нет адреса Google",
+                "Google did not provide an email address"
+            ))?
             .to_owned();
         let name = v["user"]["displayName"]
             .as_str()
@@ -329,12 +369,18 @@ fn finish_login(
     let (email, name, avatar) = Google::new(&tokens)?.profile()?;
     ensure!(
         owner.is_none_or(|o| o == email),
-        "Эти заметки связаны с другим аккаунтом"
+        tr!(
+            "Эти заметки связаны с другим аккаунтом",
+            "These notes belong to a different account"
+        )
     );
     let refresh = tokens["refresh_token"]
         .as_str()
         .filter(|s| !s.is_empty())
-        .context("Нет разрешения на фоновый обмен")?
+        .context(tr!(
+            "Нет разрешения на фоновый обмен",
+            "Background access was not granted"
+        ))?
         .into();
     let session = Session {
         client,
@@ -351,8 +397,14 @@ pub fn sync(
     book: &mut Book,
     progress: impl FnMut(usize, usize, Vec<Note>),
 ) -> Result<()> {
-    let mut s = decode_session(&fs::read(path).context("Не удалось прочитать сеанс Google")?)?;
-    ensure!(book.owner.as_ref() == Some(&s.email), "Войдите снова");
+    let mut s = decode_session(&fs::read(path).context(tr!(
+        "Не удалось прочитать сеанс Google",
+        "Could not read the Google session"
+    ))?)?;
+    ensure!(
+        book.owner.as_ref() == Some(&s.email),
+        tr!("Войдите снова", "Sign in again")
+    );
     let response = http()
         .post(TOKEN)
         .send_form(&[
@@ -404,7 +456,13 @@ impl Drive for Google {
                     "nextPageToken,incompleteSearch,files(id,name,appProperties)",
                 );
             if let Some(p) = next {
-                ensure!(pages.insert(p.clone()), "Drive повторил страницу списка");
+                ensure!(
+                    pages.insert(p.clone()),
+                    tr!(
+                        "Drive повторил страницу списка",
+                        "Drive returned the same page twice"
+                    )
+                );
                 req = req.query("pageToken", &p)
             }
             let page: Page = serde_json::from_reader(BufReader::new(
@@ -412,7 +470,10 @@ impl Drive for Google {
             ))?;
             ensure!(
                 page.incomplete_search != Some(true),
-                "Drive вернул неполный список"
+                tr!(
+                    "Drive вернул неполный список",
+                    "Drive returned an incomplete file list"
+                )
             );
             for f in page.files {
                 let (Some(k), Some(props)) = (f.name.strip_suffix(".json"), f.app_properties)
@@ -449,8 +510,12 @@ impl Drive for Google {
                 .collect();
             jobs.into_iter()
                 .map(|job| {
-                    job.join()
-                        .unwrap_or_else(|_| Err(anyhow::anyhow!("Загрузка прервана")))
+                    job.join().unwrap_or_else(|_| {
+                        Err(anyhow::anyhow!(tr!(
+                            "Загрузка прервана",
+                            "Download interrupted"
+                        )))
+                    })
                 })
                 .collect()
         })
@@ -464,7 +529,7 @@ impl Drive for Google {
         // Android uses the filename and Drive properties for legacy notes.
         let obj = data
             .as_object_mut()
-            .context("Некорректный формат заметки")?;
+            .context(tr!("Некорректный формат заметки", "Invalid note format"))?;
         obj.insert("changed".into(), json!(r.changed));
         obj.entry("updated").or_insert(json!(r.changed));
         let updated = obj["updated"].clone();
@@ -515,7 +580,10 @@ impl Drive for Google {
             ensure!(
                 props["appProperties"]["changed"] == r.changed.to_string()
                     && (props["appProperties"]["deleted"] == "1") == r.deleted,
-                "Заметка в Drive изменилась. Повторите обмен."
+                tr!(
+                    "Заметка в Drive изменилась. Повторите обмен.",
+                    "This note changed in Drive. Sync again."
+                )
             );
         }
         let response = request
@@ -528,7 +596,10 @@ impl Drive for Google {
             .send_bytes(data.as_bytes())
             .map_err(drive_error)?;
         if response.status() >= 300 {
-            bail!("Drive не подтвердил запись")
+            bail!(tr!(
+                "Drive не подтвердил запись",
+                "Drive did not confirm the upload"
+            ))
         }
         Ok(())
     }
@@ -538,15 +609,30 @@ fn drive_error(err: ureq::Error) -> anyhow::Error {
     match err {
         ureq::Error::Status(status, _) => {
             let hint = match status {
-                401 => "Войдите в Google повторно",
-                403 => "Проверьте разрешение Cotes на доступ к Google Drive",
-                404 | 412 => "Файл изменился, повторите синхронизацию",
-                429 | 500..=599 => "Google Drive временно недоступен",
-                _ => "Запрос к Google Drive отклонён",
+                401 => tr!("Войдите в Google повторно", "Sign in to Google again"),
+                403 => tr!(
+                    "Проверьте разрешение Cotes на доступ к Google Drive",
+                    "Check that Cotes can access Google Drive"
+                ),
+                404 | 412 => tr!(
+                    "Файл изменился, повторите синхронизацию",
+                    "File changed. Sync again."
+                ),
+                429 | 500..=599 => tr!(
+                    "Google Drive временно недоступен",
+                    "Google Drive is temporarily unavailable"
+                ),
+                _ => tr!(
+                    "Запрос к Google Drive отклонён",
+                    "Google Drive rejected the request"
+                ),
             };
             anyhow::anyhow!("{hint} (HTTP {status})")
         }
-        ureq::Error::Transport(t) => anyhow::anyhow!("Ошибка сети Google Drive: {:?}", t.kind()),
+        ureq::Error::Transport(_) => anyhow::anyhow!(tr!(
+            "Ошибка сети Google Drive",
+            "Google Drive connection failed"
+        )),
     }
 }
 

@@ -23,6 +23,7 @@ jobs:
           $rc.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
       - run: rustup show
       - run: cargo fmt --check
+      - run: python -X utf8 check_locales.py
       - run: cargo test --locked --release
       - run: cargo build --locked --release
       - run: |
@@ -33,7 +34,7 @@ jobs:
           Copy-Item assets/*.txt portable/
       - name: Validate MSIX using a test identity and the Windows SDK
         run: |
-          Compress-Archive portable/* Cotes-Windows-x64-0.9.1.zip
+          Compress-Archive portable/* Cotes-Windows-x64-0.9.2.zip
           ./store/Pack.ps1 -Name Cotes.LocalValidation -Publisher "CN=Cotes Test" -PublisherDisplayName "Cotes Test"
       - name: Launch and reopen with a synthetic library
         run: ./store/Smoke.ps1

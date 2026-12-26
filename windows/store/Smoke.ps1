@@ -24,6 +24,8 @@ public static extern uint GetWindowThreadProcessId(IntPtr window,out uint pid);
 public static extern bool PostMessage(IntPtr window,uint message,IntPtr w,IntPtr l);
 '@
 foreach ($pass in 1,2) {
+    $lang = if ($pass -eq 1) { "ru" } else { "en" }
+    [System.IO.File]::WriteAllText("$library\language.txt",$lang)
     $app = Start-Process $exe -PassThru -WorkingDirectory $gl.DirectoryName
     try {
         for ($i=0; $i -lt 60; $i++) {
@@ -36,7 +38,7 @@ foreach ($pass in 1,2) {
             if ($ownerId -eq $app.Id) { break }
         }
         if ($ownerId -ne $app.Id) { throw "Missing Cotes window, current title $($app.MainWindowTitle)" }
-        Write-Host "Launch $pass, found Cotes window owned by test process"
+        Write-Host "Launch $pass ($lang), found Cotes window owned by test process"
         Start-Sleep -Seconds 2
         if (![Cotes.Window]::PostMessage($hwnd,0x10,0,0) -or !$app.WaitForExit(15000) -or $app.ExitCode) { throw 'Window failed to close normally' }
         if ((Get-Content "$library\notes.json" -Raw | ConvertFrom-Json).notes.a.content -ne '# Windows') { throw 'Fixture changed' }

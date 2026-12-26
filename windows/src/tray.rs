@@ -78,8 +78,26 @@ unsafe extern "system" fn handler(
                 WM_RBUTTONUP => {
                     let menu = CreatePopupMenu();
                     if !menu.is_null() {
-                        AppendMenuW(menu, MF_STRING, 1, windows_sys::w!("Открыть Cotes"));
-                        AppendMenuW(menu, MF_STRING, 2, windows_sys::w!("Выйти"));
+                        AppendMenuW(
+                            menu,
+                            MF_STRING,
+                            1,
+                            if crate::lang::english() {
+                                windows_sys::w!("Open Cotes")
+                            } else {
+                                windows_sys::w!("Открыть Cotes")
+                            },
+                        );
+                        AppendMenuW(
+                            menu,
+                            MF_STRING,
+                            2,
+                            if crate::lang::english() {
+                                windows_sys::w!("Quit")
+                            } else {
+                                windows_sys::w!("Выйти")
+                            },
+                        );
                         let mut pos = POINT { x: 0, y: 0 };
                         GetCursorPos(&mut pos);
                         SetForegroundWindow(hwnd);

@@ -16,7 +16,7 @@
 
 ## Что нового
 
-0.9.1 — ранняя версия Cotes для Windows 10 и 11 x64. Перед первой синхронизацией рекомендуем сделать резервную копию на телефоне.
+0.9.2 — ранняя версия Cotes для Windows 10 и 11 x64. Перед первой синхронизацией рекомендуем сделать резервную копию на телефоне.
 
 ## Материалы для карточки
 
@@ -33,10 +33,10 @@
 .\store\Pack.ps1 -Name 'Package/Identity/Name' -Publisher 'CN=...' -PublisherDisplayName 'Package/Properties/PublisherDisplayName'
 ```
 
-Скрипт использует MakeAppx из Windows SDK или загружает инструменты из Microsoft NuGet с проверкой SHA-256. Он создаёт MSIX x64, распаковывает его и сверяет каждый файл. Версия приложения 0.9.1. Версия пакета 1.0.901.0 соответствует [правилам Store](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/app-package-requirements). Поддерживается Windows 10 1903 и новее. Подпись для распространения ставит Microsoft Store. Тестовая идентичность из манифеста годится только для CI.
+Скрипт использует MakeAppx из Windows SDK или загружает инструменты из Microsoft NuGet с проверкой SHA-256. Он создаёт MSIX x64, распаковывает его и сверяет каждый файл. Версия приложения 0.9.2. Версия пакета 1.0.902.0 соответствует [правилам Store](https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/app-package-requirements). Поддерживается Windows 10 1903 и новее. Подпись для распространения ставит Microsoft Store. Тестовая идентичность из манифеста годится только для CI.
 
 ## Для сертификации
 
 Cotes is a native Rust Win32 notes editor. It uses runFullTrust for the standard desktop window, notification area, Windows DPAPI, file dialogs and an optional browser-based OAuth callback on loopback. It does not require elevation. unvirtualizedResources keeps the user’s local notes, library locator, settings and DPAPI session in the same per-user location across Store reinstalls and portable launches. Registry virtualization remains enabled.
 
-The interface is in Russian. Click «Новая заметка», enter a title and text, close and reopen the app. «Настройки → Файлы» provides backup and export. Local features work offline without an account. Optional Google Drive sync requires a Google account and uses only the app data folder. Use a dedicated test account without personal notes.
+The interface supports English and Russian. Click «Новая заметка», enter a title and text, close and reopen the app. «Настройки → Файлы» provides backup and export. Local features work offline without an account. Optional Google Drive sync requires a Google account and uses only the app data folder. Use a dedicated test account without personal notes.

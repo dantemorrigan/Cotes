@@ -24,8 +24,12 @@ pub struct Attempt {
 
 fn random() -> Result<String> {
     let mut bytes = Zeroizing::new([0u8; 32]);
-    getrandom::fill(bytes.as_mut())
-        .map_err(|_| anyhow::anyhow!("Нет системного источника случайных данных"))?;
+    getrandom::fill(bytes.as_mut()).map_err(|_| {
+        anyhow::anyhow!(tr!(
+            "Нет системного источника случайных данных",
+            "System random number generator unavailable"
+        ))
+    })?;
     Ok(URL_SAFE_NO_PAD.encode(bytes.as_slice()))
 }
 
@@ -147,7 +151,10 @@ pub fn validate_grant(v: &serde_json::Value) -> Result<()> {
             scope
                 .as_str()
                 .is_some_and(|s| s.split_ascii_whitespace().eq([SCOPE])),
-            "Права Google отличаются от доступа к папке Cotes. Проверьте разрешения аккаунта."
+            tr!(
+                "Права Google отличаются от доступа к папке Cotes. Проверьте разрешения аккаунта.",
+                "Google granted different permissions. Check access to the Cotes app folder."
+            )
         );
     }
     ensure!(
@@ -157,7 +164,7 @@ pub fn validate_grant(v: &serde_json::Value) -> Result<()> {
             && v["access_token"]
                 .as_str()
                 .is_some_and(|s| !s.is_empty() && s.bytes().all(|b| b.is_ascii_graphic())),
-        "Некорректный ответ Google"
+        tr!("Некорректный ответ Google", "Invalid response from Google")
     );
     Ok(())
 }
@@ -166,7 +173,10 @@ pub fn validate_grant(v: &serde_json::Value) -> Result<()> {
 pub struct Reconnect;
 impl std::fmt::Display for Reconnect {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-        write!(f, "Срок доступа истёк. Войдите в Google снова.")
+        f.write_str(tr!(
+            "Срок доступа истёк. Войдите в Google снова.",
+            "Access expired. Sign in to Google again."
+        ))
     }
 }
 impl std::error::Error for Reconnect {}
@@ -180,15 +190,31 @@ pub fn http() -> ureq::Agent {
 // Keep URLs, server-supplied text, token bodies and OAuth codes out of UI errors.
 pub fn oauth_error(err: ureq::Error) -> anyhow::Error {
     match err {
-        ureq::Error::Status(status, _) => anyhow::anyhow!("Запрос Google отклонён (HTTP {status})"),
-        ureq::Error::Transport(_) => anyhow::anyhow!("Не удалось связаться с Google"),
+        ureq::Error::Status(status, _) => anyhow::anyhow!(tf!(
+            "Запрос Google отклонён (HTTP {status})",
+            "Google rejected the request (HTTP {status})"
+        )),
+        ureq::Error::Transport(_) => anyhow::anyhow!(tr!(
+            "Не удалось связаться с Google",
+            "Could not connect to Google"
+        )),
     }
 }
 
 pub fn token_response(response: ureq::Response) -> Result<Value> {
-    ensure!(response.status() == 200, "Google не подтвердил обмен");
-    let v: Value = serde_json::from_reader(response.into_reader().take(65536))
-        .map_err(|_| anyhow::anyhow!("Некорректный ответ Google"))?;
+    ensure!(
+        response.status() == 200,
+        tr!(
+            "Google не подтвердил обмен",
+            "Google did not confirm the token exchange"
+        )
+    );
+    let v: Value = serde_json::from_reader(response.into_reader().take(65536)).map_err(|_| {
+        anyhow::anyhow!(tr!(
+            "Некорректный ответ Google",
+            "Invalid response from Google"
+        ))
+    })?;
     validate_grant(&v)?;
     Ok(v)
 }
@@ -203,11 +229,16 @@ pub fn refresh_error(path: &Path, error: ureq::Error) -> anyhow::Error {
             {
                 match crate::session::sign_out(path) {
                     Ok(()) => anyhow::Error::new(Reconnect),
-                    Err(_) => anyhow::Error::new(Reconnect)
-                        .context("Доступ истёк. Не удалось очистить сеанс на ПК. Войдите заново."),
+                    Err(_) => anyhow::Error::new(Reconnect).context(tr!(
+                        "Доступ истёк. Не удалось очистить сеанс на ПК. Войдите заново.",
+                        "Access expired. Could not clear the local session. Sign in again."
+                    )),
                 }
             } else {
-                anyhow::anyhow!("Google отклонил запрос обновления сеанса")
+                anyhow::anyhow!(tr!(
+                    "Google отклонил запрос обновления сеанса",
+                    "Google rejected the session refresh"
+                ))
             }
         }
         e => oauth_error(e),
@@ -225,7 +256,10 @@ fn send_revocation(endpoint: &str, refresh: &str) -> Result<()> {
         .map_err(oauth_error)?;
     ensure!(
         response.status() == 200,
-        "Google не подтвердил отзыв доступа"
+        tr!(
+            "Google не подтвердил отзыв доступа",
+            "Google did not confirm that access was revoked"
+        )
     );
     Ok(())
 }

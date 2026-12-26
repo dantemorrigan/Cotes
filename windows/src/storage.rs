@@ -11,8 +11,10 @@ fn lock(dir: &Path) -> Result<File> {
         .truncate(false)
         .write(true)
         .open(dir.join("instance.lock"))?;
-    fs2::FileExt::try_lock_exclusive(&file)
-        .context("Закройте другую копию Cotes и повторите запуск")?;
+    fs2::FileExt::try_lock_exclusive(&file).context(tr!(
+        "Закройте другую копию Cotes и повторите запуск",
+        "Close the other copy of Cotes and try again"
+    ))?;
     Ok(file)
 }
 
@@ -21,13 +23,18 @@ fn lock(dir: &Path) -> Result<File> {
 fn directory(profile: &Path, drive: &Path, prefer_drive: bool) -> Result<PathBuf> {
     let locator = profile.join("library.id");
     if locator.try_exists()? {
-        let key = uuid::Uuid::parse_str(&fs::read_to_string(&locator)?)
-            .context("Повреждён адрес хранилища Cotes")?;
+        let key = uuid::Uuid::parse_str(&fs::read_to_string(&locator)?).context(tr!(
+            "Повреждён адрес хранилища Cotes",
+            "The Cotes library location is damaged"
+        ))?;
         let path = drive.join(key.to_string());
         ensure!(
             path.is_dir(),
-            "Хранилище {} недоступно. Проверьте подключение диска.",
-            path.display()
+            tf!(
+                "Хранилище {} недоступно. Проверьте подключение диска.",
+                "Library {} is unavailable. Check that the drive is connected.",
+                path.display()
+            )
         );
         return Ok(path);
     }
@@ -95,8 +102,13 @@ fn migrate(old: &Path, dir: &Path) -> Result<bool> {
         return Ok(false);
     }
     let _lock = lock(old)?;
-    let book = Book::load(&source)
-        .with_context(|| format!("Не удалось прочитать {}", source.display()))?;
+    let book = Book::load(&source).with_context(|| {
+        tf!(
+            "Не удалось прочитать {}",
+            "Could not read {}",
+            source.display()
+        )
+    })?;
     for name in [
         "appearance.json",
         "layout.json",
@@ -116,15 +128,20 @@ fn migrate(old: &Path, dir: &Path) -> Result<bool> {
 #[cfg(windows)]
 pub fn open(exe: &Path) -> Result<(File, PathBuf, PathBuf, bool)> {
     use windows_sys::{Win32::Storage::FileSystem::GetDriveTypeW, core::w};
-    let profile =
-        PathBuf::from(std::env::var_os("LOCALAPPDATA").context("Нет LOCALAPPDATA")?).join("Cotes");
+    let profile = PathBuf::from(
+        std::env::var_os("LOCALAPPDATA")
+            .context(tr!("Нет LOCALAPPDATA", "LOCALAPPDATA is unavailable"))?,
+    )
+    .join("Cotes");
     fs::create_dir_all(&profile)?;
     let guard = lock(&profile)?;
     const DRIVE_FIXED: u32 = 3;
     let on_e = exe.starts_with(r"E:\") && unsafe { GetDriveTypeW(w!("E:\\")) } == DRIVE_FIXED;
     let dir = directory(&profile, Path::new(r"E:\Cotes.UserData"), on_e)?;
-    let copied = migrate(&exe.with_file_name("CotesData"), &dir)
-        .context("Не удалось перенести данные из CotesData. Исходные файлы сохранены")?;
+    let copied = migrate(&exe.with_file_name("CotesData"), &dir).context(tr!(
+        "Не удалось перенести данные из CotesData. Исходные файлы сохранены",
+        "Could not migrate CotesData. The original files are intact."
+    ))?;
     Ok((guard, dir, profile.join("google-session.dat"), copied))
 }
 

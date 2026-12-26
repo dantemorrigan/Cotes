@@ -20,7 +20,10 @@ impl Book {
         let mut zip = ZipWriter::new(Cursor::new(Vec::new()));
         let mut used = HashSet::new();
         let mut notes: Vec<_> = self.notes.values().filter(|n| !n.blank()).collect();
-        ensure!(!notes.is_empty(), "Нет заметок для экспорта");
+        ensure!(
+            !notes.is_empty(),
+            tr!("Нет заметок для экспорта", "No notes to export")
+        );
         notes.sort_by_key(|n| std::cmp::Reverse(n.updated));
         for n in notes {
             let clean = n
@@ -82,17 +85,26 @@ impl Book {
                 "json" => {
                     ensure!(
                         file.metadata()?.len() <= remaining,
-                        "Лимит импорта — 200 МБ"
+                        tr!("Лимит импорта — 200 МБ", "Import limit is 200 MB")
                     );
                     let mut data = Vec::new();
                     let size = file.take(remaining + 1).read_to_end(&mut data)? as u64;
-                    ensure!(size <= remaining, "Лимит импорта — 200 МБ");
+                    ensure!(
+                        size <= remaining,
+                        tr!("Лимит импорта — 200 МБ", "Import limit is 200 MB")
+                    );
                     remaining -= size;
                     staged.import(&data)?;
                 }
                 "zip" => {
                     let mut zip = ZipArchive::new(file)?;
-                    ensure!(zip.len() <= 20_000, "Слишком много файлов в архиве");
+                    ensure!(
+                        zip.len() <= 20_000,
+                        tr!(
+                            "Слишком много файлов в архиве",
+                            "Too many files in this archive"
+                        )
+                    );
                     let mut found = false;
                     for i in 0..zip.len() {
                         let entry = zip.by_index(i)?;
@@ -107,7 +119,13 @@ impl Book {
                         staged.import_text(&path, entry, &mut remaining)?;
                         found = true;
                     }
-                    ensure!(found, "В архиве нет файлов Markdown или TXT");
+                    ensure!(
+                        found,
+                        tr!(
+                            "В архиве нет файлов Markdown или TXT",
+                            "No Markdown or text files in this archive"
+                        )
+                    );
                 }
                 _ => staged.import_text(path, file, &mut remaining)?,
             }
@@ -123,7 +141,10 @@ impl Book {
         let size = reader.take(limit + 1).read_to_string(&mut data)? as u64;
         ensure!(
             size <= limit,
-            "Превышен лимит импорта текста (20 МБ на файл, 200 МБ суммарно)"
+            tr!(
+                "Превышен лимит импорта текста (20 МБ на файл, 200 МБ суммарно)",
+                "Text import limit exceeded (20 MB per file, 200 MB total)"
+            )
         );
         *remaining -= size;
         let text = data.trim_start_matches('\u{feff}').replace("\r\n", "\n");

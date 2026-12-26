@@ -39,7 +39,7 @@ impl Note {
                 .lines()
                 .map(str::trim)
                 .find(|s| !s.is_empty())
-                .unwrap_or("Без названия")
+                .unwrap_or(tr!("Без названия", "Untitled"))
                 .trim_start_matches('#')
                 .trim()
         } else {
@@ -73,7 +73,7 @@ pub fn atomic(path: &Path, data: &[u8]) -> Result<()> {
     let mut f = tempfile::NamedTempFile::new_in(path.parent().unwrap())?;
     f.write_all(data)?;
     f.as_file().sync_all()?;
-    f.persist(path)?;
+    f.persist(path).map_err(|err| err.error)?;
     Ok(())
 }
 impl Book {
@@ -87,7 +87,7 @@ impl Book {
             book.notes
                 .iter()
                 .all(|(k, n)| k == &n.id && !book.deleted.contains_key(k)),
-            "Ошибка структуры заметок"
+            tr!("Ошибка структуры заметок", "Invalid note library")
         );
         Ok(book)
     }
