@@ -58,7 +58,7 @@ svg { display: block; }
 }
 .second { left: 94%; top: 17%; animation-delay: 8.8s; animation-duration: 18s; }
 
-header, footer, nav, nav a, nav button, .brand, .downloads, .downloads a {
+header, footer, nav, nav a, nav button, .brand, .downloads a {
   display: flex;
   align-items: center;
 }
@@ -122,7 +122,7 @@ main {
   width: 41vw;
   max-width: 670px;
   margin: auto 0 auto 10vw;
-  padding-block: 42px calc(42px + 5vh);
+  padding-block: 42px 5vh;
 }
 h1 {
   position: relative;
@@ -170,11 +170,16 @@ h1 svg {
   text-wrap: balance;
   animation: enter .84s .19s ease-out both;
 }
-.downloads { align-items: stretch; gap: clamp(12px, 1.1vw, 20px); animation: enter .8s .28s ease-out both; }
-.downloads a {
+.downloads {
+  --button-width: clamp(194px, 15.1vw, 275px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, var(--button-width)));
+  column-gap: clamp(12px, 1.1vw, 20px);
+  animation: enter .8s .28s ease-out both;
+}
+.downloads a:not(.portable) {
   --radius: 19px;
   gap: clamp(10px, .96vw, 18px);
-  width: clamp(194px, 15.1vw, 275px);
   min-height: clamp(68px, min(5.35vw, 9vh), 90px);
   padding: .65em 1.05em;
   border-radius: var(--radius);
@@ -192,11 +197,24 @@ h1 svg {
 .android { background: var(--light); color: #211836; }
 .windows { border: 1px solid #efe8ffa1; background: #cec2ff21; backdrop-filter: blur(14px); }
 .windows small { color: #e2daf9; }
-.downloads a:hover { transform: translateY(-4px); box-shadow: 0 10px 32px #0c072d5e; }
+.downloads a:not(.portable):hover { transform: translateY(-4px); box-shadow: 0 10px 32px #0c072d5e; }
 .android:hover { background: #ffebd3; }
 .windows:hover { background: #d8caff42; }
 .downloads a:hover .arrow { animation: download .55s ease-out; }
 .downloads a:active { transform: scale(.97); }
+.portable {
+  grid-column: 2;
+  justify-self: center;
+  min-height: 42px;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #e4dbf7;
+  transition: color .2s;
+}
+.portable span:not(.sr) { text-decoration: underline #e4dbf76b; text-underline-offset: 4px; }
+.portable svg { width: 1.12em; height: 1.12em; }
+.portable:hover { color: #ffdea8; }
 footer {
   position: relative;
   z-index: 1;
@@ -303,7 +321,8 @@ footer span { color: #c5bddc; }
 }
 @media (max-width: 1080px) {
   main { margin-left: 7%; width: 44vw; }
-  .downloads a { width: 185px; padding-inline: 15px; }
+  .downloads { --button-width: 185px; }
+  .downloads a:not(.portable) { padding-inline: 15px; }
   .description { max-width: 23em; }
   .hint { left: 83%; }
 }
@@ -315,10 +334,10 @@ footer span { color: #c5bddc; }
 }
 @media (max-height: 670px) and (min-width: 861px) {
   header { padding-top: 18px; }
-  main { padding-block: 22px 38px; }
+  main { padding-block: 22px 0; }
   .slogan { margin-top: 8px; }
   .description { margin: 19px 0 22px; }
-  .downloads a { min-height: 58px; }
+  .downloads a:not(.portable) { min-height: 58px; }
   .scene { width: min(67vw, max(104vh, 540px)); }
   footer { padding-bottom: 10px; }
 }
@@ -346,12 +365,12 @@ footer span { color: #c5bddc; }
     font-size: clamp(15px, 3.62vw, 18px); line-height: 1.5;
     margin: 21px auto 25px; max-width: 24em; text-wrap: balance;
   }
-  .downloads { justify-content: center; }
-  .downloads a { width: min(42vw, 204px); text-align: left; }
+  .downloads { --button-width: min(42vw, 204px); justify-content: center; text-align: left; }
+  .portable { font-size: 12px; min-height: 36px; }
   .scene {
     position: relative;
     flex: none;
-    --size: clamp(410px, min(70svh, 100svh - 272px), 910px);
+    --size: clamp(410px, min(70svh, 100svh - 326px), 910px);
     width: var(--size);
     left: 53%; top: auto;
     margin-bottom: calc(-.2 * var(--size));
@@ -373,8 +392,8 @@ footer span { color: #c5bddc; }
   #switcher::before { width: 21px; height: 14px; }
   nav { gap: 7px; }
   main { padding-inline: 16px; }
-  .downloads { gap: 10px; }
-  .downloads a { flex: 1; max-width: 185px; min-height: 60px; font-size: 16px; border-radius: 16px; gap: 8px; padding-inline: 12px; }
+  .downloads { --button-width: 185px; column-gap: 10px; }
+  .downloads a:not(.portable) { min-height: 60px; font-size: 16px; border-radius: 16px; gap: 8px; padding-inline: 12px; }
   .downloads .platform { width: 25px; }
   .downloads .arrow { width: 17px; }
   .flight { width: 18%; left: 60%; top: 24%; transform: scaleX(-1); }
@@ -386,7 +405,7 @@ footer span { color: #c5bddc; }
 @media (max-width: 380px) {
   .brand { gap: 6px; font-size: 21px; }
   nav { gap: 3px; }
-  .downloads a { padding-inline: 9px; gap: 6px; font-size: 15px; }
+  .downloads a:not(.portable) { padding-inline: 9px; gap: 6px; font-size: 15px; }
   footer { gap: 10px; font-size: 10px; }
   .hint { left: 81%; }
 }
@@ -397,7 +416,7 @@ footer span { color: #c5bddc; }
   .description { margin: 15px auto 18px; font-size: 14px; }
   header { padding-top: max(10px, env(safe-area-inset-top)); }
   footer { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
-  .scene { --size: clamp(397px, 100svh - 259px, 520px); }
+  .scene { --size: clamp(335px, 100svh - 313px, 520px); }
 }
 @media (max-width: 344px) {
   .downloads .arrow { display: none; }
@@ -413,21 +432,24 @@ footer span { color: #c5bddc; }
   h1 { font-size: 18vw; }
   .slogan { font-size: 5.9vw; }
   .description { font-size: 2.8vw; }
-  .downloads a { max-width: 35vw; width: 29vw; font-size: 2.45vw; }
+  .downloads { --button-width: 29vw; }
+  .downloads a:not(.portable) { font-size: 2.45vw; }
 }
 @media (max-height: 640px) and (max-width: 480px) {
-  .scene { --size: max(335px, 100svh - 260px); }
+  .scene { --size: max(320px, 100svh - 314px); }
   main { padding-top: 10px; }
   .description { margin-bottom: 14px; }
   .hint { font-size: 18px; }
 }
 @media (min-width: 600px) and (max-width: 1040px) and (orientation: landscape) and (max-height: 530px) {
   .sky { background-image: linear-gradient(90deg, #100c33b0, transparent 68%), url(dusk.webp); background-size: cover, cover; }
-  main { width: 46vw; margin: auto 0 auto 5vw; padding: 8px 0; text-align: left; }
-  h1 { margin-left: -.05em; font-size: 9.6vw; }
-  .description { margin: 12px 0 17px; font-size: 13px; }
-  .slogan { font-size: 3.3vw; }
-  .downloads a { width: 50%; min-height: 53px; padding: 8px 11px; font-size: 14px; border-radius: 14px; gap: 7px; }
+  main { width: 46vw; margin: auto 0 auto 5vw; padding: 3px 0; text-align: left; }
+  h1 { margin-left: -.05em; font-size: min(9.6vw, 16svh); }
+  .description { margin: 12px 0; font-size: 13px; }
+  .slogan { font-size: 3.3vw; margin-top: 5px; }
+  .portable { text-shadow: 0 1px 4px #0c072d; }
+  .downloads { --button-width: 1fr; }
+  .downloads a:not(.portable) { min-height: 53px; padding: 8px 11px; font-size: 14px; border-radius: 14px; gap: 7px; }
   .downloads .arrow { display: none; }
   .windows { background-color: #26204ec4; }
   .scene { position: absolute; left: 73%; top: 84%; width: min(62vw, 105svh); margin: 0; translate: -50% -77.78%; }

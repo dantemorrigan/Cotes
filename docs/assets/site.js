@@ -8,7 +8,9 @@ const copy = {
     pet: 'Погладь меня', meow: 'Погладить кота и услышать мяуканье',
     pause: 'Остановить анимацию', play: 'Включить анимацию',
     android: 'Android 8.0 и новее. Откройте скачанный APK на телефоне или планшете, чтобы установить Cotes.',
-    windows: 'Предварительная версия для Windows 10 и 11 x64. Распакуйте весь ZIP, затем запустите Cotes.exe.',
+    windows: 'Предварительная версия для Windows 10 и 11 x64. Запустите установщик EXE. Права администратора не нужны. Установщик пока без цифровой подписи.',
+    portableDownload: 'Скачать Cotes для Windows ', portableLabel: 'Без установки · ZIP',
+    portable: 'Предварительная версия для Windows 10 и 11 x64. Распакуйте весь ZIP, затем запустите Cotes.exe.',
     close: 'Закрыть', silent: 'Не удалось воспроизвести звук.'
   },
   en: {
@@ -20,7 +22,9 @@ const copy = {
     pet: 'Pet me', meow: 'Pet the cat to hear a meow',
     pause: 'Pause animations', play: 'Play animations',
     android: 'For Android 8.0 and later. Open the downloaded APK on your phone or tablet to install Cotes.',
-    windows: 'Preview for Windows 10 and 11 x64. Extract the entire ZIP before running Cotes.exe.',
+    windows: 'Preview for Windows 10 and 11 x64. Run the EXE to install Cotes for your account. No administrator rights required. The installer is unsigned.',
+    portableDownload: 'Download Cotes for Windows ', portableLabel: 'Portable ZIP',
+    portable: 'Preview for Windows 10 and 11 x64. Extract the entire ZIP before running Cotes.exe.',
     close: 'Close', silent: 'Unable to play the sound.'
   }
 };
@@ -59,6 +63,7 @@ function setLanguage(lang) {
   document.title = t.title;
   document.querySelector('meta[name="description"]').content = t.description;
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = t[el.dataset.t]);
+  for (const link of document.querySelectorAll('.downloads a')) link.title = t[link.className];
   switcher.querySelector('span').textContent = lang.toUpperCase();
   for (const link of menu.children) link.setAttribute('aria-current', link.lang === lang);
   document.querySelector('.brand').href = '?lang=' + lang;
@@ -126,7 +131,6 @@ function message(text) {
 dismiss.onclick = () => notice.hidden = true;
 for (const link of document.querySelectorAll('.downloads a')) {
   link.onclick = () => message(t[link.className]);
-  link.title = (link.className === 'android' ? 'Android 8.0+ · APK' : 'Windows 10/11 x64 · Preview · ZIP');
 }
 
 pet.onclick = () => {

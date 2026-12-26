@@ -14,14 +14,15 @@
 | Платформа / Platform | Файл / File |
 |---|---|
 | Android 8.0+ | [Cotes 1.2.8 · APK][apk] |
-| Windows 10/11 x64 | [Cotes 0.9.2 Preview · ZIP][zip] |
+| Windows 10/11 x64 · 0.9.2 Preview | **[Установщик / Installer · EXE][setup]** · [Без установки / Portable · ZIP][zip] |
 
 [apk]: https://github.com/dantemorrigan/Cotes/releases/download/v1.2.8/Cotes-1.2.8.apk
+[setup]: https://github.com/dantemorrigan/Cotes/releases/download/windows-v0.9.2/Cotes-Setup-0.9.2-x64.exe
 [zip]: https://github.com/dantemorrigan/Cotes/releases/download/windows-v0.9.2/Cotes-Windows-x64-0.9.2.zip
 
-Обе версии поддерживают русский и английский. На Windows распакуйте весь архив перед запуском `Cotes.exe`. Перед первой синхронизацией сделайте резервную копию заметок.
+Обе версии поддерживают русский и английский. Установщик Windows работает без прав администратора. Перед первой синхронизацией сделайте резервную копию заметок.
 
-_Both versions support English and Russian. On Windows, extract the entire ZIP before running `Cotes.exe`. Back up your notes before the first sync._
+_Both versions support English and Russian. On Windows, run the installer without administrator rights or extract the entire portable ZIP before running `Cotes.exe`. The Windows downloads are unsigned. Back up your notes before the first sync._
 
 <p align="center">
   <img src="docs/screenshots/android-light-list.png" width="23%" alt="Список заметок">
@@ -51,7 +52,11 @@ Google Drive переносит текст, заголовки, закрепле
 
 ## Установка на Windows
 
-Скачайте [Cotes для Windows x64][zip], распакуйте все файлы в одну папку и откройте `Cotes.exe`. Для портативной сборки нет подписи Authenticode. Нужен видеодрайвер с поддержкой OpenGL. Язык меняется в разделе «Настройки → Оформление». Локальные заметки хранятся без шифрования.
+Скачайте и запустите [установщик Cotes][setup]. Он доступен на русском и английском языках и добавляет ярлык в меню «Пуск». По желанию можно создать ярлык на рабочем столе.
+
+Для запуска без установки скачайте [портативную версию][zip], распакуйте весь архив в одну папку и откройте `Cotes.exe`. При переходе с версии 0.5.2 или более ранней сначала [перенесите заметки из CotesData](windows/README.md#обновление-и-данные).
+
+Для работы нужен видеодрайвер с поддержкой OpenGL. Установщик и приложение пока без подписи Authenticode. Язык меняется в разделе «Настройки → Оформление». Локальные заметки хранятся без шифрования.
 
 ## Установка на Android
 
