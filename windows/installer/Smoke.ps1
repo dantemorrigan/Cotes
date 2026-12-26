@@ -22,6 +22,11 @@ foreach ($path in $app, $data, $start, $desktop, "HKCU:\Software\Microsoft\Windo
 }
 
 $shell = New-Object -ComObject WScript.Shell
+Add-Type -Namespace CotesSmoke -Name Diagnostics -MemberDefinition @'
+    [System.Runtime.InteropServices.DllImport("msi.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+    public static extern int MsiEnableLog(int mode, string file, int flags);
+'@
+$log = Join-Path $env:RUNNER_TEMP 'cotes-msi.log'
 $fixture = Join-Path $data 'setup-test.txt'
 $installed = $false
 New-Item -ItemType Directory -Path $data | Out-Null
@@ -29,8 +34,14 @@ try {
     Set-Content -LiteralPath $fixture -Value 'Keep this local note.' -NoNewline
     $original = (Get-FileHash -LiteralPath $fixture).Hash
     foreach ($shortcut in $false, $true) {
-        $result = $package::Install($shortcut)
-        if ($result -ne 0) { throw "Install failed with code $result (desktop=$shortcut)" }
+        [void][CotesSmoke.Diagnostics]::MsiEnableLog(0x1fff, $log, 0)
+        try { $result = $package::Install($shortcut) }
+        finally { [void][CotesSmoke.Diagnostics]::MsiEnableLog(0, $null, 0) }
+        if ($result -ne 0) {
+            Select-String -LiteralPath $log -Pattern 'Return value 3|Error [0-9]{4}' -Context 4,0 |
+                Select-Object -First 4 | Out-String | Write-Host
+            throw "Install failed with code $result (desktop=$shortcut)"
+        }
         $installed = $true
         foreach ($file in $files) {
             $expected = (Get-FileHash -LiteralPath (Join-Path $Portable $file)).Hash

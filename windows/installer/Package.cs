@@ -52,7 +52,10 @@ namespace CotesSetup
             if (MsiQueryProductState(ProductCode) == 5)
                 options += " REINSTALL=ALL REINSTALLMODE=vomus";
 
-            string file = Path.Combine(Path.GetTempPath(), "Cotes-" + Guid.NewGuid().ToString("N") + ".msi");
+            // MSI tracks the package filename across repairs. Randomize its directory only.
+            string staging = Path.Combine(Path.GetTempPath(), "Cotes-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(staging);
+            string file = Path.Combine(staging, "Cotes.msi");
             bool created = false;
             try
             {
@@ -69,7 +72,11 @@ namespace CotesSetup
             }
             finally
             {
-                try { if (created) File.Delete(file); }
+                try
+                {
+                    if (created) File.Delete(file);
+                    Directory.Delete(staging);
+                }
                 catch (IOException) { }
                 catch (UnauthorizedAccessException) { }
             }
