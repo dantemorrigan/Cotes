@@ -1,0 +1,25 @@
+12-26 08:36:25.965  8942  8974 I TestRunner: started: backup_roundTrip_readsOldFormat(io.github.dantemorrigan.cotes.RegressionTest)
+12-26 08:36:25.998  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:36:25.999  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:36:26.000  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:36:26.000  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:36:26.000  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:36:26.000  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:36:26.001  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:36:26.001  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:36:26.001  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:36:26.037  8942  8974 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@98c02fc]
+12-26 08:36:26.127   522  1924 I ImeTracker: com.android.settings:ae23a3c2: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:36:26.127   522  1924 I ImeTracker: com.android.settings:ae23a3c2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:36:26.129  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:36:26.131  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:36:26.137  4214  4316 D EGL_emulation: app_time_stats: avg=497.98ms min=53.00ms max=1792.00ms count=4
+12-26 08:36:26.140  4214  4316 D EGL_emulation: app_time_stats: avg=1518.01ms min=836.98ms max=2199.05ms count=2
+12-26 08:36:26.147  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:36:26.147  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-26 08:36:26.147  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:36:26.147  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:36:26.150  9103  9103 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@e9e83e6
+12-26 08:36:26.183   522  1553 W InputManager-JNI: Input channel object '513aa4e io.github.dantemorrigan.cotes.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:36:26.422  8942  8974 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@98c02fc]
+12-26 08:36:26.432  8942  8974 I TestRunner: finished: backup_roundTrip_readsOldFormat(io.github.dantemorrigan.cotes.RegressionTest)

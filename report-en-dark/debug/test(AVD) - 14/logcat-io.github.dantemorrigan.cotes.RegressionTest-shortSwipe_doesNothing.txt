@@ -1,0 +1,158 @@
+12-26 08:34:20.928  7753  7777 I TestRunner: started: shortSwipe_doesNothing(io.github.dantemorrigan.cotes.RegressionTest)
+12-26 08:34:20.940  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:20.942  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:20.942  7753  7777 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@493d9e6]
+12-26 08:34:20.978  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:20.978  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:20.978  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:20.979  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:20.979  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:21.125   522  1925 I ImeTracker: com.android.settings:66baaabf: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:34:21.125   522  1925 I ImeTracker: com.android.settings:66baaabf: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:34:21.128  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:34:21.131  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:34:21.131  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-26 08:34:21.132  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:34:21.137  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:34:21.216  7927  7927 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@908b9d5
+12-26 08:34:21.248   522   904 W InputManager-JNI: Input channel object '8c309e9 io.github.dantemorrigan.cotes.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:34:21.313   522  2060 W InputManager-JNI: Input channel object 'e7a21f Splash Screen io.github.dantemorrigan.cotes.test (client)' was disposed without first being removed with the input manager!
+12-26 08:34:21.400  4214  4302 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@a5f6801
+12-26 08:34:21.441  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:21.442  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:21.478  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:21.486  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:21.486  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:21.487  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:21.487  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:21.578  7753  7777 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-26 08:34:21.610  4214  4305 D SplashScreenView: Build android.window.SplashScreenView{7cb1ef1 V.E...... ......ID 0,0-0,0}
+12-26 08:34:21.610  4214  4305 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-26 08:34:21.610  4214  4305 D SplashScreenView: Branding: view: android.view.View{44fcad6 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-26 08:34:21.638  7753  7753 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@d065804 in: PRE_ON_CREATE
+12-26 08:34:21.639  7753  7753 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-26 08:34:21.686   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:34:21.763  7753  7753 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@d065804 in: CREATED
+12-26 08:34:21.764  7753  7753 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@d065804
+12-26 08:34:21.767  7753  7753 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@d065804 in: STARTED
+12-26 08:34:21.767  7753  7753 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@d065804
+12-26 08:34:21.769  7753  7753 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@d065804 in: RESUMED
+12-26 08:34:21.769  7753  7753 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@d065804
+12-26 08:34:21.882  4214  4214 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-26 08:34:21.890  7753  7753 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-26 08:34:21.943  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:21.943  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:21.983  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:21.999  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:21.999  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:22.000  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:22.000  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:22.071  6402  7633 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-26 08:34:22.119   522   539 W ziparchive: Unable to open '/data/app/~~8ahGQvRUoy6vu9d77Z_vRg==/io.github.dantemorrigan.cotes-a9SYpjDYVL6A8lPwo14X6g==/base.dm': No such file or directory
+12-26 08:34:22.120   522   539 I ActivityTaskManager: Displayed io.github.dantemorrigan.cotes/.MainActivity for user 0: +535ms
+12-26 08:34:22.151   522   904 W InputManager-JNI: Input channel object '87128a Splash Screen io.github.dantemorrigan.cotes (client)' was disposed without first being removed with the input manager!
+12-26 08:34:22.155   522  1925 I ImeTracker: io.github.dantemorrigan.cotes:e500bd8: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:34:22.155   522  1925 I ImeTracker: io.github.dantemorrigan.cotes:e500bd8: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:34:22.158  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:34:22.160  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:34:22.160  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=0 fieldName=null extras=null}, false)
+12-26 08:34:22.160  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:34:22.161  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:34:22.444  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:22.446  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:22.484  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:22.499  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:22.501  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:22.501  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:22.502  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:22.672   342  4616 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 8809536
+12-26 08:34:22.734  1624  1914 D PickerSyncController: syncAllMedia
+12-26 08:34:22.734  1624  1914 D PickerSyncController: syncAllMediaFromProvider() LOCAL, auth=com.android.providers.media.photopicker, retry=true
+12-26 08:34:22.734  1624  1914 D PickerSyncController: getSyncRequestParams() LOCAL, auth=com.android.providers.media.photopicker
+12-26 08:34:22.736  1624  1914 D PickerSyncController:    Latest ID/Gen=1407:60ead4b8-e426-412e-ad63-6b04727851e9:external_primary/351
+12-26 08:34:22.736  1624  1914 D PickerSyncController:    Cached ID/Gen=1407:60ead4b8-e426-412e-ad63-6b04727851e9:external_primary/346
+12-26 08:34:22.736  1624  1914 D PickerSyncController:    RESULT=SyncRequestParams{type=MEDIA_INCREMENTAL, gen=346, latest=Bundle[{last_media_sync_generation=351, media_collection_id=1407:60ead4b8-e426-412e-ad63-6b04727851e9:external_primary}]}
+12-26 08:34:22.736  1624  1914 I PickerSyncController: Executing SyncAdd. isLocal: true. authority: com.android.providers.media.photopicker
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: Failed to insert picker db media. ContentValues: standard_mime_type_extension=0 size_bytes=76593 orientation=0 height=2400 date_taken_ms=1798274057000 duration_ms=0 sync_generation=351 mime_type=image/png width=1080 is_favorite=0 local_id=1000000092 is_visible=1
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: media.local_id, media.is_visible (code 2067 SQLITE_CONSTRAINT_UNIQUE)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:961)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:790)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:89)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at android.database.DatabaseUtils.executeInsert(DatabaseUtils.java:199)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at android.database.sqlite.SQLiteQueryBuilder.insert(SQLiteQueryBuilder.java:629)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at com.android.providers.media.photopicker.data.PickerDbFacade$AddMediaOperation.insertMedia(PickerDbFacade.java:476)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at com.android.providers.media.photopicker.data.PickerDbFacade$AddMediaOperation.upsertMedia(PickerDbFacade.java:490)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at com.android.providers.media.photopicker.data.PickerDbFacade$AddMediaOperation.executeInternal(PickerDbFacade.java:450)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at com.android.providers.media.photopicker.data.PickerDbFacade$DbWriteOperation.execute(PickerDbFacade.java:335)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at com.android.providers.media.photopicker.PickerSyncController.executePagedSync(PickerSyncController.java:987)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at com.android.providers.media.photopicker.PickerSyncController.executeSyncAdd(PickerSyncController.java:719)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at com.android.providers.media.photopicker.PickerSyncController.syncAllMediaFromProvider(PickerSyncController.java:643)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at com.android.providers.media.photopicker.PickerSyncController.syncAllMediaFromLocalProvider(PickerSyncController.java:213)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at com.android.providers.media.photopicker.PickerSyncController.syncAllMedia(PickerSyncController.java:197)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at com.android.providers.media.photopicker.PickerSyncController$$ExternalSyntheticLambda0.run(R8$$SyntheticClass:0)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at android.os.Looper.loop(Looper.java:294)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 08:34:22.737  1624  1914 V PickerDbFacade: Retrying failed insert as update. ContentValues: standard_mime_type_extension=0 size_bytes=76593 orientation=0 height=2400 date_taken_ms=1798274057000 duration_ms=0 sync_generation=351 mime_type=image/png width=1080 is_favorite=0 local_id=1000000092 is_visible=1
+12-26 08:34:22.737  1624  1914 I PickerSyncController: Paged sync successful. QueryArgs: Bundle[{android.provider.extra.SYNC_GENERATION=346}]. Result count: 1. Cursor count: 1
+12-26 08:34:22.737  1624  1914 I PickerSyncController: Executing SyncRemove. isLocal: true. authority: com.android.providers.media.photopicker
+12-26 08:34:22.738  1624  1914 I PickerSyncController: Paged sync successful. QueryArgs: Bundle[{android.provider.extra.SYNC_GENERATION=346}]. Result count: 0. Cursor count: 0
+12-26 08:34:22.738  1624  1914 D PickerSyncController: syncAllMediaFromProvider() CLOUD, auth=null, retry=true
+12-26 08:34:22.738  1624  1914 D PickerSyncController: getSyncRequestParams() CLOUD, auth=null
+12-26 08:34:22.738  1624  1914 D PickerSyncController:    RESULT=SyncRequestParams{type=MEDIA_RESET, gen=0, latest=null}
+12-26 08:34:22.738  1624  1914 I PickerSyncController: Executing SyncReset. isLocal: false. authority: null
+12-26 08:34:22.738  1624  1914 I PickerSyncController: SyncReset. isLocal:false. authority: null. result count: 0
+12-26 08:34:22.738  1624  1914 D PickerSyncController: Ignoring cache media info for null authority with bundle: null
+12-26 08:34:22.738  1624  1914 I PickerSyncController: Executing SyncAlbumReset. isLocal: true. authority: com.android.providers.media.photopicker. albumId: null
+12-26 08:34:22.738  1624  1914 I PickerSyncController: Successfully executed SyncResetAlbum. authority: com.android.providers.media.photopicker. albumId: null. Result count: 0
+12-26 08:34:22.738  1624  1914 I PickerSyncController: Executing SyncAlbumReset. isLocal: false. authority: null. albumId: null
+12-26 08:34:22.738  1624  1914 I PickerSyncController: Successfully executed SyncResetAlbum. authority: null. albumId: null. Result count: 0
+12-26 08:34:22.885  4214  4305 D SplashScreenView: Build android.window.SplashScreenView{df5c0f8 V.E...... ......ID 0,0-0,0}
+12-26 08:34:22.885  4214  4305 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-26 08:34:22.885  4214  4305 D SplashScreenView: Branding: view: android.view.View{a3ee9d1 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-26 08:34:22.891  7753  7753 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@d065804 in: PAUSED
+12-26 08:34:22.892  7753  7753 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@d065804
+12-26 08:34:22.909   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:34:22.956  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:22.957  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:22.986  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:23.042  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:23.043  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:23.044  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:23.044  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:34:23.092  4214  4316 D EGL_emulation: app_time_stats: avg=640.08ms min=25.38ms max=1698.87ms count=4
+12-26 08:34:23.179  7927  7946 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-26 08:34:23.199  4214  4316 D EGL_emulation: app_time_stats: avg=1305.70ms min=863.29ms max=1748.10ms count=2
+12-26 08:34:23.328  2925  6047 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-26 08:34:23.328  2925  2925 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:106 Retry limit for com.android.voicemail.impl.ActivationTask@3fe6d9b reached [CONTEXT enable_persistent_logger=true ]
+12-26 08:34:23.328  2925  2925 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:108 committing deferred status [CONTEXT enable_persistent_logger=true ]
+12-26 08:34:23.329  2925  2925 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-26 08:34:23.329  2925  8551 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-26 08:34:23.332  2925  8551 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-26 08:34:23.342  2925  8552 I DialerRestVoicemailEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+12-26 08:34:23.343  2925  8552 I DialerCvvmEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 11]" ]
+12-26 08:34:23.363  2925  8552 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-26 08:34:23.380  2925  8552 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-26 08:34:23.381  2925  8552 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@5cbbd7c4
+12-26 08:34:23.405   522   539 W ziparchive: Unable to open '/data/app/~~RGNZXJwLtd8coup9Y-9UDw==/io.github.dantemorrigan.cotes.test-6aMUAXfEth5tLGzDXvBHpA==/base.dm': No such file or directory
+12-26 08:34:23.406   522   539 I ActivityTaskManager: Displayed io.github.dantemorrigan.cotes.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +524ms
+12-26 08:34:23.415  4214  4302 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@d628fd3
+12-26 08:34:23.416   522  2060 W InputManager-JNI: Input channel object 'c0836af Splash Screen io.github.dantemorrigan.cotes.test (client)' was disposed without first being removed with the input manager!
+12-26 08:34:23.425   522  2060 I ImeTracker: io.github.dantemorrigan.cotes.test:50856223: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:34:23.425   522  2060 I ImeTracker: io.github.dantemorrigan.cotes.test:50856223: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:34:23.426   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:34:23.454  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:34:23.457  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:34:23.457  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes.test fieldId=0 fieldName=null extras=null}, false)
+12-26 08:34:23.457  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:34:23.462  7753  7753 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@d065804 in: STOPPED
+12-26 08:34:23.463  7753  7753 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@d065804
+12-26 08:34:23.480  7753  7753 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@c3b55a0
+12-26 08:34:23.481  7753  7753 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@d065804 in: DESTROYED
+12-26 08:34:23.482  7753  7753 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-26 08:34:23.485   522  2060 W InputManager-JNI: Input channel object '110b473 io.github.dantemorrigan.cotes/io.github.dantemorrigan.cotes.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:34:23.494  7753  7777 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@493d9e6]
+12-26 08:34:23.495  7753  7777 I TestRunner: finished: shortSwipe_doesNothing(io.github.dantemorrigan.cotes.RegressionTest)

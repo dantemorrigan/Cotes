@@ -1,0 +1,1376 @@
+12-26 08:29:39.837  5107  5170 I TestRunner: started: enter_continuesList_andCheckboxToggles(io.github.dantemorrigan.cotes.MarkdownUiTest)
+12-26 08:29:39.850  5107  5170 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@96bc07]
+12-26 08:29:39.866  1497  3238 E WakeLock: IntentOp:.chimera.container.InitConfigOperation ** IS FORCE-RELEASED ON TIMEOUT **
+12-26 08:29:39.868  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:39.908  4214  4316 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-26 08:29:39.909  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:29:39.909  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-26 08:29:39.910  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:29:39.917  1412  5462 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:29:39.918  1412  5462 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:29:39.918   522   606 W system_server: Long monitor contention with owner binder:522_14 (2132) at int com.android.server.job.JobSchedulerService.getUidProcState(int)(JobSchedulerService.java:2305) waiters=0 in void com.android.server.job.JobSchedulerService$JobHandler.handleMessage(android.os.Message) for 435ms
+12-26 08:29:39.933  1412  5462 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:39.951  1412  5462 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:29:39.954  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:29:39.959  1412  5462 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-26 08:29:39.969  1621  1621 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.gms.
+12-26 08:29:39.970  1621  3295 I AiAiEcho: AppIndexer Package:[com.google.android.gms] UserProfile:[0] Enabled:[true].
+12-26 08:29:39.971  1621  3295 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.gms], userId:[0], reason:[package is updated.].
+12-26 08:29:39.972  1412  5462 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:29:39.977  5583  5635 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.surveys#com.google.android.googlequicksearchbox
+12-26 08:29:39.984  5420  5420 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@5d195c3
+12-26 08:29:39.988  2925  2925 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$JobFinishedPoller.run:189 JobFinishedPoller.run Job finished [CONTEXT enable_persistent_logger=true ]
+12-26 08:29:39.989  2925  2925 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.terminate:287 terminated [CONTEXT enable_persistent_logger=true ]
+12-26 08:29:39.990   522   791 W InputManager-JNI: Input channel object 'b681471 io.github.dantemorrigan.cotes.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:29:40.015   522   531 I system_server: Background young concurrent copying GC freed 544424(22MB) AllocSpace objects, 42(1224KB) LOS objects, 41% free, 31MB/52MB, paused 2.139ms,77us total 588.101ms
+12-26 08:29:40.074  5107  5129 I emorrigan.cotes: Background young concurrent copying GC freed 169171(6518KB) AllocSpace objects, 9(492KB) LOS objects, 36% free, 11MB/18MB, paused 32us,29us total 233.186ms
+12-26 08:29:40.166  1412  1526 I TapAndPay: Disabling TapAndPay HCE service [CONTEXT service_id=79 ]
+12-26 08:29:40.169  5107  5170 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-26 08:29:40.170   522   522 W system_server: Long monitor contention with owner AlarmManager (617) at void com.android.server.alarm.AlarmManagerService$AlarmThread.run()(AlarmManagerService.java:4891) waiters=1 in void com.android.server.alarm.AlarmManagerService.setImpl(int, long, long, long, android.app.PendingIntent, android.app.IAlarmListener, java.lang.String, int, android.os.WorkSource, android.app.AlarmManager$AlarmClockInfo, int, java.lang.String, android.os.Bundle, int) for 183ms
+12-26 08:29:40.172   522  1553 W system_server: Long monitor contention with owner AlarmManager (617) at android.content.ComponentName com.android.server.am.ActivityManagerService$LocalService.startServiceInPackage(int, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, android.app.BackgroundStartPrivileges)(ActivityManagerService.java:18140) waiters=2 in void com.android.server.am.ActivityManagerService.finishReceiver(android.os.IBinder, int, java.lang.String, android.os.Bundle, boolean, int) for 176ms
+12-26 08:29:40.172   522  1925 W system_server: Long monitor contention with owner AlarmManager (617) at android.content.ComponentName com.android.server.am.ActivityManagerService$LocalService.startServiceInPackage(int, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, android.app.BackgroundStartPrivileges)(ActivityManagerService.java:18140) waiters=4 in android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, boolean, int, java.lang.String, java.lang.String) for 164ms
+12-26 08:29:40.172  5583  5583 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.transcription.device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-26 08:29:40.173   522  2331 W system_server: Long monitor contention with owner AlarmManager (617) at com.android.server.pm.Computer com.android.server.pm.PackageManagerService.snapshotComputer(boolean)(PackageManagerService.java:1195) waiters=7 in com.android.server.pm.Computer com.android.server.pm.PackageManagerService.snapshotComputer(boolean) for 146ms
+12-26 08:29:40.178  5583  5583 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.assistant.user#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-26 08:29:40.182  5583  5583 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.assistant.mobile.device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-26 08:29:40.182  5583  5583 I PhenotypeBackgroundRecv: Skipping com.google.android.libraries.search.user#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-26 08:29:40.183  5583  5583 I PhenotypeBackgroundRecv: Skipping com.google.ar.sceneviewer.android.device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-26 08:29:40.188   522  2327 W system_server: Long monitor contention with owner AlarmManager (617) at com.android.server.pm.Computer com.android.server.pm.PackageManagerService.snapshotComputer(boolean)(PackageManagerService.java:1195) waiters=9 in com.android.server.pm.Computer com.android.server.pm.PackageManagerService.snapshotComputer(boolean) for 160ms
+12-26 08:29:40.189  5754  5754 W gs.intelligence: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (max-target-o, reflection, denied)
+12-26 08:29:40.189  5754  5754 W gs.intelligence: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-26 08:29:40.189  5754  5754 W gs.intelligence: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-26 08:29:40.212  1412  5462 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:40.229  1497  5483 I Icing   : Indexing done com.google.android.gms-apps
+12-26 08:29:40.243  5754  5754 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10118; state: ENABLED
+12-26 08:29:40.248   522   614 I RoleService: Granting default roles...
+12-26 08:29:40.251  1412  5462 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:29:40.270  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:40.277  1624  2351 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-26 08:29:40.279  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:40.279  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:40.289  4214  4305 D SplashScreenView: Build android.window.SplashScreenView{31e995c V.E...... ......ID 0,0-0,0}
+12-26 08:29:40.289  4214  4305 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-26 08:29:40.289  4214  4305 D SplashScreenView: Branding: view: android.view.View{fe98465 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-26 08:29:40.305  1497  5483 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-26 08:29:40.306  5754  5754 W BatterySettingsContentProvider: create content provider from null
+12-26 08:29:40.310  1497  5483 I Icing   : Indexing done com.google.android.gms-apps
+12-26 08:29:40.310  1412  5397 D TrafficStats: tagSocket(169) with statsTag=0x1065fff, statsUid=-1
+12-26 08:29:40.319  1497  5483 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-26 08:29:40.326  1497  5483 I Icing   : Indexing done com.google.android.gms-apps
+12-26 08:29:40.326   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:29:40.353  1497  5483 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-26 08:29:40.354  1497  5483 I Icing   : Indexing done com.google.android.gms-apps
+12-26 08:29:40.356  5583  5626 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.googlequicksearchbox
+12-26 08:29:40.395  1497  5484 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-26 08:29:40.396  1497  5484 W Pay     : [eMoney card recovery task] exiting without init: active tapandpay account not found! [CONTEXT service_id=198 ]
+12-26 08:29:40.413  1497  5484 W Pay     : Mdl not supported. Not triggering periodic MSO refresh task. [CONTEXT service_id=198 ]
+12-26 08:29:40.414  1497  5484 I Pay     : Requested immediate check to see whether to show pay module downloading complete notification. [CONTEXT service_id=198 ]
+12-26 08:29:40.418  5583  5583 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.assistant.device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-26 08:29:40.447  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:40.454  5754  5774 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10118; state: ENABLED
+12-26 08:29:40.458  1055  1055 D CarrierSvcBindHelper: onPackageModified: com.google.android.gms
+12-26 08:29:40.466  1055  1055 D CarrierSvcBindHelper: No carrier app for: 0
+12-26 08:29:40.470  1055  1335 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-26 08:29:40.517  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@49311c9 in: PRE_ON_CREATE
+12-26 08:29:40.518  5107  5107 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-26 08:29:40.528   839   862 I PermissionControllerServiceImpl: Updating user sensitive for uid 10131
+12-26 08:29:40.533  3579  3579 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 357 seconds.
+12-26 08:29:40.566   522   624 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-26 08:29:40.569  3579  3579 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 357 seconds.
+12-26 08:29:40.583  4214  4314 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-26 08:29:40.609  4214  4316 D EGL_emulation: app_time_stats: avg=368.10ms min=104.56ms max=922.69ms count=4
+12-26 08:29:40.625  1624  2351 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-26 08:29:40.655  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@49311c9 in: CREATED
+12-26 08:29:40.655  5107  5107 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@49311c9
+12-26 08:29:40.679  1497  5480 I OcrModelUpStIntentOp: Downloading text recognizer
+12-26 08:29:40.679  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@49311c9 in: STARTED
+12-26 08:29:40.680  5107  5107 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@49311c9
+12-26 08:29:40.691  4214  4316 D EGL_emulation: app_time_stats: avg=1037.10ms min=150.30ms max=1791.82ms count=3
+12-26 08:29:40.692  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@49311c9 in: RESUMED
+12-26 08:29:40.692  5107  5107 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@49311c9
+12-26 08:29:40.715  4214  4314 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-26 08:29:40.715  4214  4314 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-26 08:29:40.716  4214  4314 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-26 08:29:40.716  4214  4314 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-26 08:29:40.727  4214  4314 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-26 08:29:40.727  1412  5353 W .gms.persistent: Long monitor contention with owner lowpool[4] (2709) at void aakb.o(java.util.Collection)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4) waiters=0 in void aaiw.f(android.content.Context) for 242ms
+12-26 08:29:40.729  4214  4314 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-26 08:29:40.730  4214  4314 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-26 08:29:40.731  4214  4314 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-26 08:29:40.732  4214  4314 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-26 08:29:40.733  4214  4314 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-26 08:29:40.772  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:40.780  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:40.781  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:40.785  1412  5462 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:29:40.786  1412  5462 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:29:40.786  1412  5462 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:40.787  1412  5462 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:29:40.787  1412  5462 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-26 08:29:40.787  1412  5462 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:29:40.787  1412  5462 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:40.788  1412  5462 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:29:40.800  5754  5754 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10118; state: ENABLED
+12-26 08:29:40.800  5754  5754 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10118; state: ENABLED
+12-26 08:29:40.816  1412  5706 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:29:40.818  3579  3579 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 356 seconds.
+12-26 08:29:40.819  1412  5706 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:29:40.823  1940  1940 D PhenotypeContext: Application doesn't implement PhenotypeApplication interface, falling back to globally set context. See go/phenotype-flag#process-stable-init for more info.
+12-26 08:29:40.836  1621  1621 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.gms.
+12-26 08:29:40.846  1940  5790 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10125; state: ENABLED
+12-26 08:29:40.855  1621  3139 I AiAiEcho: AppIndexer Package:[com.google.android.gms] UserProfile:[0] Enabled:[true].
+12-26 08:29:40.855  1621  3139 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.gms], userId:[0], reason:[package is updated.].
+12-26 08:29:40.876  3579  3770 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-26 08:29:40.878  2925  2925 I PhenotypeBackgroundRecv: Skipping com.google.android.dialer which doesn't use ProcessStable flags.
+12-26 08:29:40.879  2914  2914 I PhenotypeBackgroundRecv: Skipping com.google.android.libraries.search.audio.device#com.google.android.tts which doesn't use ProcessStable flags.
+12-26 08:29:40.891  3579  3579 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-26 08:29:40.897  1412  5706 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:40.899  1412  5706 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:29:40.905  1412  5706 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-26 08:29:40.906  1412  5706 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:29:40.909  1412  5706 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:40.921  1412  5706 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:29:40.938  5107  5107 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-26 08:29:40.948  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:40.952  1412  1528 I TapAndPay: Disabling TapAndPay HCE service [CONTEXT service_id=79 ]
+12-26 08:29:40.954  1497  5484 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-26 08:29:40.956  1497  5484 W Pay     : [eMoney txn sync] exiting without init: active tapandpay account not found! [CONTEXT service_id=198 ]
+12-26 08:29:40.964  1497  5484 I Pay     : Requested check of feature migrations. [CONTEXT service_id=198 ]
+12-26 08:29:40.976   522  2416 W WifiService: Permission violation - getConfiguredNetworks not allowed for uid=10118, packageName=com.google.android.settings.intelligence, reason=java.lang.SecurityException: UID 10118 has no location permission
+12-26 08:29:41.006  1412  4785 W .gms.persistent: Long monitor contention with owner netscheduler-queue-handler (3518) at void bysh.d(avza, android.net.Uri, int)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9) waiters=0 in void bysh.b(byps, byps, int) for 232ms
+12-26 08:29:41.024  3579  3579 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 359 seconds.
+12-26 08:29:41.056  1497  5484 W PeoplePU: getServiceInfo failed.
+12-26 08:29:41.056  1497  5484 W PeoplePU: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.focus.ContactsSyncAdapterService}
+12-26 08:29:41.056  1497  5484 W PeoplePU: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:616)
+12-26 08:29:41.056  1497  5484 W PeoplePU: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:599)
+12-26 08:29:41.056  1497  5484 W PeoplePU: 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-26 08:29:41.056  1497  5484 W PeoplePU: 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-26 08:29:41.056  1497  5484 W PeoplePU: 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+12-26 08:29:41.056  1497  5484 W PeoplePU: 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-26 08:29:41.056  1497  5484 W PeoplePU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-26 08:29:41.056  1497  5484 W PeoplePU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-26 08:29:41.056  1497  5484 W PeoplePU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-26 08:29:41.056  1497  5484 W PeoplePU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-26 08:29:41.056  1497  5484 W PeoplePU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-26 08:29:41.056  1497  5484 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 08:29:41.056  1497  5484 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 08:29:41.056  1497  5484 W PeoplePU: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 08:29:41.070  1497  5484 W PeoplePU: getComponentEnabledSetting failed.
+12-26 08:29:41.070  1497  5484 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 08:29:41.070  1497  5484 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at com.android.server.pm.ComputerEngine.getComponentEnabledSettingInternal(ComputerEngine.java:5159)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at com.android.server.pm.ComputerEngine.getComponentEnabledSetting(ComputerEngine.java:5141)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at com.android.server.pm.IPackageManagerBase.getComponentEnabledSetting(IPackageManagerBase.java:388)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:3012)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6334)
+12-26 08:29:41.070  1497  5484 W PeoplePU: 
+12-26 08:29:41.072  1497  5484 I FsaEntryPointSwitcher: setting component enabled=1 for com.google.android.gms.people.sync.focus.ContactsSyncAdapterService
+12-26 08:29:41.082  1940  5790 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.partnersetup.staging
+12-26 08:29:41.096  1497  1497 W gle.android.gms: Long monitor contention with owner GoogleApiHandler (2009) at boolean abnp.d(abno, android.content.ServiceConnection, java.lang.String, java.util.concurrent.Executor)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):15) waiters=0 in void abnq.onServiceConnected(android.content.ComponentName, android.os.IBinder) for 105ms
+12-26 08:29:41.096  1497  1497 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-26 08:29:41.101  1497  5484 I FsaEntryPointSwitcher: Setting component enabled succeeds.
+12-26 08:29:41.107  1412  5706 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:29:41.129  1497  1497 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+12-26 08:29:41.129  1497  1497 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+12-26 08:29:41.130  1497  5484 W PeoplePU: getComponentEnabledSetting failed.
+12-26 08:29:41.130  1497  5484 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 08:29:41.130  1497  5484 W PeoplePU: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 08:29:41.135  4103  4310 W ogle.android.gm: No such thread id for suspend: 30
+12-26 08:29:41.147  1412  5706 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:29:41.149  1497  5484 W PeoplePU: getComponentEnabledSetting failed.
+12-26 08:29:41.149  1497  5484 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3061)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:3041)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:3024)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2966)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:6034)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3097)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at buru.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 08:29:41.149  1497  5484 W PeoplePU: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 08:29:41.153  1412  5706 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:41.162  1412  5706 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:29:41.166  1412  5706 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-26 08:29:41.169  1412  5706 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:29:41.172  1412  5706 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:41.174  3579  3579 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 359 seconds.
+12-26 08:29:41.175  1412  5706 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:29:41.183  3579  3579 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 359 seconds.
+12-26 08:29:41.192   839  1025 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-26 08:29:41.196   839  1025 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-26 08:29:41.196   839  1025 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-26 08:29:41.197   839  1025 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-26 08:29:41.225   522   614 I RoleService: Granting default roles...
+12-26 08:29:41.230  1497  5636 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-26 08:29:41.250  1497  5484 I PeopleGalProvider: Gal directories started.
+12-26 08:29:41.254  2925  5827 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-26 08:29:41.255  1497  5484 I PeopleGalProvider: Method 1 completed.
+12-26 08:29:41.256  1497  5484 I PeopleGalProvider: Method 1 finished successfully.
+12-26 08:29:41.267   522   539 W ziparchive: Unable to open '/data/app/~~M1SvU6txcjx5h7MWYX4L_g==/io.github.dantemorrigan.cotes-rtlmn9L3mQwMnkDIZcQI0A==/base.dm': No such file or directory
+12-26 08:29:41.271   522   539 I ActivityTaskManager: Displayed io.github.dantemorrigan.cotes/.MainActivity for user 0: +994ms
+12-26 08:29:41.275  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:41.288  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:41.288  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:41.315  1031  1031 D BluetoothPbapService:  onChange on contact uri 
+12-26 08:29:41.369  1412  1526 W BpBinder: Large outgoing transaction of 323664 bytes, interface descriptor , code 4
+12-26 08:29:41.383  3579  3770 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-26 08:29:41.393  1497  5636 I Icing   : Indexing done com.google.android.gms-apps
+12-26 08:29:41.401   522  1882 I ImeTracker: io.github.dantemorrigan.cotes:58a79313: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:29:41.401   522  1882 I ImeTracker: io.github.dantemorrigan.cotes:58a79313: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:29:41.403  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:29:41.441  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:29:41.442  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=0 fieldName=null extras=null}, false)
+12-26 08:29:41.442  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:29:41.504  2925  2925 I PhenotypeBackgroundRecv: Skipping com.google.android.dialer.directboot#com.google.android.dialer which doesn't use ProcessStable flags.
+12-26 08:29:41.508  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:29:41.606  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:41.613   522   920 W InputManager-JNI: Input channel object '27bb16a Splash Screen io.github.dantemorrigan.cotes (client)' was disposed without first being removed with the input manager!
+12-26 08:29:41.615  1497  5484 I GalProviderController: setting component enabled=1 for com.google.android.gms.people.service.galprovider.PeopleGalProvider
+12-26 08:29:41.616  1497  5484 I GalProviderController: Setting component enabled succeeds.
+12-26 08:29:41.619  1031  5829 D BluetoothPbapUtils: primaryVersionCounter = 0, secondaryVersionCounter=0
+12-26 08:29:41.652  1412  5706 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:29:41.653  1412  5706 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:29:41.653  1412  5706 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:41.653  1412  5706 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:29:41.654  1412  5706 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-26 08:29:41.654  1412  5706 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:29:41.654  1412  5706 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:41.654  1412  5706 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:29:41.665  1497  5484 I PeopleGalProvider: Gal directories started.
+12-26 08:29:41.666  1497  5484 I PeopleGalProvider: Method 1 completed.
+12-26 08:29:41.666  1497  5484 I PeopleGalProvider: Method 1 finished successfully.
+12-26 08:29:41.669  1497  5484 I DeletedNullContactsCleanup: Scheduling the service.
+12-26 08:29:41.686  3579  3579 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 358 seconds.
+12-26 08:29:41.695  2914  2914 I PhenotypeBackgroundRecv: Skipping com.google.android.libraries.search.device#com.google.android.tts which doesn't use ProcessStable flags.
+12-26 08:29:41.708   398  1056 D audioserver: FGS Logger Transaction failed
+12-26 08:29:41.709   398  1056 D audioserver: -129
+12-26 08:29:41.718  1412  4785 W NetworkScheduler: The extras of the task (com.google.android.gms.ocr.service.ModelCleanUpTaskService:type_[4]) are not valid to be persisted so that the task is not persisted [CONTEXT service_id=218 ]
+12-26 08:29:41.718  1412  4785 W NetworkScheduler: java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+12-26 08:29:41.718  1412  4785 W NetworkScheduler: 	at awaz.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+12-26 08:29:41.718  1412  4785 W NetworkScheduler: 	at byui.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):44)
+12-26 08:29:41.718  1412  4785 W NetworkScheduler: 	at bytb.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-26 08:29:41.718  1412  4785 W NetworkScheduler: 	at bytb.u(:com.google.android.gms@231818047@23.18.18 (190800-535401451):20)
+12-26 08:29:41.718  1412  4785 W NetworkScheduler: 	at bytb.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-26 08:29:41.718  1412  4785 W NetworkScheduler: 	at byot.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+12-26 08:29:41.718  1412  4785 W NetworkScheduler: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-26 08:29:41.718  1412  4785 W NetworkScheduler: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-26 08:29:41.718  1412  4785 W NetworkScheduler: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 08:29:41.718  1412  4785 W NetworkScheduler: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 08:29:41.718  1412  4785 W NetworkScheduler: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 08:29:41.718  1412  4785 W NetworkScheduler: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 08:29:41.729  1497  5636 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-26 08:29:41.731  1497  5636 I Icing   : Indexing done com.google.android.gms-apps
+12-26 08:29:41.735  1497  5484 I BackupAndSyncValidation: Scheduling the service.
+12-26 08:29:41.776   398   502 D AudioFlinger: mixer(0x73d2567d3930) throttle end: throttle time(25)
+12-26 08:29:41.777  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:41.789  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:41.789  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:41.803  4214  4316 D EGL_emulation: app_time_stats: avg=288.32ms min=2.72ms max=809.51ms count=4
+12-26 08:29:41.856  1497  5484 I PeopleInitIntentOp: Not initializing debuggability [CONTEXT service_id=5 ]
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag bindle_flags__bloblobber_blob to integer.
+12-26 08:29:41.871  3579  3708 W A       : Can't format flag bindle_flags__velour_jar to integer.
+12-26 08:29:41.878   398   502 D audioserver: FGS Logger Transaction failed
+12-26 08:29:41.878   398   502 D audioserver: -129
+12-26 08:29:41.881  1497  5487 I HeterodyneSyncScheduler: Cancel all previously scheduled polling [CONTEXT service_id=51 ]
+12-26 08:29:41.882  1497  5487 I HeterodyneSyncScheduler: Scheduling Phenotype for first execution 8217 seconds from now (1798273781882) [CONTEXT service_id=51 ]
+12-26 08:29:41.884  1497  5487 W ChimeraUtils: Module com.google.android.gms.phonesky_recovery missing resource null(0)
+12-26 08:29:41.884  3579  3696 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-26 08:29:41.884  3579  3704 I FedAssExpListener: Successfully processed experiments changed.
+12-26 08:29:41.884  3579  3714 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-26 08:29:41.885  3579  3696 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-26 08:29:41.889  1497  1497 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:29:41.889  1497  1497 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:29:41.894  1497  1497 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:29:41.900  1497  1497 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:29:41.900  1497  1497 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:29:41.902  1497  1497 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-26 08:29:41.912  3579  3714 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 08:29:41.922  1497  3571 E WakeLock: IntentOp:.chimera.container.InitConfigOperation ** IS FORCE-RELEASED ON TIMEOUT **
+12-26 08:29:41.924  1412  5706 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:29:41.924  1412  5706 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:29:41.924  1412  5706 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:41.924  1412  5706 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:29:41.925  1412  5706 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-26 08:29:41.925  1412  5706 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:29:41.925  1412  5706 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:41.926  1412  5706 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:29:42.017  1412  1412 I rcs     : [RcsBindingManager] Checking if we should rebind to previous service. Attempt 0
+12-26 08:29:42.018  1412  1412 I rcs     : [RcsBindingManager] No valid settings for binding.
+12-26 08:29:42.054  1497  3238 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33
+12-26 08:29:42.055  1497  3571 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-26 08:29:42.083  1412  5467 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:29:42.083  1412  5467 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:29:42.084  1412  5467 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:42.084  1412  5467 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:29:42.085  1412  5467 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-26 08:29:42.085  1412  5467 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:29:42.085  1412  5467 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:42.085  1412  5467 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:29:42.107  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:42.109   398  1056 D audioserver: FGS Logger Transaction failed
+12-26 08:29:42.109   398  1056 D audioserver: -129
+12-26 08:29:42.158  2914  5825 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
+12-26 08:29:42.159  1497  5752 I AlarmManager: setExactAndAllowWhileIdle [name: RemindersNSREFRESH_TIME_REMINDERS_ALARM type: 0 triggerAtMillis: 1798329600000]
+12-26 08:29:42.177  1497  5636 W Icing   : No valid account for uploading user actions
+12-26 08:29:42.225  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:42.226  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:42.227  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:42.227  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:42.228  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:42.228  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:42.229  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:42.233  1412  1420 I .gms.persistent: Background concurrent copying GC freed 723714(27MB) AllocSpace objects, 21(892KB) LOS objects, 49% free, 20MB/41MB, paused 145.711ms,18us total 841.562ms
+12-26 08:29:42.238  3579  3773 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-26 08:29:42.239  1621  1621 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
+12-26 08:29:42.269  1497  5777 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.geller.GellerCleanupService.GellerCleanup is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-26 08:29:42.275  1621  2817 I AiAiAutofill: Connected AiAiAugmentedAutofillService.
+12-26 08:29:42.281  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:42.289  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:42.291  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:42.302  1497  5636 I Icing   : Usage reports ok 1, Failed Usage reports 0, indexed 0, rejected 0
+12-26 08:29:42.327   398   502 D audioserver: FGS Logger Transaction failed
+12-26 08:29:42.327   398   502 D audioserver: -129
+12-26 08:29:42.347  1497  5636 W Icing   : No valid account for uploading user actions
+12-26 08:29:42.398  1497  5484 V SmartDevice: [ModuleInitializer] ModuleInitializer got intent Intent { act=com.google.android.chimera.IntentOperation.NEW_MODULE (has extras) } with flag 12
+12-26 08:29:42.399  1497  5484 W ChimeraUtils: Module com.google.android.gms.smartdevice missing resource null(0)
+12-26 08:29:42.402  1497  5484 D SmartDevice: [ModuleInitializer] Module init - scheduling buffered logs cleanup task
+12-26 08:29:42.403  1497  5484 I SmartDevice: [CleanBufferedLogsService] Periodic task upload_buffered_logs_periodic scheduled!
+12-26 08:29:42.419  1497  5636 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-26 08:29:42.456  1412  5462 I TapAndPay: Disabling TapAndPay HCE service [CONTEXT service_id=79 ]
+12-26 08:29:42.459  1497  5752 I TelephonySpamInit: onModuleUpdated TelephonySpam module initialized [CONTEXT service_id=150 ]
+12-26 08:29:42.460  1497  5752 I SpamListSync: scheduleSyncTasks [CONTEXT service_id=150 ]
+12-26 08:29:42.461  1497  5752 I SpamListSync: schedulePeriodicTask [CONTEXT service_id=150 ]
+12-26 08:29:42.479  1497  5752 I SpamListSync: scheduleOneTimeTask [CONTEXT service_id=150 ]
+12-26 08:29:42.479  1497  5480 I ThreadNetworkModuleInit: Initializing runtime states: 12 [CONTEXT service_id=305 ]
+12-26 08:29:42.479  1497  5480 I ThreadNetworkModuleInit: Enabled component com.google.android.gms.threadnetwork.ui.ShareCredentialsActivity [CONTEXT service_id=305 ]
+12-26 08:29:42.481  1497  5480 I ThreadBrSynchronizer: Scheduled periodic Border Router sync task: PeriodicBrSync [CONTEXT service_id=305 ]
+12-26 08:29:42.486  1497  5480 I TrustedTime: Skip initializing when trusted time feature disabled. [CONTEXT service_id=326 ]
+12-26 08:29:42.487  1497  5480 W ActiveUnlock: Tried to set empty triggers [CONTEXT service_id=327 ]
+12-26 08:29:42.488  1497  5480 W ChimeraUtils: Module com.google.android.gms.activeunlock_primary missing resource null(0)
+12-26 08:29:42.490  1497  5480 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.trustlet_place, using defaults.
+12-26 08:29:42.503  1497  5752 I SystemUpdate: [Installation,ReceiverIntentOperation] Received intent: Intent { act=com.google.android.gms.update.BASE_MODULE_INIT cat=[targeted_intent_op_prefix:.update.control.ReceiverIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-26 08:29:42.516  5107  5107 I ImeTracker: io.github.dantemorrigan.cotes:ea2105c0: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-26 08:29:42.516  5107  5107 D InsetsController: show(ime(), fromIme=false)
+12-26 08:29:42.518  5107  5107 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{2766f8a VFED..... .F....ID 0,0-1080,2400 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+12-26 08:29:42.524  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:29:42.528  1497  5480 I Wear_Controller: Wearable module requires a companion app to be installed.
+12-26 08:29:42.528  1497  5480 I Wear_Controller: onStartup - Wear is not available on this device.
+12-26 08:29:42.532  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:29:42.532  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2c001(Normal) imeOptions=0x42000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=10 initialSelEnd=10 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, false)
+12-26 08:29:42.532  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:29:42.535  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:29:42.541  1497  5487 I SystemUpdate: [Execution,InstallationEventIntentOperation] Handling event of type 1.
+12-26 08:29:42.542  5107  5107 I AssistStructure: Flattened final assist data: 1044 bytes, containing 1 windows, 6 views
+12-26 08:29:42.545  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2c001(Normal) imeOptions=0x42000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=10 initialSelEnd=10 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, true)
+12-26 08:29:42.545  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:29:42.546  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:29:42.546  1555  1555 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-26 08:29:42.547  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onCreateInputView():1768 onCreateInputView()
+12-26 08:29:42.550  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:42.550  1555  1555 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-26 08:29:42.551  1497  5778 I SystemUpdate: [Execution,InstallationIntentOperation] Received intent: Intent { act=com.google.android.gms.update.INSTALL_UPDATE cat=[targeted_intent_op_prefix:.update.execution.InstallationIntentOperation] cmp=com.google.android.gms/.chimera.GmsIntentOperationService }.
+12-26 08:29:42.552  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x2c001(Normal) imeOptions=0x42000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=10 initialSelEnd=10 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}]}, false)
+12-26 08:29:42.553  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:29:42.559  5107  5107 I ImeTracker: io.github.dantemorrigan.cotes:269d2356: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-26 08:29:42.560  5107  5107 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{2766f8a VFED..... .F....ID 0,0-1080,2400 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-26 08:29:42.561  1497  5778 I SystemUpdate: [Execution,ExecutionManager] Action finished-execution executed for 0.00 seconds.
+12-26 08:29:42.561  1555  1555 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+12-26 08:29:42.574  5107  5196 D EGL_emulation: app_time_stats: avg=188.04ms min=50.07ms max=449.11ms count=7
+12-26 08:29:42.593  1555  1563 I putmethod.latin: JIT allocated 106KB for compiled code of boolean drz.a(ikb, java.lang.Object[])
+12-26 08:29:42.593  1555  1563 I putmethod.latin: Compiler allocated 5216KB to compile boolean drz.a(ikb, java.lang.Object[])
+12-26 08:29:42.608  1497  5636 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-26 08:29:42.623  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:42.647  1412  5467 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:29:42.649  1412  5467 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:29:42.650  1412  5467 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:42.650  1555  1612 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:42.651  1412  5467 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:29:42.652  1412  5467 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-26 08:29:42.653  1412  5467 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:29:42.654  1412  5467 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:42.655  1412  5467 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:29:42.660  1412  1412 I GmsCoreXrpcWrapper: Returning a channel provider with trafficStatsTag=18692 trafficStatsUid=-1
+12-26 08:29:42.666  1555  1555 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-26 08:29:42.676  1555  1555 I LatinIme: LatinIme.<init>():328 Language = en-US
+12-26 08:29:42.692  1555  1555 I Delight5Facilitator: Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+12-26 08:29:42.700  1497  5636 I Icing   : Indexing done com.google.android.gms-apps
+12-26 08:29:42.700  1497  5636 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-26 08:29:42.702  1555  1555 I Delight5Facilitator: Delight5Facilitator.resetDecoder():954 resetDecoder() : Locale = [en_US]
+12-26 08:29:42.703  1555  1612 W MetricsManager: MetricsManager.addProcessorImpl():614 Processor dzr@763132d already exists.
+12-26 08:29:42.708  1555  1555 I Delight5Decoder: Delight5DecoderWrapper.createOrResetDecoder():341 Decoder reset
+12-26 08:29:42.731  1555  1555 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x2c001(Normal) imeOptions=0x42000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=10 initialSelEnd=10 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], IncognitoMode = false, DeviceLocked = false
+12-26 08:29:42.732  1555  1746 I MainLanguageModelLoader: MainLanguageModelLoader.call():145 Running LM loader for [en_US]
+12-26 08:29:42.733  1555  1555 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+12-26 08:29:42.733  1555  1555 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+12-26 08:29:42.737  1555  5860 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+12-26 08:29:42.738  1555  5860 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+12-26 08:29:42.738  1555  1740 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+12-26 08:29:42.739  1555  1740 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+12-26 08:29:42.739  1555  1746 I DelightDataFileManagerLanguageModelProvider: DelightDataFileManagerLanguageModelProvider.fetchLanguageModel():73 find data en-US delight
+12-26 08:29:42.741  1555  1731 I JobSchedulerImpl: JobSchedulerImpl.cancel():125 Cancel task: DlamTrainingTask. Not pending.
+12-26 08:29:42.742  1555  1746 I LmManager: LmManager.asyncUpdateEnabledLanguageModels():90 asyncUpdateEnabledLanguageModels()
+12-26 08:29:42.742  1555  1746 I SuperDelight: SuperDelightManager.initializeDelightSuperpacks():340 initializeDelightSuperpacks()
+12-26 08:29:42.742  1555  1746 I SuperDelight: SuperDelightManager.getDelightMetadataUriAndVersion():1011 getDelightMetadataUriAndVersion(): Phenotype : 2022101700 : https://www.gstatic.com/android/keyboard/dictionarypack/Omei-normal/metadata.json
+12-26 08:29:42.743  1555  1555 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+12-26 08:29:42.744  1555  1614 I SuperDelight: SuperDelightManager.initializeBundledDelightSuperpacks():376 initializeBundledDelightSuperpacks()
+12-26 08:29:42.745  1555  1615 I SuperDelight: SuperDelightManager.lambda$registerAndUpgradeSuperpacks$5():476 SuperDelightManager#registerAndUpgradeSuperpacks(delight): current 2022101700, required 2022101700
+12-26 08:29:42.748  1555  1740 I SP      : Registering bundled_delight.2022101700, url: null, constraints: *:*:*:*, flags: *, requested: 2022101700, current: 2022101700
+12-26 08:29:42.748  1555  1614 I SuperDelight: SuperDelightManager.lambda$syncDownloadableLanguageModels$8():568 SuperDelightManager#syncDownloadableLanguageModels(delight): [OnDevice] Syncing for version 2022101700
+12-26 08:29:42.749  1555  1746 I SuperDelight: SuperDelightAppsSuperpacksManager.initializeDelightAppsSuperpacks():92 initializeDelightAppsSuperpacks()
+12-26 08:29:42.749  1555  1746 I SuperDelight: SuperDelightManager.initializeOverridesSuperpacks():402 initializeOverridesSuperpacks()
+12-26 08:29:42.749  1555  2016 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 1, version [2022101700]
+12-26 08:29:42.750   839  1025 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-26 08:29:42.757  1555  1746 I MainLanguageModelLoader: MainLanguageModelLoader.updateLmAvailableState():392 updateLmAvailableState(): locale? en_US prevState? UNKNOWN
+12-26 08:29:42.758   839  1025 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-26 08:29:42.759   839  1025 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-26 08:29:42.761  1555  1746 I MainLanguageModelLoader: MainLanguageModelLoader.updateLmAvailableState():428 updateLmAvailableState(): locale? en_US newState? AVAILABLE
+12-26 08:29:42.764  1555  1615 I SuperDelight: SuperDelightManager.lambda$syncOverridesLanguageModels$14():689 SuperDelightManager#syncOverridesLanguageModels(): Superpack delight_overrides not found or negative version provided
+12-26 08:29:42.767  1555  1746 I Delight5Facilitator: BlocklistLoader.call():37 Running blocklist loader
+12-26 08:29:42.771   839  1025 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-26 08:29:42.772  1555  1615 I SuperDelight: SuperDelightManager.lambda$syncBundledLanguageModels$16():774 SuperDelightManager#syncBundledLanguageModels(): Syncing for version 2022101700
+12-26 08:29:42.775  1555  1614 I SuperDelight: SuperDelightManager$2.onSuccess():635 delight_overrides sync success, adding to data file manager
+12-26 08:29:42.777  1555  1746 I Delight5Facilitator: ContactsLanguageModelLoader.call():35 Running contacts language model loader
+12-26 08:29:42.783  1555  1740 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():68 DownloadSlicing#getSlices() : Locale = [en_US]
+12-26 08:29:42.786  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:42.791  1555  1746 I Delight5Facilitator: PersonalLanguageModelLoader.call():44 Running personal language model loader
+12-26 08:29:42.794  1555  1746 I Delight5Facilitator: UserHistoryLanguageModelLoader.call():82 Running user history language model loader
+12-26 08:29:42.797  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:42.798  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:42.804  1555  2016 I tflite  : Initialized TensorFlow Lite runtime.
+12-26 08:29:42.810  1555  1746 I EmojiSuperpacksManager: EmojiSuperpacksManager.triggerSync():374 triggerSync() : isBundled = false
+12-26 08:29:42.811  1555  1746 I EmojiSuperpacksManager: EmojiSuperpacksManager.triggerSync():374 triggerSync() : isBundled = true
+12-26 08:29:42.818  1555  1746 I EmojiShortcutsLoader: EmojiShortcutsLoader.getEmojiShortcuts():114 Emoji shortcut file does not exist.
+12-26 08:29:42.824  1555  1746 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():63 0 emoji shortcut maps loaded.
+12-26 08:29:42.826  1555  1746 I EmojiShortcutsLoader: EmojiShortcutsLoader.call():72 Finished loading emoji shortcuts
+12-26 08:29:42.827  1555  1746 I Delight5Facilitator: EmailLanguageModelLoader.call():30 Running email language model loader
+12-26 08:29:42.828  2925  5817 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-26 08:29:42.840  2925  2925 I PhenotypeBackgroundRecv: Skipping com.google.android.dialershared.directboot#com.google.android.dialer which doesn't use ProcessStable flags.
+12-26 08:29:42.843  1555  1746 I Delight5Facilitator: KeyCorrectionTfliteModelLoader.call():29 Running Key Correction Tflite Model loader
+12-26 08:29:42.861  1555  1746 I Delight5Facilitator: RankingModelLoader.call():28 Running Ranking Model loader
+12-26 08:29:42.870  1555  1740 I SuperDelight: SuperDelightDownloadSlicingStrategy.getSlices():125 DownloadSlicing#getSlices(): result {slices=[{delight:main_en_us_2022101700_1, m:*:*:*, fg}], last batch=true, sync metadata=false}
+12-26 08:29:42.870  1555  1740 I SP      : Syncing delight (2022101700) with slices: [{main_en_us_2022101700_1, m:*:*:*, fg}], metadata: false
+12-26 08:29:42.872  1497  5636 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-26 08:29:42.873  1555  1740 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():39 BundledSlicing#getSlices() : Locale = [en_US]
+12-26 08:29:42.873  1555  1740 I SuperDelight: SuperDelightBundledSlicingStrategy.getSlices():65 BundledSlicing#getSlices(): result {slices=[bundled_delight:main_en_us_2022051700_2], last batch=true, sync metadata=false}
+12-26 08:29:42.873  1555  1740 I SP      : Syncing bundled_delight (2022101700) with slices: [main_en_us_2022051700_2], metadata: false
+12-26 08:29:42.874  1555  1746 I CrankEngineLocales: CrankEngineLocales.getLocaleToUseForCrankEngine():66 Using locale en_US for emoji prediction
+12-26 08:29:42.892   522   791 I ImeTracker: io.github.dantemorrigan.cotes:2260f94d: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+12-26 08:29:42.903  1555  1740 I SP      : Registering emoji.20190807, url: https://www.gstatic.com/android/keyboard/modelpack/emoji/20190807165503/superpacks_manifest.zip, constraints: m:*:*:*, flags: fg, requested: 20190807, current: -1
+12-26 08:29:42.904  1555  1740 I SP      : Registering bundled_emoji.20190807, url: null, constraints: m:*:*:*, flags: *, requested: 20190807, current: -1
+12-26 08:29:42.915  1555  2016 E native  : E0000 00:00:1798273782.914277    2016 scoped-file.cc:106] open() failed for /data/user/0/com.google.android.inputmethod.latin/files/personal/adapt_state.en.dat: No such file or directory [2]
+12-26 08:29:42.917  1555  1555 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=false)
+12-26 08:29:42.921  1555  1555 I KeyboardManager: KeyboardManager.requestKeyboard():146 Creating keyboard prime, imeId=ime_english_united_states, cacheKey=theme_border_bottom4dp_stylesheet_noshadow_gsans_pillkey_silkpopup_materiallight_phone
+12-26 08:29:42.923  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:42.923  1555  1555 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+12-26 08:29:42.924  1555  1555 I AndroidIME: KeyboardViewManager.updateKeyboardBackgroundFrameVisibility():357 Set background frame visibility. old:8, new:8
+12-26 08:29:42.924  1555  1555 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 08:29:42.925  1555  1555 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 08:29:42.927  1555  1555 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=false_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-26 08:29:42.931  1555  2016 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():671 Loaded main LM 1.en
+12-26 08:29:42.931  1555  1555 I FeaturePermissionsManager: FeaturePermissionsManager.disableFeaturesWithDeniedPermissions():780 disableFeaturesWithDeniedPermissions() : Disable import_user_contacts
+12-26 08:29:42.933  1555  1746 I Delight5Facilitator: ContactsLanguageModelLoader.call():35 Running contacts language model loader
+12-26 08:29:42.934  1555  1746 I Delight5Facilitator: ContactsLanguageModelLoader.call():47 Contacts language model is unloaded: preferences=false, deviceLocked=false
+12-26 08:29:42.939  1555  2016 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 7, version [n/a]
+12-26 08:29:42.939  1555  1555 I FeaturePermissionsManager: FeaturePermissionsManager.onPreferenceChanged():551 Disable FeatureInfo : Description = 2132019058 : Permissions=[android.permission.READ_CONTACTS] : Listeners=[hbz@8cebda7, cih@3f9d254]
+12-26 08:29:42.940  1555  1555 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+12-26 08:29:42.943  1497  5636 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-26 08:29:42.948  1555  2016 I native  : I0000 00:00:1798273782.948746    2016 blocklist-assembly.cc:121] LoadBlocklist en
+12-26 08:29:42.949  1555  2016 E native  : E0000 00:00:1798273782.949290    2016 scoped-file.cc:106] open() failed for /data/user/0/com.google.android.inputmethod.latin/files/personal/blacklist.en_us.list: No such file or directory [2]
+12-26 08:29:42.949  1555  2016 I native  : I0000 00:00:1798273782.949665    2016 blocklist.cc:224] No blocklist file for a language. (This is OK if the language is loaded for the first time.) /data/user/0/com.google.android.inputmethod.latin/files/personal/blacklist.en_us.list
+12-26 08:29:42.950  1555  2016 E native  : E0000 00:00:1798273782.950029    2016 android-decoder-jni.cc:476] Failed to load dynamic LM from /data/user/0/com.google.android.inputmethod.latin/files/personal/blacklist.en_us.list
+12-26 08:29:42.950  1555  2016 W Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():697 Failed to load dynamic LM 7.en
+12-26 08:29:42.951  1555  2016 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 4, version [n/a]
+12-26 08:29:42.952  1555  2016 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():690 Loaded dynamic LM 4.en
+12-26 08:29:42.954  1555  2016 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 3, version [n/a]
+12-26 08:29:42.954  1555  2016 W native  : W0000 00:00:1798273782.954740    2016 dynamic-lm.cc:768] Cannot load dynamic lm from /data/user/0/com.google.android.inputmethod.latin/files/personal/userhistory/UserHistory.en_US.dict, openBuffer failed.
+12-26 08:29:42.955  1555  2016 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():690 Loaded dynamic LM 3.en
+12-26 08:29:42.958  5107  5107 W RemoteInputConnectionImpl: setComposingRegion on inactive InputConnection
+12-26 08:29:43.002   401   412 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10143 pid=1555
+12-26 08:29:43.002   401   412 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10143 => denied (1879 us)
+12-26 08:29:43.004   401   412 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10143 pid=1555
+12-26 08:29:43.004   401   412 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10143 => denied (1964 us)
+12-26 08:29:43.004   401   412 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10143 pid=1555
+12-26 08:29:43.004   401   412 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10143 => denied (358 us)
+12-26 08:29:43.005   401   411 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10143 pid=0
+12-26 08:29:43.005   401   411 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10143 => denied (4990 us)
+12-26 08:29:43.018  2914  5825 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.gms.clearcut_client#com.google.android.tts
+12-26 08:29:43.023  1497  5636 I Icing   : Indexing done com.google.android.gms-apps
+12-26 08:29:43.044  1555  1714 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-26 08:29:43.048  1555  1714 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-26 08:29:43.050  1555  1714 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-26 08:29:43.067  2914  5826 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.tts#com.google.android.tts
+12-26 08:29:43.085   522  2327 I ImeTracker: io.github.dantemorrigan.cotes:ea2105c0: onFailed at PHASE_WM_SHOW_IME_RUNNER
+12-26 08:29:43.091  1555  1714 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-26 08:29:43.099  1055  1055 D CarrierSvcBindHelper: onPackageModified: com.google.android.gms
+12-26 08:29:43.100  1055  1055 D CarrierSvcBindHelper: No carrier app for: 0
+12-26 08:29:43.110   522   624 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-26 08:29:43.124  4214  4314 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-26 08:29:43.126  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:43.129  4214  4314 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-26 08:29:43.159  4214  4314 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-26 08:29:43.180   839   862 I PermissionControllerServiceImpl: Updating user sensitive for uid 10131
+12-26 08:29:43.183   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-26 08:29:43.184  1555  1714 I Gralloc4: mapper 4.x is not supported
+12-26 08:29:43.237   839   862 I PermissionControllerServiceImpl: Updating user sensitive for uid 10131
+12-26 08:29:43.243   336  3065 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
+12-26 08:29:43.245   336  3065 W resolv  : TLS Handshake failed
+12-26 08:29:43.245   336  3065 W resolv  : query failed
+12-26 08:29:43.245   336  3065 W resolv  : validateDnsTlsServer returned 0 for 10.0.2.3
+12-26 08:29:43.246   336  3065 W resolv  : Validation failed
+12-26 08:29:43.279  1555  4555 I FetchBundledResourceTask: FetchBundledResourceTask.execute():64 Successfully copied file from /data/user/0/com.google.android.inputmethod.latin/files/emoji_superpacks_manifest_bundled.zip to /data/user/0/com.google.android.inputmethod.latin/files/superpacks/manifests/bundled_emoji-20190807.zip.fetched.
+12-26 08:29:43.289  5107  5107 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+12-26 08:29:43.290  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:43.293  1555  1555 W InputConnectionWrapper: InputConnectionWrapper.recordDuration():1451 IPC IC_GET_SURROUNDING_TEXT took 189 ms
+12-26 08:29:43.298  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:43.307  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:43.316  5107  5107 W RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+12-26 08:29:43.317  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2c001(Normal) imeOptions=0x42000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=17 initialSelEnd=17 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, true)
+12-26 08:29:43.317  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:29:43.325  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:29:43.325  1555  1555 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-26 08:29:43.352  1555  1555 W SessionManager: SessionManager.endSession():96 Child session [INPUT_VIEW_SESSION] is not ended while ending session [{INPUT_VIEW_SESSION=1798273782552, TRAINING_CACHE_SESSION=1798273782732, IME_SESSION=1798273782667, INPUT_SESSION=1798273782546}], ending it now.
+12-26 08:29:43.352  1555  1555 W SessionManager: SessionManager.endSession():96 Child session [IME_SESSION] is not ended while ending session [{INPUT_VIEW_SESSION=1798273782552, TRAINING_CACHE_SESSION=1798273782732, IME_SESSION=1798273782667, INPUT_SESSION=1798273782546}], ending it now.
+12-26 08:29:43.361  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x2c001(Normal) imeOptions=0x42000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=17 initialSelEnd=17 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}]}, true)
+12-26 08:29:43.362  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:29:43.364  1555  1555 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+12-26 08:29:43.367   522   624 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-26 08:29:43.367   522   614 I RoleService: Granting default roles...
+12-26 08:29:43.369  1555  1740 I SP      : Registering next-word-predictor.20210507, url: https://www.gstatic.com/android/keyboard/next_word_predictor/prod/superpacks-manifest-20210413_163718.json, constraints: *:*:*:*, flags: *, requested: 20210507, current: -1
+12-26 08:29:43.369  1555  1740 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/modelpack/emoji/20190807165503/superpacks_manifest.zip to emoji-20190807.zip.fetched (constraints: m:b:u:l)
+12-26 08:29:43.403  1555  1612 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:43.420  1555  1555 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-26 08:29:43.421  1555  1555 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=false)
+12-26 08:29:43.421  1555  1555 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+12-26 08:29:43.422  1555  1555 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+12-26 08:29:43.422  1555  1555 W SessionManager: SessionManager.endSession():88 Try to end a not begun session [IME_SESSION].
+12-26 08:29:43.423  1555  1555 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x2c001(Normal) imeOptions=0x42000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=17 initialSelEnd=17 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], IncognitoMode = false, DeviceLocked = false
+12-26 08:29:43.423  1555  1555 I Delight5Facilitator: Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+12-26 08:29:43.424  1555  1555 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+12-26 08:29:43.424  1555  1555 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+12-26 08:29:43.424  1555  1555 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+12-26 08:29:43.435  1555  5860 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+12-26 08:29:43.435  1555  5860 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+12-26 08:29:43.437  1555  1555 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=false)
+12-26 08:29:43.439  1555  1555 I KeyboardManager: KeyboardManager.requestKeyboard():128 Using cached keyboard prime, imeId=ime_english_united_states
+12-26 08:29:43.439  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:43.439  1555  1555 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+12-26 08:29:43.441  1555  1555 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 08:29:43.442  1555  1555 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 08:29:43.443  1555  1555 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=false_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-26 08:29:43.444  4214  4314 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-26 08:29:43.445  1055  1335 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-26 08:29:43.445  1055  1055 D CarrierSvcBindHelper: onPackageModified: com.google.android.gms
+12-26 08:29:43.445  1055  1055 D CarrierSvcBindHelper: No carrier app for: 0
+12-26 08:29:43.446  4214  4314 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-26 08:29:43.451  1555  1555 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+12-26 08:29:43.452  4214  4314 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-26 08:29:43.457   522  2331 I ImeTracker: io.github.dantemorrigan.cotes:269d2356: onFailed at PHASE_WM_SHOW_IME_RUNNER
+12-26 08:29:43.466  1497  5778 I GmscoreIpa: Starting mediastore instant index [CONTEXT service_id=255 ]
+12-26 08:29:43.480  2914  5825 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.performance.primes#com.google.android.tts
+12-26 08:29:43.485  2914  2914 I PhenotypeBackgroundRecv: Skipping com.google.android.gms.icing.mdd#com.google.android.tts which doesn't use ProcessStable flags.
+12-26 08:29:43.491  4214  4314 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-26 08:29:43.492  2914  2914 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.transcription.device#com.google.android.tts which doesn't use ProcessStable flags.
+12-26 08:29:43.503  1055  1335 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-26 08:29:43.510  3579  3579 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 358 seconds.
+12-26 08:29:43.549  1555  1555 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10143; state: ENABLED
+12-26 08:29:43.595  4214  4314 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-26 08:29:43.609  1555  1740 I SP      : Requesting download of URL https://www.gstatic.com/android/keyboard/next_word_predictor/prod/superpacks-manifest-20210413_163718.json to next-word-predictor-20210507.fetched (constraints: m:b:u:l)
+12-26 08:29:43.609  1497  5636 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-26 08:29:43.617  4214  4314 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-26 08:29:43.627  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:43.633  1412  3291 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:29:43.633  1412  3291 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:29:43.636  1412  3291 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:43.637  1412  3291 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:29:43.639  1412  3291 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-26 08:29:43.639  1412  3291 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:29:43.639  1412  3291 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:43.640  1412  3291 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:29:43.644  1555  1555 I KeyboardViewHelper: KeyboardViewHelper.getView():170 Get view with height ratio:1.000000
+12-26 08:29:43.663  1497  1497 D CompatibilityChangeReporter: Compat change id reported: 119147584; UID 10131; state: ENABLED
+12-26 08:29:43.664  1555  1555 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10143; state: ENABLED
+12-26 08:29:43.673  1412  3236 I FontLog : Received query Google Sans Text, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-26 08:29:43.673  1412  3236 I FontLog : Query [Google Sans Text] resolved to {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-26 08:29:43.677  1412  3236 I FontLog : Font PFD returned from cache for {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-26 08:29:43.677  1412  3236 I FontLog : Fetch {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-26 08:29:43.679  1497  3571 E WakeLock: IntentOp:.chimera.container.InitConfigOperation ** IS FORCE-RELEASED ON TIMEOUT **
+12-26 08:29:43.684  1412  2440 I FontLog : Pulling font file for id = 8, cache size = 8 [CONTEXT service_id=132 ]
+12-26 08:29:43.687  1621  1621 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.gms.
+12-26 08:29:43.689  1621  2548 I AiAiEcho: AppIndexer Package:[com.google.android.gms] UserProfile:[0] Enabled:[true].
+12-26 08:29:43.689  1621  2548 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.gms], userId:[0], reason:[package is updated.].
+12-26 08:29:43.692  1412  1412 W AutofillChimeraService: Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+12-26 08:29:43.693  1412  2440 I FontLog : Received query Google Sans Text, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-26 08:29:43.701  1412  2440 I FontLog : Query [Google Sans Text] resolved to {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-26 08:29:43.701  1412  2440 I FontLog : Font PFD returned from cache for {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-26 08:29:43.701  1412  2440 I FontLog : Fetch {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-26 08:29:43.710  3579  3772 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-26 08:29:43.712  3579  3579 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 357 seconds.
+12-26 08:29:43.719  3579  3579 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 357 seconds.
+12-26 08:29:43.719  4214  4314 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-26 08:29:43.725  1412  1526 W BpBinder: Large outgoing transaction of 323664 bytes, interface descriptor , code 4
+12-26 08:29:43.730  4214  4314 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-26 08:29:43.731  1412  2440 I FontLog : Pulling font file for id = 9, cache size = 7 [CONTEXT service_id=132 ]
+12-26 08:29:43.735  3579  3579 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 357 seconds.
+12-26 08:29:43.742  1412  3291 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:29:43.744  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-26 08:29:43.754  1412  3291 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:29:43.756  4214  4314 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-26 08:29:43.757  4214  4314 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-26 08:29:43.759  4214  4314 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-26 08:29:43.773  1497  5636 W gle.android.gms: Long monitor contention with owner lowpool[21] (5483) at boolean android.app.ActivityThread.releaseProvider(android.content.IContentProvider, boolean)(ActivityThread.java:7551) waiters=0 in android.content.IContentProvider android.app.ActivityThread.acquireExistingProvider(android.content.Context, java.lang.String, int, boolean) for 164ms
+12-26 08:29:43.775  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-26 08:29:43.775  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-26 08:29:43.775  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-26 08:29:43.775  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-26 08:29:43.775  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-26 08:29:43.775  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-26 08:29:43.775  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-26 08:29:43.775  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-26 08:29:43.775  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-26 08:29:43.775  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-26 08:29:43.775  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-26 08:29:43.775  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-26 08:29:43.775  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-26 08:29:43.775  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-26 08:29:43.776  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-26 08:29:43.776  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-26 08:29:43.776  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-26 08:29:43.776  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-26 08:29:43.776  3579  3714 W A       : Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-26 08:29:43.776  3579  3714 W A       : Can't format flag bindle_flags__bloblobber_blob to integer.
+12-26 08:29:43.776  3579  3714 W A       : Can't format flag bindle_flags__velour_jar to integer.
+12-26 08:29:43.777  1555  1740 I SuperDelight: SuperDelightMergingStrategy.merge():55 SuperDelightMergingStrategy#merge(): selected[[main_en_us_2022101700_1]] synced[[main_en_us_2022101700_1]]
+12-26 08:29:43.784  1555  1555 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+12-26 08:29:43.784  1555  1555 I SoftKeyboardView: SoftKeyboardView.setMaxHeight():731 Set max keyboard height:1804.
+12-26 08:29:43.790  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:43.792  3579  3704 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-26 08:29:43.792  3579  3704 I FedAssExpListener: Successfully processed experiments changed.
+12-26 08:29:43.793  3579  3708 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-26 08:29:43.793  3579  3696 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-26 08:29:43.795  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:43.796  1412  3779 I FontLog : Received query Google Sans Text:500, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-26 08:29:43.797  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+12-26 08:29:43.798  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-26 08:29:43.798  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+12-26 08:29:43.799  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-26 08:29:43.799  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+12-26 08:29:43.799  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+12-26 08:29:43.800  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:43.801  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:43.805  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-26 08:29:43.807  3579  3696 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 08:29:43.808  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:43.811  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:43.817  1412  3291 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:43.818  1555  1555 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+12-26 08:29:43.820  1497  5636 I Icing   : Indexing done com.google.android.gms-apps
+12-26 08:29:43.821  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:43.826  1412  3291 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:29:43.829  1412  3291 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-26 08:29:43.829  1412  3291 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:29:43.831  2914  5876 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
+12-26 08:29:43.831  1412  3291 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:43.833  1412  3291 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:29:43.834  1497  3571 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-26 08:29:43.835  1412  3779 I FontLog : Query [Google Sans Text:500] resolved to {Google Sans Text, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-26 08:29:43.836  1555  1555 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+12-26 08:29:43.838  2914  5825 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
+12-26 08:29:43.845  1555  2016 W Delight5Decoder: Delight5DecoderWrapper.shouldAbandonMessage():1983 Detected old [FetchSuggestions] request in background: 3<6
+12-26 08:29:43.849  1497  3571 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33
+12-26 08:29:43.876  2925  5827 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.gms.clearcut_client#com.google.android.dialer
+12-26 08:29:43.887  2925  5817 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.internal.growth.growthkit#com.google.android.dialer
+12-26 08:29:43.899  5107  5196 D EGL_emulation: app_time_stats: avg=165.60ms min=26.79ms max=350.36ms count=8
+12-26 08:29:43.901  1555  1555 I AndroidIME: KeyboardViewManager.updateKeyboardBackgroundFrameVisibility():357 Set background frame visibility. old:8, new:8
+12-26 08:29:43.949  1621  1621 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.gms.
+12-26 08:29:43.960  1621  3294 I AiAiEcho: AppIndexer Package:[com.google.android.gms] UserProfile:[0] Enabled:[true].
+12-26 08:29:43.960  1555  5880 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-26 08:29:43.960  1621  3294 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.gms], userId:[0], reason:[package is updated.].
+12-26 08:29:43.960  1497  5480 E WorkSourceUtil: Could not find package: com.google.android.gms.westworld
+12-26 08:29:43.993  2925  5827 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.performance.primes#com.google.android.dialer
+12-26 08:29:44.010  2925  2925 I PhenotypeBackgroundRecv: Skipping com.google.android.gms.icing.mdd#com.google.android.dialer which doesn't use ProcessStable flags.
+12-26 08:29:44.034  1412  3779 I FontLog : Font PFD returned from cache for {Google Sans Text, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-26 08:29:44.034  1412  3779 I FontLog : Fetch {Google Sans Text, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-26 08:29:44.038  2925  5817 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.notifications.platform#com.google.android.dialer
+12-26 08:29:44.040  4214  4214 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-26 08:29:44.069  1497  5636 W Icing   : No valid account for uploading user actions
+12-26 08:29:44.103  1555  1564 I putmethod.latin: Background young concurrent copying GC freed 202344(7228KB) AllocSpace objects, 16(1168KB) LOS objects, 19% free, 16MB/20MB, paused 51us,34us total 568.623ms
+12-26 08:29:44.129  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:44.164  1555  1566 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[4]
+12-26 08:29:44.172  1555  1566 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[4]
+12-26 08:29:44.172  1555  1566 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[4]
+12-26 08:29:44.173  1555  1566 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[4]
+12-26 08:29:44.211   522   614 I RoleService: Granting default roles...
+12-26 08:29:44.231  1412  3236 I FontLog : Pulling font file for id = 10, cache size = 8 [CONTEXT service_id=132 ]
+12-26 08:29:44.276  2925  2979 I .android.dialer: CollectorTransition concurrent copying GC freed 20305(921KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 5062KB/10124KB, paused 20us,14us total 320.451ms
+12-26 08:29:44.297  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:44.331  3579  3591 I earchbox:search: Background concurrent copying GC freed 387783(13MB) AllocSpace objects, 28(2448KB) LOS objects, 49% free, 12MB/24MB, paused 30us,28us total 520.960ms
+12-26 08:29:44.340  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:44.346  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:44.346  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:44.346  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:44.346  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:44.346  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:44.346  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:44.346  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:44.351  3579  3773 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-26 08:29:44.364  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:44.367  1497  5778 I NewModuleComplete: Received com.google.android.chimera.IntentOperation.NEW_MODULE(com.google.android.gms.chimera.GmsIntentOperationService,2,true)
+12-26 08:29:44.387   839  1025 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-26 08:29:44.388  1497  5636 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-26 08:29:44.390   839  1025 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-26 08:29:44.390   839  1025 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-26 08:29:44.391   839  1025 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-26 08:29:44.402  1497  5778 I NewModuleHelper: Received com.google.android.chimera.container.NEW_MODULE_FINALIZE(2/0): com.google.android.gms.chimera.GmsIntentOperationService,2,true
+12-26 08:29:44.403  1497  5778 I NewModuleHelper: Completed all new module init intents for all processes.
+12-26 08:29:44.421  2925  5817 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-26 08:29:44.442  2925  5827 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-26 08:29:44.454  1497  5636 W Icing   : No valid account for uploading user actions
+12-26 08:29:44.456  1555  1740 I SP      : Sync for delight succeeded in 1680 ms: no changes
+12-26 08:29:44.463  2925  5817 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-26 08:29:44.492  1497  5636 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-26 08:29:44.509  1497  5636 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-26 08:29:44.540  1571  1571 V InlineSuggestionRenderService: handleDestroySuggestionViews called for 0:1032442527
+12-26 08:29:44.543  1497  1497 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-26 08:29:44.543  1497  1497 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-26 08:29:44.603  1412  3257 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-26 08:29:44.611  1412  5730 W .gms.persistent: Long monitor contention with owner highpool[1] (1526) at void acea.execute(java.lang.Runnable)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0) waiters=1 in void acea.execute(java.lang.Runnable) for 144ms
+12-26 08:29:44.616  1412  3291 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:29:44.623  1412  3291 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:29:44.623  1412  3291 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:44.624  1412  3291 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:29:44.624  1412  3291 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-26 08:29:44.624  1412  3291 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:29:44.625  1412  3291 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:44.625  1412  3291 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:29:44.630  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:44.635  1412  5861 I GCoreUlr: WorldUpdater received intent Intent { act=com.google.android.location.reporting.ACTION_UPDATE_WORLD cmp=com.google.android.gms/com.google.android.location.reporting.service.DispatchingService (has extras) } with receiverAction init
+12-26 08:29:44.657  1412  5861 I GCoreUlr: WorldUpdater:init: Ensuring that reporting is stopped because of reasons: (no Google accounts)
+12-26 08:29:44.675  1412  5861 I GCoreUlr: Unbound from all signal providers.
+12-26 08:29:44.765  1412  3257 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-26 08:29:44.778  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@49311c9 in: PAUSED
+12-26 08:29:44.778  5107  5107 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@49311c9
+12-26 08:29:44.805   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:29:44.812  1497  5636 I Icing   : Indexing done com.google.android.gms-apps
+12-26 08:29:44.816  1497  5636 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-26 08:29:44.818  4214  4305 D SplashScreenView: Build android.window.SplashScreenView{ec723a7 V.E...... ......ID 0,0-0,0}
+12-26 08:29:44.818  4214  4305 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-26 08:29:44.818  4214  4305 D SplashScreenView: Branding: view: android.view.View{1d14054 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-26 08:29:44.831  1497  5636 I Icing   : Indexing done com.google.android.gms-apps
+12-26 08:29:44.906  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:44.909  1555  5879 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[InputMethod]#0) as ready
+12-26 08:29:44.909  1555  5879 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[InputMethod]#1) as ready
+12-26 08:29:44.919  1412  1412 I GCoreUlr: Unbound from all signal providers.
+12-26 08:29:44.919  1412  1412 I GCoreUlr: Stopping handler for UlrDispSvcFast
+12-26 08:29:44.927  2914  5877 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.gms.clearcut_client#com.google.android.tts
+12-26 08:29:44.936  1555  1740 I SP      : GC for 'delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-26 08:29:44.937  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:44.937  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:44.943   522  2418 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10143 pid=0
+12-26 08:29:44.943   522  2418 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10143 => denied (33420 us)
+12-26 08:29:44.943   522  2418 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10143 pid=0
+12-26 08:29:44.943   522  2418 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10143 => denied (43 us)
+12-26 08:29:44.943   522  2418 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10143 pid=0
+12-26 08:29:44.943   522  2418 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10143 => denied (21 us)
+12-26 08:29:44.989  1555  1740 I SP      : Sync for bundled_delight succeeded in 2119 ms: no changes
+12-26 08:29:45.003  5107  5196 D EGL_emulation: app_time_stats: avg=98.69ms min=8.78ms max=337.39ms count=11
+12-26 08:29:45.003  3579  3579 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 359 seconds.
+12-26 08:29:45.005  1055  1055 D CarrierSvcBindHelper: onPackageModified: com.google.android.contacts
+12-26 08:29:45.005  1055  1055 D CarrierSvcBindHelper: No carrier app for: 0
+12-26 08:29:45.012   839   862 I PermissionControllerServiceImpl: Updating user sensitive for uid 10156
+12-26 08:29:45.072   522   624 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-26 08:29:45.189  4214  4314 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-26 08:29:45.192  4214  4314 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-26 08:29:45.230  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:45.238   342  4616 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 823616
+12-26 08:29:45.266  4214  4314 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-26 08:29:45.281   522   624 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-26 08:29:45.321   522  2332 W system_server: Long monitor contention with owner binder:522_1D (2418) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=0 in int com.android.server.wm.WindowManagerService.addWindow(com.android.server.wm.Session, android.view.IWindow, android.view.WindowManager$LayoutParams, int, int, int, int, android.view.InputChannel, android.view.InsetsState, android.view.InsetsSourceControl$Array, android.graphics.Rect, float[]) for 296ms
+12-26 08:29:45.324  5107  5107 D InsetsController: show(ime(), fromIme=true)
+12-26 08:29:45.355   839   862 I PermissionControllerServiceImpl: Updating user sensitive for uid 10131
+12-26 08:29:45.369  4214  4314 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-26 08:29:45.408  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:45.436  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:45.438  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:45.458  4214  4314 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-26 08:29:45.462  3579  3579 I A       : Refusing EXCLUSIVE task 21, it is already pending. Try again in 359 seconds.
+12-26 08:29:45.474   522   614 I RoleService: Granting default roles...
+12-26 08:29:45.514  2925  5817 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.dialer
+12-26 08:29:45.515  1497  5636 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-26 08:29:45.550  1555  1568 I OpenGLRenderer: Davey! duration=2514ms; Flags=1, FrameTimelineVsyncId=18291, IntendedVsync=136439894273, Vsync=137256560907, InputEventId=0, HandleInputStart=137269262324, AnimationStart=137269263179, PerformTraversalsStart=137269263483, DrawStart=137339607477, FrameDeadline=136456560939, FrameInterval=137267632775, FrameStartTime=16666666, SyncQueued=137663362857, SyncStart=137664747249, IssueDrawCommandsStart=137685256555, SwapBuffers=138728499964, FrameCompleted=138955790639, DequeueBufferDuration=4597, QueueBufferDuration=2498208, GpuCompleted=138955727003, SwapBuffersCompleted=138955790639, DisplayPresentTime=7308039748258985059, CommandSubmissionCompleted=138728499964, 
+12-26 08:29:45.555  5420  5440 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-26 08:29:45.561  1055  1055 D CarrierSvcBindHelper: onPackageModified: com.google.android.gms
+12-26 08:29:45.561  1055  1335 D ImsResolver: maybeAddedImsService, packageName: com.google.android.contacts
+12-26 08:29:45.562  1055  1055 D CarrierSvcBindHelper: No carrier app for: 0
+12-26 08:29:45.567  1555  1740 I SP      : GC for 'bundled_delight' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-26 08:29:45.568  1555  1740 I LmManager: LmManager$1.onSuccess():76 Bundled delight sync success
+12-26 08:29:45.576  1412  1526 W BpBinder: Large outgoing transaction of 323664 bytes, interface descriptor , code 4
+12-26 08:29:45.594  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-26 08:29:45.600  1412  3291 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:29:45.603  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+12-26 08:29:45.603  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-26 08:29:45.623  1412  3291 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:29:45.626  1412  3291 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:45.627  1412  3291 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:29:45.629  1412  3291 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-26 08:29:45.631  1412  3291 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:29:45.633  1412  3291 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:45.636  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-26 08:29:45.637  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-26 08:29:45.638  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-26 08:29:45.638  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-26 08:29:45.639  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-26 08:29:45.639  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-26 08:29:45.640  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-26 08:29:45.640  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-26 08:29:45.641  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-26 08:29:45.641  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-26 08:29:45.641  1497  3571 E WakeLock: IntentOp:.chimera.container.InitConfigOperation ** IS FORCE-RELEASED ON TIMEOUT **
+12-26 08:29:45.641  4214  4314 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-26 08:29:45.643  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-26 08:29:45.644  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-26 08:29:45.645  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-26 08:29:45.645  4214  4314 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-26 08:29:45.650  1055  1335 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-26 08:29:45.651  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-26 08:29:45.652  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-26 08:29:45.652  4214  4314 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-26 08:29:45.655  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-26 08:29:45.658  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-26 08:29:45.659  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-26 08:29:45.660  3579  3704 W A       : Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-26 08:29:45.660  3579  3704 W A       : Can't format flag bindle_flags__bloblobber_blob to integer.
+12-26 08:29:45.661  3579  3704 W A       : Can't format flag bindle_flags__velour_jar to integer.
+12-26 08:29:45.666  1412  3291 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:29:45.667  4214  4314 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-26 08:29:45.673  4214  4314 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-26 08:29:45.675  4214  4314 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-26 08:29:45.682  1624  1914 D PickerSyncController: syncAllMedia
+12-26 08:29:45.683  1624  1914 D PickerSyncController: syncAllMediaFromProvider() LOCAL, auth=com.android.providers.media.photopicker, retry=true
+12-26 08:29:45.683  1624  1914 D PickerSyncController: getSyncRequestParams() LOCAL, auth=com.android.providers.media.photopicker
+12-26 08:29:45.685  1624  1914 D PickerSyncController:    Latest ID/Gen=1407:60ead4b8-e426-412e-ad63-6b04727851e9:external_primary/24
+12-26 08:29:45.686  4214  4314 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-26 08:29:45.694  4214  4314 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-26 08:29:45.697  4214  4314 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-26 08:29:45.709   398  2077 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-26 08:29:45.709  1555  1614 I SuperDelight: SuperDelightManager$2.onSuccess():635 delight sync success, adding to data file manager
+12-26 08:29:45.710   398  2077 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-26 08:29:45.711   398  2077 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-26 08:29:45.711   398  2077 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-26 08:29:45.712  1555  1614 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+12-26 08:29:45.713   398  2077 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-26 08:29:45.713   398  2077 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-26 08:29:45.713   398  2077 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-26 08:29:45.713   398  2077 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-26 08:29:45.713   398  2077 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-26 08:29:45.714   398  2077 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-26 08:29:45.714   398  2077 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-26 08:29:45.714   398  2077 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-26 08:29:45.715   398  2077 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-26 08:29:45.715   398  2077 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-26 08:29:45.715   398  2077 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-26 08:29:45.715   398  2077 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-26 08:29:45.727  1412  1412 W ChimeraUtils: Module com.google.android.gms.location__nonwearable missing resource location_module_display_name(0)
+12-26 08:29:45.733  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:45.737  1624  1914 D PickerSyncController:    Cached ID/Gen=1407:60ead4b8-e426-412e-ad63-6b04727851e9:external_primary/17
+12-26 08:29:45.745  1624  1914 D PickerSyncController:    RESULT=SyncRequestParams{type=MEDIA_INCREMENTAL, gen=17, latest=Bundle[{last_media_sync_generation=24, media_collection_id=1407:60ead4b8-e426-412e-ad63-6b04727851e9:external_primary}]}
+12-26 08:29:45.751  3579  3773 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-26 08:29:45.753  1624  1914 I PickerSyncController: Executing SyncAdd. isLocal: true. authority: com.android.providers.media.photopicker
+12-26 08:29:45.762  1497  5636 I Icing   : Indexing done com.google.android.gms-apps
+12-26 08:29:45.770  1412  1528 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-26 08:29:45.772  3579  3714 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-26 08:29:45.772  3579  3714 I FedAssExpListener: Successfully processed experiments changed.
+12-26 08:29:45.773  3579  3714 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-26 08:29:45.775  3579  3696 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-26 08:29:45.786  1624  1914 I PickerSyncController: Paged sync successful. QueryArgs: Bundle[{android.provider.extra.SYNC_GENERATION=17}]. Result count: 1. Cursor count: 1
+12-26 08:29:45.786  1624  1914 I PickerSyncController: Executing SyncRemove. isLocal: true. authority: com.android.providers.media.photopicker
+12-26 08:29:45.793  5420  5651 I OpenGLRenderer: Davey! duration=807ms; Flags=1, FrameTimelineVsyncId=18695, IntendedVsync=138389894195, Vsync=138789894179, InputEventId=0, HandleInputStart=138803488622, AnimationStart=138803493166, PerformTraversalsStart=138803495749, DrawStart=139016485454, FrameDeadline=138406560861, FrameInterval=138800025983, FrameStartTime=16666666, SyncQueued=139017077143, SyncStart=139017523716, IssueDrawCommandsStart=139017592681, SwapBuffers=139037804697, FrameCompleted=139197555475, DequeueBufferDuration=12503, QueueBufferDuration=1803593, GpuCompleted=139197436749, SwapBuffersCompleted=139197555475, DisplayPresentTime=0, CommandSubmissionCompleted=139037804697, 
+12-26 08:29:45.802  1624  1914 I PickerSyncController: Paged sync successful. QueryArgs: Bundle[{android.provider.extra.SYNC_GENERATION=17}]. Result count: 0. Cursor count: 0
+12-26 08:29:45.802  1624  1914 D PickerSyncController: syncAllMediaFromProvider() CLOUD, auth=null, retry=true
+12-26 08:29:45.802  1624  1914 D PickerSyncController: getSyncRequestParams() CLOUD, auth=null
+12-26 08:29:45.802  1624  1914 D PickerSyncController:    RESULT=SyncRequestParams{type=MEDIA_RESET, gen=0, latest=null}
+12-26 08:29:45.802  1624  1914 I PickerSyncController: Executing SyncReset. isLocal: false. authority: null
+12-26 08:29:45.803  1624  1914 I PickerSyncController: SyncReset. isLocal:false. authority: null. result count: 0
+12-26 08:29:45.803  1624  1914 D PickerSyncController: Ignoring cache media info for null authority with bundle: null
+12-26 08:29:45.803  1624  1914 I PickerSyncController: Executing SyncAlbumReset. isLocal: true. authority: com.android.providers.media.photopicker. albumId: null
+12-26 08:29:45.803  1624  1914 I PickerSyncController: Successfully executed SyncResetAlbum. authority: com.android.providers.media.photopicker. albumId: null. Result count: 0
+12-26 08:29:45.803  1624  1914 I PickerSyncController: Executing SyncAlbumReset. isLocal: false. authority: null. albumId: null
+12-26 08:29:45.803  1624  1914 I PickerSyncController: Successfully executed SyncResetAlbum. authority: null. albumId: null. Result count: 0
+12-26 08:29:45.829   522   539 W ziparchive: Unable to open '/data/app/~~fSYN32w8LtxEmCLT5hFF2g==/io.github.dantemorrigan.cotes.test-CvG-ttfhuNfVG-LGvlVv9A==/base.dm': No such file or directory
+12-26 08:29:45.855  4214  4302 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@4385343
+12-26 08:29:45.865  1497  5636 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-26 08:29:45.867  1497  5636 I Icing   : Indexing done com.google.android.gms-apps
+12-26 08:29:45.875  4214  4316 D EGL_emulation: app_time_stats: avg=2035.72ms min=31.54ms max=4039.91ms count=2
+12-26 08:29:45.908   522  1688 W InputManager-JNI: Input channel object '7861a3e Splash Screen io.github.dantemorrigan.cotes.test (client)' was disposed without first being removed with the input manager!
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-26 08:29:45.915  3579  3696 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 08:29:45.944   522  2211 I ImeTracker: io.github.dantemorrigan.cotes.test:b48c7b3b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:29:45.948  1555  1615 I SuperDelight: SuperDelightManager$2.onSuccess():635 bundled_delight sync success, adding to data file manager
+12-26 08:29:45.948  1555  1615 I DataFileManager: DataFileManager.addDataWithoutNotify():162 data en-US already exists
+12-26 08:29:45.950  5107  5107 I ImeTracker: io.github.dantemorrigan.cotes:2260f94d: onShown
+12-26 08:29:45.976  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:45.993  1555  1555 W InputConnectionWrapper: InputConnectionWrapper.recordDuration():1451 IPC IC_GET_SURROUNDING_TEXT took 375 ms
+12-26 08:29:45.996  1555  1612 I LstmExtension: LstmExtension.onCreate():110 onCreate(): Finished in 0 ms
+12-26 08:29:46.009  1555  1555 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 08:29:46.013  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:46.016  1555  1732 W JobInfoUtil: JobInfoUtil.setJobInfo():56 The max execution delay will be ignored for periodic task: daily_ping_task
+12-26 08:29:46.016  4214  4316 D EGL_emulation: app_time_stats: avg=5325.42ms min=5325.42ms max=5325.42ms count=1
+12-26 08:29:46.021  1555  1555 I Choreographer: Skipped 129 frames!  The application may be doing too much work on its main thread.
+12-26 08:29:46.025  1555  2016 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+12-26 08:29:46.034  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:46.035  1555  1732 I JobSchedulerImpl: JobSchedulerImpl.schedule():91 Schedule task: daily_ping_task (id=-1305128564). Success.
+12-26 08:29:46.037   522   539 I ActivityTaskManager: Displayed io.github.dantemorrigan.cotes.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +1s141ms
+12-26 08:29:46.048  1412  5517 I SemanticLocation: [MDD] ModelBundleMetadata: File not found [CONTEXT service_id=173 ]
+12-26 08:29:46.048  1412  5517 I SemanticLocation: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at java.io.FileInputStream.<init>(FileInputStream.java:160)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at android.app.ContextImpl.openFileInput(ContextImpl.java:745)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at android.content.ContextWrapper.openFileInput(ContextWrapper.java:249)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at android.content.ContextWrapper.openFileInput(ContextWrapper.java:249)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at android.content.ContextWrapper.openFileInput(ContextWrapper.java:249)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at bzxt.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at bzxd.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at bzxd.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at cadn.j(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at cadn.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):36)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at cadn.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at com.google.android.gms.semanticlocation.service.SemanticLocationChimeraService.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at com.google.android.gms.semanticlocation.service.SemanticLocationChimeraService.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):17)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at cacs.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):68)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8063)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-26 08:29:46.048  1412  5517 I SemanticLocation: 	... 22 more
+12-26 08:29:46.049  1412  1528 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-26 08:29:46.052  1555  2016 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+12-26 08:29:46.068  1555  1555 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+12-26 08:29:46.069  1555  1555 I AndroidIME: KeyboardViewManager.saveKeyboardBottomGap():282 realScreenHeight: 0 screenHeightInInches: 5.714286
+12-26 08:29:46.069  1555  1555 I AndroidIME: keyboardHolderHeight: 757 navigationHeight: 126
+12-26 08:29:46.069  1555  1555 I AndroidIME: getKeyboardBodyViewHolderPaddingBottom(): 0 getKeyboardBottomGapFromScreen(): 0
+12-26 08:29:46.069  1555  1555 I AndroidIME: keyboardBottomGap: 126 bodyViewHolderBottomPadding: 0
+12-26 08:29:46.069  1555  1555 I AndroidIME: decorViewStableInsetBottom: 126 updated: true
+12-26 08:29:46.072  1555  1612 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 08:29:46.074  1555  1555 I LstmExtension: LstmExtension.onCreateServiceInternal():120 onCreateServiceInternal()
+12-26 08:29:46.074  1555  1555 I LstmExtension: LstmExtension.onCreateServiceInternal():127 onCreateServiceInternal(): Finished in 1 ms
+12-26 08:29:46.074  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInputView():2241 
+12-26 08:29:46.090  1497  3238 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-26 08:29:46.124  1555  2016 W Delight5Decoder: Delight5DecoderWrapper.shouldAbandonMessage():1983 Detected old [FetchSuggestions] request in background: 8<9
+12-26 08:29:46.126  1555  1586 I OpenGLRenderer: Davey! duration=2234ms; Flags=0, FrameTimelineVsyncId=18441, IntendedVsync=137289894239, Vsync=139439894153, InputEventId=0, HandleInputStart=139461545316, AnimationStart=139461546243, PerformTraversalsStart=139461643849, DrawStart=139472878200, FrameDeadline=138973227505, FrameInterval=139452439088, FrameStartTime=16666666, SyncQueued=139474769880, SyncStart=139474794068, IssueDrawCommandsStart=139474987708, SwapBuffers=139485599652, FrameCompleted=139524846240, DequeueBufferDuration=4237, QueueBufferDuration=316665, GpuCompleted=139524846240, SwapBuffersCompleted=139524516131, DisplayPresentTime=7074637188982010479, CommandSubmissionCompleted=139485599652, 
+12-26 08:29:46.128  1497  3168 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33
+12-26 08:29:46.131  1555  1555 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+12-26 08:29:46.132  1555  1555 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+12-26 08:29:46.132  1555  1555 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+12-26 08:29:46.143  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:29:46.144  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:29:46.144  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes.test fieldId=0 fieldName=null extras=null}, false)
+12-26 08:29:46.144  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:29:46.145  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:29:46.185  1412  3276 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-26 08:29:46.185  1412  3276 I FontLog : Query [Noto Color Emoji Compat] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-26 08:29:46.191  1412  3276 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-26 08:29:46.192  1555  1740 I SP      : Successfully got manifest for bundled_emoji-manifest: manifests:bundled_emoji-20190807
+12-26 08:29:46.205   522   614 I RoleService: Granting default roles...
+12-26 08:29:46.217  1497  5636 W Icing   : No valid account for uploading user actions
+12-26 08:29:46.304  1555  1555 I PhenotypeModule: PhenotypeModule.receiveBroadcast():373 onReceive() urgent = false
+12-26 08:29:46.304  1555  1555 I PhenotypeModule: PhenotypeModule.maybeFetchAndUpdate():166 maybeFetchAndUpdate: start new task to fetch
+12-26 08:29:46.308   839   862 I PermissionControllerServiceImpl: Updating user sensitive for uid 10131
+12-26 08:29:46.344   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:29:46.348  1055  1055 D CarrierSvcBindHelper: onPackageModified: com.google.android.gms
+12-26 08:29:46.352  1055  1055 D CarrierSvcBindHelper: No carrier app for: 0
+12-26 08:29:46.357  1555  2627 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.inputmethod.latin
+12-26 08:29:46.361  1412  1528 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-26 08:29:46.364  1555  1555 I PhenotypeModule: PhenotypeModule.receiveBroadcast():373 onReceive() urgent = false
+12-26 08:29:46.366  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:46.367   522   549 E system_server: No package ID 7f found for resource ID 0x7f080107.
+12-26 08:29:46.367   522   549 E system_server: No package ID 7f found for resource ID 0x7f150560.
+12-26 08:29:46.367   522   624 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-26 08:29:46.378  4214  4314 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-26 08:29:46.379  4214  4314 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-26 08:29:46.379  4214  4314 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-26 08:29:46.383  4214  4314 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-26 08:29:46.397  1555  1740 I SP      : Successfully got manifest for next-word-predictor-manifest: manifests:next-word-predictor-20210507
+12-26 08:29:46.453  1055  1335 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-26 08:29:46.471   839  1025 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-26 08:29:46.473   839  1025 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-26 08:29:46.473   839  1025 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-26 08:29:46.527  1555  1740 I SP      : Successfully got manifest for emoji-manifest: manifests:emoji-20190807
+12-26 08:29:46.535  1412  3276 I FontLog : Pulling font file for id = 11, cache size = 7 [CONTEXT service_id=132 ]
+12-26 08:29:46.539  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:46.541  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:46.542  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:46.542  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@49311c9 in: STOPPED
+12-26 08:29:46.543  5107  5107 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@49311c9
+12-26 08:29:46.546  5107  5107 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+12-26 08:29:46.565  1412  2792 W GoogleCertificatesImpl: Source stamp verification failed, package: com.google.android.webview status: CANNOT_VERIFY
+12-26 08:29:46.567  1555  1740 I EmojiSlicingStrategy: EmojiSlicingStrategy.matchEnabledLocalesWithPackLocales():127 matchEnabledLocalesWithPackLocales() : User enabled 1 locales; returning 1 slices
+12-26 08:29:46.568  1555  1740 I SP      : Syncing bundled_emoji (20190807) with slices: [{7b9ddb0b8c001e17cee03b1edf554b20, m:*:*:*}], metadata: false
+12-26 08:29:46.587  4214  4314 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-26 08:29:46.592   839  1025 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-26 08:29:46.597  4214  4314 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-26 08:29:46.614  1412  3276 I FontLog : Pulling font file for id = 11, cache size = 7 [CONTEXT service_id=132 ]
+12-26 08:29:46.642  1412  5731 W .gms.persistent: Long monitor contention with owner lowpool[4] (2709) at aakd aakb.f(long, aakp)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):18) waiters=0 in void aaiw.f(android.content.Context) for 214ms
+12-26 08:29:46.655  4214  4314 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-26 08:29:46.662   522  1688 I ImeTracker: com.android.settings:6ea9cad5: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:29:46.672   522  1688 I ImeTracker: com.android.settings:6ea9cad5: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:29:46.676  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:29:46.685  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:46.685  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:46.685  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:46.685  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:46.685  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:46.685  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:46.685  3579  3836 W SearchServiceCore: Abort, client detached.
+12-26 08:29:46.686  3579  3772 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-26 08:29:46.695  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:29:46.696  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-26 08:29:46.697  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:29:46.703  2925  5827 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.surveys#com.google.android.dialer
+12-26 08:29:46.703  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:29:46.713  1412  3291 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:29:46.716  1555  1740 I SP      : Syncing next-word-predictor (20210507) with slices: [tflite-nwp-9343e8ce723e0b22aa8e2733a7d475be], metadata: false
+12-26 08:29:46.725  1412  3291 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:29:46.727  1412  3291 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:46.729  1412  3291 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:29:46.736  1412  3291 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-26 08:29:46.738  1412  3291 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:29:46.739  1412  3291 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:46.739  1412  3291 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:29:46.746  1555  1740 I EmojiSlicingStrategy: EmojiSlicingStrategy.matchEnabledLocalesWithPackLocales():127 matchEnabledLocalesWithPackLocales() : User enabled 1 locales; returning 1 slices
+12-26 08:29:46.760  1497  5636 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-26 08:29:46.766  1621  1621 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.contacts.
+12-26 08:29:46.775  1621  3295 I AiAiEcho: AppIndexer Package:[com.google.android.contacts] UserProfile:[0] Enabled:[true].
+12-26 08:29:46.775  1621  3295 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.contacts], userId:[0], reason:[package is updated.].
+12-26 08:29:46.778  2925  2925 I PhenotypeBackgroundRecv: Skipping com.google.android.dialer which doesn't use ProcessStable flags.
+12-26 08:29:46.782  1555  1740 I SP      : Syncing emoji (20190807) with slices: [{7b9ddb0b8c001e17cee03b1edf554b20, m:*:*:*}], metadata: false
+12-26 08:29:46.792  1555  1853 I FetchBundledResourceTask: FetchBundledResourceTask.execute():64 Successfully copied file from /data/user/0/com.google.android.inputmethod.latin/files/emoji_search_en_us.zip to /data/user/0/com.google.android.inputmethod.latin/files/superpacks/bundled_emoji/7b9ddb0b8c001e17cee03b1edf554b20.zip.fetched.
+12-26 08:29:46.796  1555  1555 I EmojiSuperpacksManager: EmojiSuperpacksManager.triggerSync():374 triggerSync() : isBundled = false
+12-26 08:29:46.803  1555  1555 I EmojiSuperpacksManager: EmojiSuperpacksManager.triggerSync():374 triggerSync() : isBundled = false
+12-26 08:29:46.804  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:29:46.805  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-26 08:29:46.806  1555  1555 I InputMethodEntryManager: InputMethodEntryManager$5.onFailure():869 Fail load entries [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:29:46.808  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:29:46.809  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-26 08:29:46.832  4214  4314 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-26 08:29:46.833  4214  4314 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-26 08:29:46.834  4214  4314 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-26 08:29:46.834  4214  4314 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-26 08:29:46.843  1555  1555 I InputMethodEntryManager: InputMethodEntryManager$5.onSuccess():845 Success load entries: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}], resetImplicitlyEnabledEntries=false
+12-26 08:29:46.844  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:29:46.845  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-26 08:29:46.845  1555  1555 I InputMethodEntryManager: InputMethodEntryManager$5.onFailure():869 Fail load entries [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:29:46.845  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:29:46.845  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-26 08:29:46.846  1555  1555 I InputMethodEntryManager: InputMethodEntryManager$5.onFailure():869 Fail load entries [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:29:46.846  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:29:46.846  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-26 08:29:46.846  1555  1555 I ClipboardDataHandler: ClipboardDataHandler.updateScreenshotsContentObserver():269 Disable the feature of handling screenshots in the clipboard.
+12-26 08:29:46.850  1555  1564 I putmethod.latin: Background concurrent copying GC freed 236861(8134KB) AllocSpace objects, 8(360KB) LOS objects, 49% free, 12MB/24MB, paused 34us,31us total 213.616ms
+12-26 08:29:46.851  1555  1566 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[6]
+12-26 08:29:46.852  1555  1566 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022051700_2[6]
+12-26 08:29:46.852  1555  1566 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[6]
+12-26 08:29:46.852  1555  1566 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[6]
+12-26 08:29:46.857  1555  1790 I PhenotypeModule: PhenotypeModule.handlePhenotypeConfigurationUpdatesInternal():350 Latency of updating configurations from phenotype (experiment v4): 124
+12-26 08:29:46.858  1555  1790 I PhenotypeModule: PhenotypeModule.handlePhenotypeConfigurationUpdates():277 Latency of updating configurations from phenotype (ExperimentV4): 124
+12-26 08:29:46.860  1555  1790 I PhenotypeModule: PhenotypeModule.lambda$fetchAndUpdate$2():220 fetchAndUpdate() : Success, hasFlags=true, fetchStatus=2026-12-26 08:29:46{reason=2, isFullFetch=true, success=true, isEmpty=false, isDelta=false, fetchedFlagsCount=922, deletedFlagsCount=0, updatedFlagsCount=0, totalTime=554}
+12-26 08:29:46.874  1555  1740 I SP      : Scheduling job with delay of 0s for {m:b:u:l, bg}, 1 candidates
+12-26 08:29:46.924  5107  5107 D AutofillManager: onActivityFinishing(): calling cancelLocked()
+12-26 08:29:46.926  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@49311c9 in: DESTROYED
+12-26 08:29:46.926  5107  5107 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-26 08:29:46.929  1497  5636 W Icing   : No valid account for uploading user actions
+12-26 08:29:46.930  5107  5107 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@2067779 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@6d94e36
+12-26 08:29:46.951  1412  3291 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:29:46.952  1412  3291 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:29:46.953  1412  3291 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:46.953  1412  3291 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:29:46.953  1412  3291 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-26 08:29:46.953  1412  3291 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:29:46.953  1412  3291 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:46.953  1412  3291 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:29:46.979  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:47.040  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:47.042  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:47.046  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:47.108  1555  1555 I DictionarySuperpacksManager: DictionarySuperpacksManager$1.onEnabledInputMethodEntriesChanged():61 onEnabledInputMethodEntriesChanged
+12-26 08:29:47.110  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in eco
+12-26 08:29:47.110  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in eco
+12-26 08:29:47.110  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in ebn
+12-26 08:29:47.110  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in ebn
+12-26 08:29:47.110  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:47.112  1555  1555 I StyledKeyboardTheme: StyledKeyboardTheme.<init>():87 Pref: [], themeName: [silk:], darkMode: [false], cacheKey: [overlay_builtin_dynamic_color_light_base.binarypb:dynamic-light-fff1f0f7-ffb2c5ff-734dbefe1e6f4840c010420f35e14fb0]
+12-26 08:29:47.112  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:47.112  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:47.112  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:47.112  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:47.112  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:47.112  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.initializeKeyboardTheme():1343 Apply keyboard theme: theme_border_bottom4dp_stylesheet_noshadow_gsans_pillkey_silkpopup_refinedkp_materiallight_phone_400_overlay_builtin_dynamic_color_light_base.binarypb:dynamic-light-fff1f0f7-ffb2c5ff-734dbefe1e6f4840c010420f35e14fb0_port
+12-26 08:29:47.114  1555  1555 I InputMethodEntryManager: InputMethodEntryManager$5.onSuccess():845 Success load entries: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}], resetImplicitlyEnabledEntries=false
+12-26 08:29:47.114  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:29:47.114  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:29:47.114  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-26 08:29:47.114  1555  1555 I InputMethodEntryManager: InputMethodEntryManager$5.onFailure():869 Fail load entries [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:29:47.114  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:29:47.115  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-26 08:29:47.116  1555  1555 I InputMethodEntryManager: InputMethodEntryManager$5.onFailure():869 Fail load entries [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:29:47.116  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:29:47.116  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-26 08:29:47.116  1555  1555 I InputMethodEntryManager: InputMethodEntryManager$5.onFailure():869 Fail load entries [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:29:47.116  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:29:47.116  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-26 08:29:47.116  1555  1555 I SuperDelight: SuperDelightManager.initializeDelightSuperpacks():340 initializeDelightSuperpacks()
+12-26 08:29:47.116  1555  1555 I SuperDelight: SuperDelightManager.getDelightMetadataUriAndVersion():1011 getDelightMetadataUriAndVersion(): Phenotype : 2023020919 : https://www.gstatic.com/android/keyboard/dictionarypack/Omei-normal/metadata.json
+12-26 08:29:47.116  1555  1555 I SuperDelight: SuperDelightAppsSuperpacksManager.initializeDelightAppsSuperpacks():92 initializeDelightAppsSuperpacks()
+12-26 08:29:47.118  1555  1555 I SpeechPackManager: SpeechPackManager.refreshManifest():352 refreshManifest()
+12-26 08:29:47.118  1555  1555 I SpeechPackManager: SpeechPackManager.registerManifest():451 registerManifest() : https://dl.google.com/android/voice/gboard/terse/superpacks-manifest-20210519.json
+12-26 08:29:47.119   522  2416 W system_server: Long monitor contention with owner ActivityManager (550) at void com.android.server.am.BroadcastQueueModernImpl.checkPendingColdStartValidity()(BroadcastQueueModernImpl.java:551) waiters=1 in android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, boolean, int, java.lang.String, java.lang.String) for 317ms
+12-26 08:29:47.173   522  1398 W system_server: Long monitor contention with owner ActivityManager (550) at void com.android.server.am.OomAdjuster.performUpdateOomAdjPendingTargetsLocked(int)(OomAdjuster.java:920) waiters=4 in int com.android.server.am.ActivityManagerService.getUidState(int) for 167ms
+12-26 08:29:47.174   522   535 W InputManager-JNI: Input channel object '9f621cf io.github.dantemorrigan.cotes/io.github.dantemorrigan.cotes.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:29:47.177   522   614 I RoleService: Granting default roles...
+12-26 08:29:47.181  1555  1614 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214027 -> 0_resource_name_obfuscated : WaitTime = 29 ms : RunTime = 41 ms
+12-26 08:29:47.186  1555  1615 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214024 -> 0_resource_name_obfuscated : WaitTime = 29 ms : RunTime = 45 ms
+12-26 08:29:47.186  1555  1615 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in csi
+12-26 08:29:47.186  1555  1615 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in csi
+12-26 08:29:47.186  1555  1615 I SuperDelight: SuperDelightManager.initializeDelightSuperpacks():340 initializeDelightSuperpacks()
+12-26 08:29:47.186  1555  1615 I SuperDelight: SuperDelightManager.getDelightMetadataUriAndVersion():1011 getDelightMetadataUriAndVersion(): Phenotype : 2023020919 : https://www.gstatic.com/android/keyboard/dictionarypack/Omei-normal/metadata.json
+12-26 08:29:47.187  1555  1615 I SuperDelight: SuperDelightAppsSuperpacksManager.initializeDelightAppsSuperpacks():92 initializeDelightAppsSuperpacks()
+12-26 08:29:47.208  1555  1555 I EmojiExtensionHelper: EmojiExtensionHelper.flagsUpdated():144 Received flag change: enable_emoji_tall_view{type=Boolean, finalValue=true, DEFAULT=false, PHENOTYPE=true}.
+12-26 08:29:47.208  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in eco
+12-26 08:29:47.210  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in eco
+12-26 08:29:47.213  4214  4235 I ndroid.systemui: NativeAlloc concurrent copying GC freed 201143(10MB) AllocSpace objects, 3(60KB) LOS objects, 49% free, 11MB/22MB, paused 52us,35us total 600.984ms
+12-26 08:29:47.213  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in eco.
+12-26 08:29:47.214  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in ebn.
+12-26 08:29:47.274  1555  2627 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.gms.clearcut_client#com.google.android.inputmethod.latin
+12-26 08:29:47.279  5107  5107 I ImeTracker: io.github.dantemorrigan.cotes.test:b48c7b3b: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-26 08:29:47.282  1412  3291 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:29:47.283  1412  3291 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:29:47.285  1555  1615 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214033 -> 0_resource_name_obfuscated : WaitTime = 84 ms : RunTime = 14 ms
+12-26 08:29:47.287  1555  1615 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in een
+12-26 08:29:47.288  1555  1615 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in een
+12-26 08:29:47.290  1555  1615 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214027 -> 0_resource_name_obfuscated : WaitTime = 79 ms : RunTime = 0 ms
+12-26 08:29:47.292  1412  3291 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:47.293  1497  5636 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-26 08:29:47.351  1555  1615 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214028 -> 0_resource_name_obfuscated : WaitTime = 140 ms : RunTime = 1 ms
+12-26 08:29:47.353  1555  1612 W MetricsManager: MetricsManager.addProcessorImpl():614 Processor dzr@2be4ede already exists.
+12-26 08:29:47.354  1555  1615 I InputContextSharingModule: InputContextSharingModule.onCreate():44 onCreate()
+12-26 08:29:47.358  1555  1615 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214034 -> 0_resource_name_obfuscated : WaitTime = 65 ms : RunTime = 4 ms
+12-26 08:29:47.360  1412  3291 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:29:47.360  1555  1612 I PlayCore: UID: [10143]  PID: [1555] SplitInstallService : deferredInstall([tenoranimation_feature_split])
+12-26 08:29:47.361  1555  5896 I PlayCore: UID: [10143]  PID: [1555] SplitInstallService : Initiate binding to the service.
+12-26 08:29:47.362  1555  5896 I PlayCore: UID: [10143]  PID: [1555] SplitInstallService : Failed to bind to the service.
+12-26 08:29:47.368  1412  3291 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-26 08:29:47.368  1412  3291 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:29:47.369  1555  1555 I InputMethodEntryManager: InputMethodEntryManager$5.onSuccess():845 Success load entries: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}], resetImplicitlyEnabledEntries=false
+12-26 08:29:47.370  1555  1555 I BaseClearcutAdapter: BaseClearcutAdapter.lambda$queryAndUpdateUserCheckboxOptIn$1():266 Checkbox = false
+12-26 08:29:47.370  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onFailure():533 Failed to load KeyboardGroupManager in eco.
+12-26 08:29:47.373  5420  5420 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@61afa9c
+12-26 08:29:47.375  1555  1555 W hle     : FeatureSplitObservationModule$requestDeferredInstall$2.onFailure():98 Failed in installing tenoranimation_feature_split.
+12-26 08:29:47.375  1555  1555 W hle     : lja: Failed to bind to the service.
+12-26 08:29:47.375  1555  1555 W hle     : 	at lit.b(PG:9)
+12-26 08:29:47.375  1555  1555 W hle     : 	at liq.run(PG:1)
+12-26 08:29:47.375  1555  1555 W hle     : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 08:29:47.375  1555  1555 W hle     : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 08:29:47.375  1555  1555 W hle     : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 08:29:47.375  1555  1555 W hle     : 	at android.os.Looper.loop(Looper.java:294)
+12-26 08:29:47.375  1555  1555 W hle     : 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 08:29:47.375  1555  1555 I PhenotypeModule: PhenotypeModule.receiveBroadcast():373 onReceive() urgent = false
+12-26 08:29:47.375  1555  1555 I PhenotypeModule: PhenotypeModule.maybeFetchAndUpdate():166 maybeFetchAndUpdate: start new task to fetch
+12-26 08:29:47.377  1555  2627 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.performance.primes#com.google.android.inputmethod.latin
+12-26 08:29:47.395  1412  3291 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:29:47.396   522  2422 W system_server: Long monitor contention with owner binder:522_19 (2335) at int com.android.server.job.JobSchedulerService.getUidProcState(int)(JobSchedulerService.java:2305) waiters=1 in boolean com.android.server.job.JobSchedulerService.cancelJob(int, java.lang.String, int, int, int) for 274ms
+12-26 08:29:47.409  1555  1555 I PhenotypeModule: PhenotypeModule.receiveBroadcast():373 onReceive() urgent = false
+12-26 08:29:47.410  1412  3291 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:29:47.411  1555  1555 I PhenotypeBackgroundRecv: Skipping com.google.android.gms.learning#com.google.android.inputmethod.latin which doesn't use ProcessStable flags.
+12-26 08:29:47.412  1412  5517 I SemanticLocation: [MDD] ModelBundleMetadata: File not found [CONTEXT service_id=173 ]
+12-26 08:29:47.412  1412  5517 I SemanticLocation: java.io.FileNotFoundException: /data/user/0/com.google.android.gms/files/model_bundle_metadata.pb: open failed: ENOENT (No such file or directory)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at java.io.FileInputStream.<init>(FileInputStream.java:160)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at android.app.ContextImpl.openFileInput(ContextImpl.java:745)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at android.content.ContextWrapper.openFileInput(ContextWrapper.java:249)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at android.content.ContextWrapper.openFileInput(ContextWrapper.java:249)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at android.content.ContextWrapper.openFileInput(ContextWrapper.java:249)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at bzxt.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at bzxd.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at cadb.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at libcore.io.Linux.open(Native Method)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8063)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-26 08:29:47.412  1412  5517 I SemanticLocation: 	... 14 more
+12-26 08:29:47.413  5107  5107 W RemoteInputConnectionImpl: setComposingRegion on inactive InputConnection
+12-26 08:29:47.417   522   531 I system_server: Background concurrent copying GC freed 729977(28MB) AllocSpace objects, 52(1088KB) LOS objects, 44% free, 30MB/54MB, paused 2.361ms,64us total 1.770s
+12-26 08:29:47.432  5107  5107 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+12-26 08:29:47.434  1555  1852 I JobSchedulerImpl: JobSchedulerImpl.schedule():91 Schedule task: mdd_periodical_task_MDD.CHARGING.PERIODIC.TASK (id=-625184177). Success.
+12-26 08:29:47.435  1555  1612 I JobSchedulerImpl: JobSchedulerImpl.schedule():91 Schedule task: ExpressionDataPrunePeriodicTask (id=1111301416). Success.
+12-26 08:29:47.440  1555  1852 I JobSchedulerImpl: JobSchedulerImpl.schedule():91 Schedule task: mdd_periodical_task_MDD.MAINTENANCE.PERIODIC.GCM.TASK (id=-1115903610). Success.
+12-26 08:29:47.442  1555  1852 I JobSchedulerImpl: JobSchedulerImpl.schedule():91 Schedule task: mdd_periodical_task_MDD.CELLULAR.CHARGING.PERIODIC.TASK (id=671901099). Success.
+12-26 08:29:47.443  1555  1852 I JobSchedulerImpl: JobSchedulerImpl.schedule():91 Schedule task: mdd_periodical_task_MDD.WIFI.CHARGING.PERIODIC.TASK (id=1350725024). Success.
+12-26 08:29:47.444  1555  1555 I PhenotypeModule: PhenotypeModule.receiveBroadcast():373 onReceive() urgent = false
+12-26 08:29:47.445  1555  1555 I PhenotypeBackgroundRecv: Skipping com.google.android.gms.icing.mdd#com.google.android.inputmethod.latin which doesn't use ProcessStable flags.
+12-26 08:29:47.448  1555  1555 I PhenotypeModule: PhenotypeModule.receiveBroadcast():373 onReceive() urgent = false
+12-26 08:29:47.449  1555  1555 I PhenotypeBackgroundRecv: Skipping com.google.android.inputmethod.latin#com.google.android.inputmethod.latin which doesn't use ProcessStable flags.
+12-26 08:29:47.450  1555  1555 I PhenotypeModule: PhenotypeModule.receiveBroadcast():373 onReceive() urgent = false
+12-26 08:29:47.453  1555  2627 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.inputmethod.latin
+12-26 08:29:47.454  1555  1732 E PhenotypeModule: PhenotypeModule.handlePhenotypeConfigurationUpdates():268 Get empty configurations.
+12-26 08:29:47.454  1555  1732 I PhenotypeModule: PhenotypeModule.lambda$fetchAndUpdate$2():220 fetchAndUpdate() : Success, hasFlags=false, fetchStatus=2026-12-26 08:29:47{reason=2, isFullFetch=false, success=true, isEmpty=true, isDelta=false, fetchedFlagsCount=0, deletedFlagsCount=0, updatedFlagsCount=0, totalTime=79}
+12-26 08:29:47.456  1555  1555 I PhenotypeModule: PhenotypeModule.receiveBroadcast():373 onReceive() urgent = false
+12-26 08:29:47.456  1555  1555 I PhenotypeModule: PhenotypeModule.maybeFetchAndUpdate():166 maybeFetchAndUpdate: start new task to fetch
+12-26 08:29:47.456  1555  1555 I PhenotypeBackgroundRecv: Skipping com.google.android.gms.learning#com.google.android.inputmethod.latin which doesn't use ProcessStable flags.
+12-26 08:29:47.465  1555  1740 I SP      : Scheduling: download registered, 0 started, 0 paused, 1 scheduled, 1 pending: next-word-predictor:tflite-nwp-9343e8ce723e0b22aa8e2733a7d475be * {m:b:u:l, bg}
+12-26 08:29:47.467  1497  5636 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-26 08:29:47.469  1555  1555 I SpBackgroundTask: SuperpacksBackgroundJobService.onStartJob():23 onStartJob: android.app.job.JobParameters@5becedd
+12-26 08:29:47.470  1555  1555 I SP      : ====> Starting job {m:b:u:l, bg}
+12-26 08:29:47.470  1497  5636 I Icing   : Indexing done com.google.android.gms-apps
+12-26 08:29:47.483  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:47.492  5107  5107 I ImeTracker: io.github.dantemorrigan.cotes:2ea5aa76: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-26 08:29:47.504  1412  1412 W SystemServiceRegistry: No service published for: persistent_data_block
+12-26 08:29:47.506  1555  1732 E PhenotypeModule: PhenotypeModule.handlePhenotypeConfigurationUpdates():268 Get empty configurations.
+12-26 08:29:47.506  1555  1732 I PhenotypeModule: PhenotypeModule.lambda$fetchAndUpdate$2():220 fetchAndUpdate() : Success, hasFlags=false, fetchStatus=2026-12-26 08:29:47{reason=2, isFullFetch=false, success=true, isEmpty=true, isDelta=false, fetchedFlagsCount=0, deletedFlagsCount=0, updatedFlagsCount=0, totalTime=50}
+12-26 08:29:47.507  1621  1621 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.gms.
+12-26 08:29:47.508  1621  3139 I AiAiEcho: AppIndexer Package:[com.google.android.gms] UserProfile:[0] Enabled:[true].
+12-26 08:29:47.508  1621  3139 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.gms], userId:[0], reason:[package is updated.].
+12-26 08:29:47.521   522   904 W InputManager-JNI: Input channel object '66a3e3f io.github.dantemorrigan.cotes.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:29:47.523  5107  5107 I ImeTracker: io.github.dantemorrigan.cotes:2ea5aa76: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-26 08:29:47.539  5107  5170 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@96bc07]
+12-26 08:29:47.541  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:47.543  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:47.546  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:29:47.574  1412  5397 D TrafficStats: tagSocket(245) with statsTag=0x1065fff, statsUid=10140
+12-26 08:29:47.623  1555  1555 I PhenotypeModule: PhenotypeModule.receiveBroadcast():373 onReceive() urgent = false
+12-26 08:29:47.623  1555  1555 I PhenotypeModule: PhenotypeModule.maybeFetchAndUpdate():166 maybeFetchAndUpdate: start new task to fetch
+12-26 08:29:47.632  5107  5170 I TestRunner: finished: enter_continuesList_andCheckboxToggles(io.github.dantemorrigan.cotes.MarkdownUiTest)

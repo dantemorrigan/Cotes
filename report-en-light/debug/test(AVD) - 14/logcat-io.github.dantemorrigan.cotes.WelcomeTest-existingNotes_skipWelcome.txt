@@ -1,0 +1,58 @@
+12-26 08:32:04.765  5107  5170 I TestRunner: started: existingNotes_skipWelcome(io.github.dantemorrigan.cotes.WelcomeTest)
+12-26 08:32:04.767  4214  4316 D EGL_emulation: app_time_stats: avg=1781.09ms min=750.43ms max=2811.76ms count=2
+12-26 08:32:04.774  5107  5170 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@59cd7e0]
+12-26 08:32:04.860  5107  5170 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-26 08:32:04.902  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@b42de0e in: PRE_ON_CREATE
+12-26 08:32:04.903  5107  5107 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-26 08:32:04.911  4214  4305 D SplashScreenView: Build android.window.SplashScreenView{acd8d07 V.E...... ......ID 0,0-0,0}
+12-26 08:32:04.911  4214  4305 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-26 08:32:04.911  4214  4305 D SplashScreenView: Branding: view: android.view.View{4e75e34 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-26 08:32:04.978  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@b42de0e in: CREATED
+12-26 08:32:04.984  5107  5107 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@b42de0e
+12-26 08:32:04.993  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@b42de0e in: STARTED
+12-26 08:32:04.999  5107  5107 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@b42de0e
+12-26 08:32:05.000  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@b42de0e in: RESUMED
+12-26 08:32:05.001  5107  5107 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@b42de0e
+12-26 08:32:05.083   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:32:05.190  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:05.193  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:05.196  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:05.197  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:05.265  5107  5107 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-26 08:32:05.422  5107  5129 I emorrigan.cotes: Background young concurrent copying GC freed 56941(2114KB) AllocSpace objects, 4(208KB) LOS objects, 14% free, 13MB/15MB, paused 101us,23us total 105.961ms
+12-26 08:32:05.565   522   539 W ziparchive: Unable to open '/data/app/~~M1SvU6txcjx5h7MWYX4L_g==/io.github.dantemorrigan.cotes-rtlmn9L3mQwMnkDIZcQI0A==/base.dm': No such file or directory
+12-26 08:32:05.566   522   539 I ActivityTaskManager: Displayed io.github.dantemorrigan.cotes/.MainActivity for user 0: +698ms
+12-26 08:32:05.580  5107  5107 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-26 08:32:05.612   522   826 I ImeTracker: io.github.dantemorrigan.cotes:26d6744d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:32:05.612   522   826 I ImeTracker: io.github.dantemorrigan.cotes:26d6744d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:32:05.615  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:32:05.618  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:32:05.620  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=0 fieldName=null extras=null}, false)
+12-26 08:32:05.621  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:32:05.622  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:32:05.625   522  1925 W InputManager-JNI: Input channel object '46c6114 Splash Screen io.github.dantemorrigan.cotes (client)' was disposed without first being removed with the input manager!
+12-26 08:32:05.639  4214  4316 D EGL_emulation: app_time_stats: avg=293.02ms min=89.66ms max=666.01ms count=4
+12-26 08:32:05.691  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:05.703  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:05.725  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:05.731  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:05.889  4214  4305 D SplashScreenView: Build android.window.SplashScreenView{a8f7e83 V.E...... ......ID 0,0-0,0}
+12-26 08:32:05.889  4214  4305 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-26 08:32:05.889  4214  4305 D SplashScreenView: Branding: view: android.view.View{3f6f800 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-26 08:32:05.902  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@b42de0e in: PAUSED
+12-26 08:32:05.902  5107  5107 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@b42de0e
+12-26 08:32:05.909   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:32:06.022   342  4616 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 5091840
+12-26 08:32:06.215  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:06.217  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:06.225  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:06.232  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:06.245  5420  5440 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-26 08:32:06.252  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@b42de0e in: STOPPED
+12-26 08:32:06.252  5107  5107 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@b42de0e
+12-26 08:32:06.268  5107  5107 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@b9a1d58
+12-26 08:32:06.271  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@b42de0e in: DESTROYED
+12-26 08:32:06.271  5107  5107 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-26 08:32:06.279   522   826 W InputManager-JNI: Input channel object '4387a80 io.github.dantemorrigan.cotes/io.github.dantemorrigan.cotes.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:32:06.287  5107  5170 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@59cd7e0]
+12-26 08:32:06.290  5107  5170 I TestRunner: finished: existingNotes_skipWelcome(io.github.dantemorrigan.cotes.WelcomeTest)

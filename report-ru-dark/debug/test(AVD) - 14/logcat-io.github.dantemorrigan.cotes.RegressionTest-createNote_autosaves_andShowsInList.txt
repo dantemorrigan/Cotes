@@ -1,0 +1,390 @@
+12-26 08:39:08.666 10092 10116 I TestRunner: started: createNote_autosaves_andShowsInList(io.github.dantemorrigan.cotes.RegressionTest)
+12-26 08:39:08.675 10092 10116 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@c8e6abe]
+12-26 08:39:08.716 10092 10116 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-26 08:39:08.741  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:08.757  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:08.766  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:08.767  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:08.767  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:08.773  4214  4305 D SplashScreenView: Build android.window.SplashScreenView{c26679b V.E...... ......ID 0,0-0,0}
+12-26 08:39:08.773  4214  4305 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-26 08:39:08.773  4214  4305 D SplashScreenView: Branding: view: android.view.View{ccd8738 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-26 08:39:08.794  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:08.800   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:39:08.863 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@27c66e9 in: PRE_ON_CREATE
+12-26 08:39:08.864 10092 10092 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-26 08:39:08.870  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:08.886 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@27c66e9 in: CREATED
+12-26 08:39:08.886 10092 10092 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@27c66e9
+12-26 08:39:08.889 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@27c66e9 in: STARTED
+12-26 08:39:08.889 10092 10092 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@27c66e9
+12-26 08:39:08.891 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@27c66e9 in: RESUMED
+12-26 08:39:08.891 10092 10092 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@27c66e9
+12-26 08:39:08.968  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.046 10092 10092 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-26 08:39:09.081  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.085  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.125  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.135  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.141  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.186   522   539 W ziparchive: Unable to open '/data/app/~~GjwunuSglccMgk5JeD8BgQ==/io.github.dantemorrigan.cotes-0HYA8-12VViI0ZNnjiNRvw==/base.dm': No such file or directory
+12-26 08:39:09.188   522   539 I ActivityTaskManager: Displayed io.github.dantemorrigan.cotes/.MainActivity for user 0: +463ms
+12-26 08:39:09.196   522  2060 I ImeTracker: io.github.dantemorrigan.cotes:d274fd30: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:39:09.197   522  2060 I ImeTracker: io.github.dantemorrigan.cotes:d274fd30: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:39:09.203  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:39:09.204  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:39:09.204  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=0 fieldName=null extras=null}, false)
+12-26 08:39:09.204  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:39:09.205  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:39:09.255   522  1882 W InputManager-JNI: Input channel object 'ed92269 Splash Screen io.github.dantemorrigan.cotes (client)' was disposed without first being removed with the input manager!
+12-26 08:39:09.296  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.298  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.302  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.303  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.303  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.303  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.383  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.468  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.583  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.587  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.625  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.636  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.642  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.798  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.800  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.803  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.803  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.803  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.804  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.884  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.907 10625 10625 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-26 08:39:09.909  1624  2053 W MediaProvider: isAppCloneUserPair for user 0: false
+12-26 08:39:09.911 10625 10625 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-26 08:39:09.921   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-26 08:39:09.925 10625 10628 I Gralloc4: mapper 4.x is not supported
+12-26 08:39:09.960  6372 10363 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 703 [CONTEXT service_id=218 ]
+12-26 08:39:09.969  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:09.973  6372 10363 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 31 uptime_millis: 31 exec_start_elapsed_seconds: 703 [CONTEXT service_id=218 ]
+12-26 08:39:10.083  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.088  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.096   522  1688 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-26 08:39:10.101   522   539 I ActivityManager: Broadcast completed: result=0
+12-26 08:39:10.118  1624  2351 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-26 08:39:10.128  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.131  1624  2351 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-26 08:39:10.136  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.138   398   866 D audioserver: FGS Logger Transaction failed
+12-26 08:39:10.138   398   866 D audioserver: -129
+12-26 08:39:10.140   398   866 D audioserver: FGS Logger Transaction failed
+12-26 08:39:10.140   398   866 D audioserver: -129
+12-26 08:39:10.144  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.170  6372 10105 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 703 [CONTEXT service_id=218 ]
+12-26 08:39:10.174  6372  8621 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 17 uptime_millis: 17 exec_start_elapsed_seconds: 703 [CONTEXT service_id=218 ]
+12-26 08:39:10.299  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.300  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.304  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.305  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.305  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.306  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.335  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:39:10.336  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:39:10.338 10092 10092 I ImeTracker: io.github.dantemorrigan.cotes:c537ab0a: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-26 08:39:10.338 10092 10092 D InsetsController: show(ime(), fromIme=false)
+12-26 08:39:10.339  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2c001(Normal) imeOptions=0x2000005 privateImeOptions=null actionName=NEXT actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, false)
+12-26 08:39:10.339  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:39:10.339  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:39:10.340  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2c001(Normal) imeOptions=0x2000005 privateImeOptions=null actionName=NEXT actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, true)
+12-26 08:39:10.340  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:39:10.340  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:39:10.340  1555  1555 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-26 08:39:10.341 10092 10092 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{814202a VFED..... .F....ID 0,0-1080,2400 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+12-26 08:39:10.343  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x2c001(Normal) imeOptions=0x2000005 privateImeOptions=null actionName=NEXT actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}]}, false)
+12-26 08:39:10.343  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:39:10.344  1555  1555 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+12-26 08:39:10.346  1555  1612 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:39:10.358 10092 10092 I AssistStructure: Flattened final assist data: 1020 bytes, containing 1 windows, 6 views
+12-26 08:39:10.360 10092 10092 I ImeTracker: io.github.dantemorrigan.cotes:2dfafda: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-26 08:39:10.360 10092 10092 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{814202a VFED..... .F...... 0,0-1080,2400 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-26 08:39:10.364   398   502 D audioserver: FGS Logger Transaction failed
+12-26 08:39:10.364   398   502 D audioserver: -129
+12-26 08:39:10.364 10092 10137 D EGL_emulation: app_time_stats: avg=295.86ms min=83.85ms max=798.24ms count=4
+12-26 08:39:10.366  1555  1555 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-26 08:39:10.368  6372  6372 W AutofillChimeraService: Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+12-26 08:39:10.371  1555  1555 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x2c001(Normal) imeOptions=0x2000005 privateImeOptions=null actionName=NEXT actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], IncognitoMode = false, DeviceLocked = false
+12-26 08:39:10.372  1555  1555 I Delight5Facilitator: Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+12-26 08:39:10.373  1555  1555 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+12-26 08:39:10.373  1555  1555 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+12-26 08:39:10.373  1555  5860 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+12-26 08:39:10.374  1555  5860 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+12-26 08:39:10.374  1555  1555 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+12-26 08:39:10.384  1555  1555 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+12-26 08:39:10.385  1571  1571 V InlineSuggestionRenderService: handleDestroySuggestionViews called for 0:838296492
+12-26 08:39:10.389  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.402  1555  1555 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+12-26 08:39:10.403  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:39:10.404  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+12-26 08:39:10.404  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-26 08:39:10.404  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+12-26 08:39:10.404  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-26 08:39:10.405  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+12-26 08:39:10.405  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+12-26 08:39:10.407  1555  1555 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+12-26 08:39:10.408  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:39:10.410  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:39:10.410  1555  1555 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+12-26 08:39:10.410  1555  1555 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 08:39:10.410  1555  1555 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+12-26 08:39:10.412  1555  1555 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 08:39:10.413  1555  1555 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+12-26 08:39:10.413  1555  1555 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-26 08:39:10.416  1555  1555 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+12-26 08:39:10.434  6402  6402 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:39:10.434  6402  6402 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:39:10.439  6402  6402 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:39:10.477  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.480 10092 10092 D InsetsController: show(ime(), fromIme=true)
+12-26 08:39:10.482  1555  1555 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 08:39:10.482  1555  2016 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+12-26 08:39:10.501  6402  6402 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:39:10.502  6402  6402 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:39:10.503  6402  6402 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:39:10.521 10092 10092 D InsetsController: show(ime(), fromIme=true)
+12-26 08:39:10.525 10092 10092 I ImeTracker: io.github.dantemorrigan.cotes:2dfafda: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-26 08:39:10.537 10092 10092 I ImeTracker: io.github.dantemorrigan.cotes:c537ab0a: onShown
+12-26 08:39:10.648  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.649  1555  1555 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-26 08:39:10.649   398   502 D audioserver: FGS Logger Transaction failed
+12-26 08:39:10.649   398   502 D audioserver: -129
+12-26 08:39:10.670  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.676  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.681  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.685  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.805  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.810  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.810  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.810  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.810  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.811  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.890  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:10.915  4214  4214 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-26 08:39:10.920  1555  1555 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-26 08:39:10.978  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.044   522  1882 I ImeTracker: io.github.dantemorrigan.cotes:49b06949: onRequestShow at ORIGIN_SERVER_START_INPUT reason ATTACH_NEW_INPUT
+12-26 08:39:11.045  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x2c001(Normal) imeOptions=0x42000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=-1 fieldName=null extras=Bundle[mParcelledData.dataSize=404]}, true)
+12-26 08:39:11.045  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:39:11.045  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:39:11.045  1555  1555 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-26 08:39:11.045  1555  1555 W SessionManager: SessionManager.endSession():96 Child session [INPUT_VIEW_SESSION] is not ended while ending session [{INPUT_VIEW_SESSION=1798274350343, TRAINING_CACHE_SESSION=1798274350372, IME_SESSION=1798274350370, INPUT_SESSION=1798274350340}], ending it now.
+12-26 08:39:11.046  1555  1555 W SessionManager: SessionManager.endSession():96 Child session [IME_SESSION] is not ended while ending session [{INPUT_VIEW_SESSION=1798274350343, TRAINING_CACHE_SESSION=1798274350372, IME_SESSION=1798274350370, INPUT_SESSION=1798274350340}], ending it now.
+12-26 08:39:11.048  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x2c001(Normal) imeOptions=0x42000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}]}, true)
+12-26 08:39:11.049 10092 10092 I ImeTracker: io.github.dantemorrigan.cotes:8a276ecc: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT_BY_INSETS_API
+12-26 08:39:11.049 10092 10092 D InsetsController: show(ime(), fromIme=false)
+12-26 08:39:11.049 10092 10092 I ImeTracker: io.github.dantemorrigan.cotes:8a276ecc: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-26 08:39:11.051  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:39:11.051  1555  1555 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+12-26 08:39:11.060  1555  1612 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:39:11.073 10092 10092 I ImeTracker: io.github.dantemorrigan.cotes:327db28a: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-26 08:39:11.073 10092 10092 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{814202a VFED..... .F....ID 0,0-1080,2400 aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-26 08:39:11.083  1555  1555 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-26 08:39:11.083  1555  1555 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-26 08:39:11.084  1555  1555 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+12-26 08:39:11.084  1555  1555 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+12-26 08:39:11.084  1555  1555 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+12-26 08:39:11.087  1555  1612 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+12-26 08:39:11.094  1555  1555 W SessionManager: SessionManager.endSession():88 Try to end a not begun session [IME_SESSION].
+12-26 08:39:11.094  1555  1555 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x2c001(Normal) imeOptions=0x42000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=-1 fieldName=null extras=Bundle[{android.support.text.emoji.emojiCompat_metadataVersion=9, androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true, android.support.text.emoji.emojiCompat_replaceAll=false}], IncognitoMode = false, DeviceLocked = false
+12-26 08:39:11.094  1555  1555 I Delight5Facilitator: Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+12-26 08:39:11.098  1555  1555 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+12-26 08:39:11.098  1555  1555 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+12-26 08:39:11.099  1555  1555 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+12-26 08:39:11.101  1555  1555 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+12-26 08:39:11.104  1555  5860 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+12-26 08:39:11.104  1555  5860 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+12-26 08:39:11.124  1555  1555 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+12-26 08:39:11.125  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:39:11.125  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+12-26 08:39:11.125  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-26 08:39:11.130  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+12-26 08:39:11.130  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-26 08:39:11.131  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+12-26 08:39:11.131  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+12-26 08:39:11.131  1555  1555 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 354 height for app when screen height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1804
+12-26 08:39:11.135  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:39:11.150  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:39:11.151  1555  1555 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+12-26 08:39:11.151  1555  1555 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 08:39:11.151  1555  1555 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+12-26 08:39:11.151  1555  1555 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 08:39:11.151  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.152  1555  1555 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 126
+12-26 08:39:11.152  1555  1555 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-26 08:39:11.156  1555  1555 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+12-26 08:39:11.162 10092 10092 D InsetsController: show(ime(), fromIme=true)
+12-26 08:39:11.162 10092 10092 I ImeTracker: io.github.dantemorrigan.cotes:49b06949: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-26 08:39:11.165  6402  6402 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:39:11.165  6402  6402 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:39:11.170  6402  6402 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:39:11.172  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.174  1555  1555 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 08:39:11.175  1555  2016 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+12-26 08:39:11.176  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.183  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.185  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.191 10092 10092 D InsetsController: show(ime(), fromIme=true)
+12-26 08:39:11.192 10092 10092 I ImeTracker: io.github.dantemorrigan.cotes:327db28a: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-26 08:39:11.207  6402  6402 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:39:11.207  6402  6402 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:39:11.209  6402  6402 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-26 08:39:11.291 10092 10100 I emorrigan.cotes: Background concurrent copying GC freed 277249(10MB) AllocSpace objects, 11(384KB) LOS objects, 49% free, 12MB/24MB, paused 25us,15us total 278.623ms
+12-26 08:39:11.306  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.310  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.311  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.311  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.311  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.311  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.322 10092 10102 W System  : A resource failed to call release. 
+12-26 08:39:11.323 10092 10102 W System  : A resource failed to call release. 
+12-26 08:39:11.379  1555  1555 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-26 08:39:11.394  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.479  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.652  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.674  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.676  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.685  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.685  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.806  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.811  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.812  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.813  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.814  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.814  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.836 10636 10636 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-26 08:39:11.838  1624  6224 W MediaProvider: isAppCloneUserPair for user 0: false
+12-26 08:39:11.840 10636 10636 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-26 08:39:11.857   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-26 08:39:11.857 10636 10639 I Gralloc4: mapper 4.x is not supported
+12-26 08:39:11.895  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:11.931  6372 10105 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 705 [CONTEXT service_id=218 ]
+12-26 08:39:11.934  6372  8621 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 44 uptime_millis: 44 exec_start_elapsed_seconds: 705 [CONTEXT service_id=218 ]
+12-26 08:39:11.980  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.033   522   904 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-26 08:39:12.037   522   539 I ActivityManager: Broadcast completed: result=0
+12-26 08:39:12.038  1624  2351 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-26 08:39:12.046  1624  2351 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-26 08:39:12.068  6372 10363 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 705 [CONTEXT service_id=218 ]
+12-26 08:39:12.072  6372 10105 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 18 uptime_millis: 18 exec_start_elapsed_seconds: 705 [CONTEXT service_id=218 ]
+12-26 08:39:12.120 10092 10137 D EGL_emulation: app_time_stats: avg=195.06ms min=41.83ms max=820.70ms count=9
+12-26 08:39:12.161  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.173   398   866 D audioserver: FGS Logger Transaction failed
+12-26 08:39:12.173   398   866 D audioserver: -129
+12-26 08:39:12.177  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.178  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.186  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.187  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.307  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.312  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.313  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.314  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.314  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.315  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.343 10092 10092 I ImeTracker: io.github.dantemorrigan.cotes:e1c9fa44: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-26 08:39:12.344 10092 10092 I ImeTracker: io.github.dantemorrigan.cotes:acbb119a: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-26 08:39:12.346  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInputView():2241 
+12-26 08:39:12.349  1555  1555 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-26 08:39:12.351  1555  1555 I InputBundle: InputBundle.consumeEvent():923 Skip consuming an event as keyboard status is 0
+12-26 08:39:12.354  1555  1555 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+12-26 08:39:12.354  1555  1555 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+12-26 08:39:12.355  1555  1555 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+12-26 08:39:12.356  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=0 fieldName=null extras=null}, true)
+12-26 08:39:12.357  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:39:12.357  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:39:12.358  1555  1555 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-26 08:39:12.368  1555  1612 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+12-26 08:39:12.396  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.404   398   502 D audioserver: FGS Logger Transaction failed
+12-26 08:39:12.404   398   502 D audioserver: -129
+12-26 08:39:12.430  1555  1714 D EGL_emulation: app_time_stats: avg=488.77ms min=38.53ms max=1167.12ms count=4
+12-26 08:39:12.445 10092 10092 I ImeTracker: io.github.dantemorrigan.cotes:acbb119a: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-26 08:39:12.447 10092 10092 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@2067779 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@9705189
+12-26 08:39:12.453 10092 10092 I ImeTracker: io.github.dantemorrigan.cotes:1a2f519f: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-26 08:39:12.455   522  1688 I ImeTracker: io.github.dantemorrigan.cotes:1a2f519f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:39:12.457 10092 10092 I ImeTracker: io.github.dantemorrigan.cotes:e1c9fa44: onHidden
+12-26 08:39:12.485  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.663  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.678  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.681  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.687  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.688  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.809  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.813  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.814  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.815  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.816  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.816  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.897  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:12.986  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.112 10647 10647 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-26 08:39:13.114  1624  2053 W MediaProvider: isAppCloneUserPair for user 0: false
+12-26 08:39:13.115 10647 10647 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-26 08:39:13.131   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-26 08:39:13.132 10647 10650 I Gralloc4: mapper 4.x is not supported
+12-26 08:39:13.166  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.178  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.182  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.187  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.189  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.228  6372 10363 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 706 [CONTEXT service_id=218 ]
+12-26 08:39:13.230  6372 10105 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 56 uptime_millis: 56 exec_start_elapsed_seconds: 706 [CONTEXT service_id=218 ]
+12-26 08:39:13.302   522   904 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-26 08:39:13.306   522   539 I ActivityManager: Broadcast completed: result=0
+12-26 08:39:13.307  1624  2351 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-26 08:39:13.310  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.314  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.314  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.316  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.316  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.316  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.328  1624  2351 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-26 08:39:13.351 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@27c66e9 in: PAUSED
+12-26 08:39:13.352 10092 10092 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@27c66e9
+12-26 08:39:13.352  4214  4305 D SplashScreenView: Build android.window.SplashScreenView{a5d0198 V.E...... ......ID 0,0-0,0}
+12-26 08:39:13.352  4214  4305 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-26 08:39:13.352  4214  4305 D SplashScreenView: Branding: view: android.view.View{3a62df1 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-26 08:39:13.376   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:39:13.413  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.487  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.547  6372 10363 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 706 [CONTEXT service_id=218 ]
+12-26 08:39:13.570 10248 10268 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-26 08:39:13.576  6372 10105 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 86 uptime_millis: 86 exec_start_elapsed_seconds: 706 [CONTEXT service_id=218 ]
+12-26 08:39:13.739  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.740  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.740  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.742  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.744  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.784 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@27c66e9 in: STOPPED
+12-26 08:39:13.785 10092 10092 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@27c66e9
+12-26 08:39:13.819  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.821  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.821  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.822  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.822  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.827  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.914  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:13.919  4214  4316 D EGL_emulation: app_time_stats: avg=1526.47ms min=53.96ms max=5579.86ms count=4
+12-26 08:39:13.926 10092 10092 D AutofillManager: onActivityFinishing(): calling cancelLocked()
+12-26 08:39:13.926 10092 10092 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@48e515
+12-26 08:39:13.927 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@27c66e9 in: DESTROYED
+12-26 08:39:13.927 10092 10092 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-26 08:39:14.000  4214  4316 D EGL_emulation: app_time_stats: avg=3029.23ms min=680.93ms max=5377.53ms count=2
+12-26 08:39:14.009   522  2420 W system_server: Long monitor contention with owner android.anim (543) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:58) waiters=1 in void com.android.server.wm.ActivityClientController.activityIdle(android.os.IBinder, android.content.res.Configuration, boolean) for 180ms
+12-26 08:39:14.025  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:39:14.039   522  2420 I ImeTracker: com.android.settings:ee47712: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:39:14.040   522  2420 I ImeTracker: com.android.settings:ee47712: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:39:14.051   522  2420 W InputManager-JNI: Input channel object '1e51fa io.github.dantemorrigan.cotes/io.github.dantemorrigan.cotes.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:39:14.079  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:39:14.081 10092 10116 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@c8e6abe]
+12-26 08:39:14.089  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:39:14.090  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-26 08:39:14.090  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:39:14.092  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:39:14.094 10092 10116 I TestRunner: finished: createNote_autosaves_andShowsInList(io.github.dantemorrigan.cotes.RegressionTest)

@@ -1,0 +1,20 @@
+12-26 08:30:52.852  5107  5170 I TestRunner: started: backup_roundTrip_readsOldFormat(io.github.dantemorrigan.cotes.RegressionTest)
+12-26 08:30:52.887  4214  4316 D EGL_emulation: app_time_stats: avg=1002.01ms min=15.36ms max=1988.66ms count=2
+12-26 08:30:52.925  5107  5170 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@6652370]
+12-26 08:30:52.956   522  2422 I ImeTracker: com.android.settings:b5ea3245: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:30:52.956   522  2422 I ImeTracker: com.android.settings:b5ea3245: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:30:52.958  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:30:52.990  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:30:52.990  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-26 08:30:52.990  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:30:52.991  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:30:52.996  5420  5420 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@94bd241
+12-26 08:30:53.050   522   920 W InputManager-JNI: Input channel object '4ad79c6 io.github.dantemorrigan.cotes.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:30:53.118  4214  4316 D EGL_emulation: app_time_stats: avg=1632.40ms min=637.69ms max=2627.11ms count=2
+12-26 08:30:53.232  4214  4235 I ndroid.systemui: NativeAlloc concurrent copying GC freed 116296(5106KB) AllocSpace objects, 2(40KB) LOS objects, 49% free, 14MB/29MB, paused 52us,39us total 396.859ms
+12-26 08:30:53.257  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:30:53.258  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:30:53.262  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:30:53.267  5107  5170 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@6652370]
+12-26 08:30:53.268  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:30:53.286  5107  5170 I TestRunner: finished: backup_roundTrip_readsOldFormat(io.github.dantemorrigan.cotes.RegressionTest)

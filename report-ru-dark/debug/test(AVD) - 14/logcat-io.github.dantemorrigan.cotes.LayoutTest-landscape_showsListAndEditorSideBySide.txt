@@ -1,0 +1,512 @@
+12-26 08:38:11.677 10092 10116 I TestRunner: started: landscape_showsListAndEditorSideBySide(io.github.dantemorrigan.cotes.LayoutTest)
+12-26 08:38:11.686 10092 10116 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@78d32c]
+12-26 08:38:11.796  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:11.817  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:11.818  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:11.819  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:11.820  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:11.849 10092 10116 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-26 08:38:11.864  4214  4305 D SplashScreenView: Build android.window.SplashScreenView{5af751c V.E...... ......ID 0,0-0,0}
+12-26 08:38:11.864  4214  4305 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-26 08:38:11.864  4214  4305 D SplashScreenView: Branding: view: android.view.View{10b9525 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-26 08:38:11.876   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:38:11.935 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@cf64792 in: PRE_ON_CREATE
+12-26 08:38:11.936 10092 10092 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-26 08:38:11.949 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@cf64792 in: CREATED
+12-26 08:38:11.950 10092 10092 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@cf64792
+12-26 08:38:11.952 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@cf64792 in: STARTED
+12-26 08:38:11.952 10092 10092 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@cf64792
+12-26 08:38:11.954 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@cf64792 in: RESUMED
+12-26 08:38:11.954 10092 10092 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@cf64792
+12-26 08:38:12.016  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.034  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.034  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.034  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.034  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.034  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.058  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.102  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.243 10092 10092 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-26 08:38:12.296  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.323  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.323  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.323  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.323  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.424   522   539 W ziparchive: Unable to open '/data/app/~~GjwunuSglccMgk5JeD8BgQ==/io.github.dantemorrigan.cotes-0HYA8-12VViI0ZNnjiNRvw==/base.dm': No such file or directory
+12-26 08:38:12.431   522   539 I ActivityTaskManager: Displayed io.github.dantemorrigan.cotes/.MainActivity for user 0: +571ms
+12-26 08:38:12.434   522  2416 I ImeTracker: io.github.dantemorrigan.cotes:84cd786: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:38:12.434   522  2416 I ImeTracker: io.github.dantemorrigan.cotes:84cd786: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:38:12.439  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:38:12.439  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:38:12.440  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=0 fieldName=null extras=null}, false)
+12-26 08:38:12.440  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:38:12.440  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:38:12.463   522   535 W InputManager-JNI: Input channel object '145969d Splash Screen io.github.dantemorrigan.cotes (client)' was disposed without first being removed with the input manager!
+12-26 08:38:12.534  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.567  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.567  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.567  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.567  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.569  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.569  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.606  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.681  6372  6434 I NearbySharing: Screen is already unlocked, skipping invalidate [CONTEXT service_id=194 ]
+12-26 08:38:12.684  4214  4214 I NoBackGesture: NavbarController: newConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w866dp h363dp 420dpi nrml long land night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(128, 0 - 2400, 1017) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.5 s.3307 fontWeightAdjustment=0} mTaskbarDelegate initialized=false willApplyConfigToNavbars=false navBarCount=1
+12-26 08:38:12.687   522  2211 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-26 08:38:12.689  4214  4214 I NoBackGesture: Config changed: newConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w866dp h363dp 420dpi nrml long land night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(128, 0 - 2400, 1017) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.5 s.3307 fontWeightAdjustment=0} lastReportedConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.5 s.2547 fontWeightAdjustment=0}
+12-26 08:38:12.691   401   572 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:38:12.691  4214  4214 D CentralSurfaces: Received new disable state: enaihbcrso.qingr (unchanged)
+12-26 08:38:12.714  1555  1555 W GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1557 onConfigurationChanged() : NewConfig = {1.0 310mcc260mnc [en_US] ldltr sw411dp w866dp h363dp 420dpi nrml long land night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(128, 0 - 2400, 1017) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.5 s.3300 fontWeightAdjustment=0}
+12-26 08:38:12.716  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1575 changedMask : 20000480
+12-26 08:38:12.716  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in ebn
+12-26 08:38:12.716  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in ebn
+12-26 08:38:12.716  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in eco
+12-26 08:38:12.716  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in eco
+12-26 08:38:12.716  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in csi
+12-26 08:38:12.716  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in csi
+12-26 08:38:12.716  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in een
+12-26 08:38:12.716  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in een
+12-26 08:38:12.716  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:12.716  1555  1555 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=false
+12-26 08:38:12.716  1555  1555 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 08:38:12.716  1555  1555 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-26 08:38:12.717  1555  1555 I StyledKeyboardTheme: StyledKeyboardTheme.<init>():87 Pref: [], themeName: [silk:], darkMode: [true], cacheKey: [overlay_builtin_dynamic_color_dark_base.binarypb:dynamic-dark-ff1a1b21-ffdae2ff-22b01a4b1c993697abf97adc8188d921]
+12-26 08:38:12.717  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:12.717  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:12.718  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:12.718  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:12.718  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.initializeKeyboardTheme():1343 Apply keyboard theme: theme_border_stylesheet_noshadow_gsans_pillkey_silkpopup_refinedkp_phone_400_overlay_builtin_dynamic_color_dark_base.binarypb:dynamic-dark-ff1a1b21-ffdae2ff-22b01a4b1c993697abf97adc8188d921_land
+12-26 08:38:12.734  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:12.734  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:38:12.734  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-26 08:38:12.734  1555  1555 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 08:38:12.737  1555  1555 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-26 08:38:12.745   522   542 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: true
+12-26 08:38:12.747  1555  9990 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214024 -> 0_resource_name_obfuscated : WaitTime = 31 ms : RunTime = 0 ms
+12-26 08:38:12.748  1555  9990 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214027 -> 0_resource_name_obfuscated : WaitTime = 31 ms : RunTime = 0 ms
+12-26 08:38:12.748  1555  9990 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214033 -> 0_resource_name_obfuscated : WaitTime = 32 ms : RunTime = 0 ms
+12-26 08:38:12.749  1555  9990 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214034 -> 0_resource_name_obfuscated : WaitTime = 32 ms : RunTime = 1 ms
+12-26 08:38:12.752   522   624 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
+12-26 08:38:12.756   522   624 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:12.756   522   624 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:12.756   522   624 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:12.757   522   624 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:12.757   522   624 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:12.757   522   624 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:12.757   522   624 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:12.757   522   624 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:12.757   522   624 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:12.758   522   624 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:12.808  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.833  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.838  1555  1555 W StyleResolver: StyleResolver.resolveValue():233 Invalid variable: color_silk_surface_background
+12-26 08:38:12.839  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: No service published for: ethernet
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at android.os.Looper.loop(Looper.java:294)
+12-26 08:38:12.841  1004  1029 E SystemServiceRegistry: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 08:38:12.843  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.843  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:12.845 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@cf64792 in: PAUSED
+12-26 08:38:12.845 10092 10092 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@cf64792
+12-26 08:38:12.848  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=0 fieldName=null extras=null}, true)
+12-26 08:38:12.849  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:38:12.859  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:38:12.861   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:38:12.862  1555  1555 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-26 08:38:12.863  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:12.868  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in ebn.
+12-26 08:38:12.868  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in eco.
+12-26 08:38:12.874  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in csi.
+12-26 08:38:12.874  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in een.
+12-26 08:38:12.875  1555  1555 I InputMethodEntryManager: InputMethodEntryManager$5.onSuccess():845 Success load entries: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}], resetImplicitlyEnabledEntries=false
+12-26 08:38:12.895  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.lambda$setDecorViewApplyWindowInsetsListener$10():1155 update screenHeightWithoutNaviBar to: 954
+12-26 08:38:12.896  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.lambda$setDecorViewApplyWindowInsetsListener$10():1161 update max height when insets changes
+12-26 08:38:12.898  1555  1740 I SP      : Registering emoticon_content_description.2022081613, url: https://www.gstatic.com/android/keyboard/emoticon_content_desc/202208161305/superpacks_manifest.json, constraints: W:*:*:*, flags: bg, requested: 2022081613, current: 2022081613
+12-26 08:38:12.913  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.lambda$setDecorViewApplyWindowInsetsListener$10():1155 update screenHeightWithoutNaviBar to: 1080
+12-26 08:38:12.913  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.lambda$setDecorViewApplyWindowInsetsListener$10():1161 update max height when insets changes
+12-26 08:38:12.914  1555  1740 I SP      : Syncing emoticon_content_description (2022081613) with slices: [7a635888cb828dfa2fc744b7b9b50f04], metadata: false
+12-26 08:38:12.917  1555  1555 I DictionarySuperpacksManager: DictionarySuperpacksManager$1.onEnabledInputMethodEntriesChanged():61 onEnabledInputMethodEntriesChanged
+12-26 08:38:12.917  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in ebn
+12-26 08:38:12.917  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in ebn
+12-26 08:38:12.917  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in eco
+12-26 08:38:12.918  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in eco
+12-26 08:38:12.918  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in csi
+12-26 08:38:12.918  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in csi
+12-26 08:38:12.918  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in een
+12-26 08:38:12.918  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in een
+12-26 08:38:12.918  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:12.919  1555  9991 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214024 -> 0_resource_name_obfuscated : WaitTime = 2 ms : RunTime = 0 ms
+12-26 08:38:12.920  1555  9991 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214027 -> 0_resource_name_obfuscated : WaitTime = 3 ms : RunTime = 0 ms
+12-26 08:38:12.921  1555  1555 I StyledKeyboardTheme: StyledKeyboardTheme.<init>():87 Pref: [], themeName: [silk:], darkMode: [true], cacheKey: [overlay_builtin_dynamic_color_dark_base.binarypb:dynamic-dark-ff1a1b21-ffdae2ff-22b01a4b1c993697abf97adc8188d921]
+12-26 08:38:12.922  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:12.922  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:12.924  1555  9991 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214033 -> 0_resource_name_obfuscated : WaitTime = 4 ms : RunTime = 2 ms
+12-26 08:38:12.925  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:12.925  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:12.925  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.initializeKeyboardTheme():1343 Apply keyboard theme: theme_border_stylesheet_noshadow_gsans_pillkey_silkpopup_refinedkp_phone_400_overlay_builtin_dynamic_color_dark_base.binarypb:dynamic-dark-ff1a1b21-ffdae2ff-22b01a4b1c993697abf97adc8188d921_land
+12-26 08:38:12.935  4214  4214 I NoBackGesture: Config changed: newConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w866dp h363dp 420dpi nrml long land night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(128, 0 - 2400, 1017) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.5 s.3307 fontWeightAdjustment=0} lastReportedConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w866dp h363dp 420dpi nrml long land night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(128, 0 - 2400, 1017) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.5 s.3307 fontWeightAdjustment=0}
+12-26 08:38:12.939   401   411 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:38:12.939  1555  9991 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214034 -> 0_resource_name_obfuscated : WaitTime = 8 ms : RunTime = 14 ms
+12-26 08:38:12.942  1555  1555 I KeyboardDefManager: KeyboardDefManager$LoadKeyboardDefTask$1.onFailure():188 Task to load keyboard def was canceled.
+12-26 08:38:12.942  1555  1555 I KeyboardDefManager: java.util.concurrent.CancellationException: Task was cancelled.
+12-26 08:38:12.942  1555  1555 I KeyboardDefManager: 	at mrp.s(PG:3)
+12-26 08:38:12.942  1555  1555 I KeyboardDefManager: 	at mrp.get(PG:4)
+12-26 08:38:12.942  1555  1555 I KeyboardDefManager: 	at mgr.Q(PG:1)
+12-26 08:38:12.942  1555  1555 I KeyboardDefManager: 	at mfu.V(PG:2)
+12-26 08:38:12.942  1555  1555 I KeyboardDefManager: 	at mtg.run(PG:4)
+12-26 08:38:12.942  1555  1555 I KeyboardDefManager: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 08:38:12.942  1555  1555 I KeyboardDefManager: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 08:38:12.942  1555  1555 I KeyboardDefManager: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 08:38:12.942  1555  1555 I KeyboardDefManager: 	at android.os.Looper.loop(Looper.java:294)
+12-26 08:38:12.942  1555  1555 I KeyboardDefManager: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-26 08:38:12.942  1555  1555 I KeyboardDefManager: 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 08:38:12.942  1555  1555 I KeyboardDefManager: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-26 08:38:12.942  1555  1555 I KeyboardDefManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-26 08:38:12.944  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in ebn.
+12-26 08:38:12.944  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in eco.
+12-26 08:38:12.944  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in csi.
+12-26 08:38:12.944  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in een.
+12-26 08:38:12.956 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@cf64792 in: STOPPED
+12-26 08:38:12.957 10092 10092 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@cf64792
+12-26 08:38:13.037  1555  1740 I SP      : Registering content_cache.2022112214, url: https://www.gstatic.com/android/keyboard/modelpack/contentcache/202211221443/superpacks_manifest.json, constraints: W:*:*:*, flags: bg, requested: 2022112214, current: 2022112214
+12-26 08:38:13.040  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.058 10092 10092 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@4e24baf
+12-26 08:38:13.063 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@cf64792 in: DESTROYED
+12-26 08:38:13.063 10092 10092 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-26 08:38:13.069  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.069  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.070  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.071  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.071  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.073  1555  1740 I SP      : Sync for emoticon_content_description succeeded in 172 ms: no changes
+12-26 08:38:13.073  1555  1740 I SP      : GC for 'emoticon_content_description' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-26 08:38:13.074  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.074  1555  1740 I SP      : Syncing content_cache (2022112214) with slices: [e9a5a2de48a4f8b9a658b411bcfb375d, 8722425f4121ffdea802b1066df73991, fa1da98da1212aad6fb9a8efaff48148], metadata: true
+12-26 08:38:13.080   522  2211 W InputManager-JNI: Input channel object '558a25e io.github.dantemorrigan.cotes/io.github.dantemorrigan.cotes.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:38:13.113  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.113  1555  2627 I PhenotypeProcessReaper: Memory state is: 200
+12-26 08:38:13.135  1555  1740 I SP      : Sync for content_cache succeeded in 62 ms: no changes
+12-26 08:38:13.136  1555  1740 I SP      : GC for 'content_cache' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-26 08:38:13.152 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@46116ad in: PRE_ON_CREATE
+12-26 08:38:13.153 10092 10092 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was DESTROYED
+12-26 08:38:13.164 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@46116ad in: CREATED
+12-26 08:38:13.164 10092 10092 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@46116ad
+12-26 08:38:13.166 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@46116ad in: STARTED
+12-26 08:38:13.167 10092 10092 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@46116ad
+12-26 08:38:13.168 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@46116ad in: RESUMED
+12-26 08:38:13.169 10092 10092 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@46116ad
+12-26 08:38:13.262 10092 10092 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-26 08:38:13.310  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.334  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.340  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.343  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.344  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.413   522   552 I libprocessgroup: Successfully killed process cgroup uid 10084 pid 2822 in 6ms
+12-26 08:38:13.435   337   337 I Zygote  : Process 2822 exited due to signal 9 (Killed)
+12-26 08:38:13.549  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.554 10092 10308 I OpenGLRenderer: Davey! duration=768ms; Flags=1, FrameTimelineVsyncId=120434, IntendedVsync=646206540549, Vsync=646589873867, InputEventId=0, HandleInputStart=646605741170, AnimationStart=646605744178, PerformTraversalsStart=646605746223, DrawStart=646821949371, FrameDeadline=646223207215, FrameInterval=646605620232, FrameStartTime=16666666, SyncQueued=646876975461, SyncStart=646877167259, IssueDrawCommandsStart=646877250100, SwapBuffers=646893943867, FrameCompleted=646974806486, DequeueBufferDuration=8056, QueueBufferDuration=659618, GpuCompleted=646974806486, SwapBuffersCompleted=646963721417, DisplayPresentTime=0, CommandSubmissionCompleted=646893943867, 
+12-26 08:38:13.571   522  2060 I ImeTracker: io.github.dantemorrigan.cotes:f34bd640: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:38:13.571   522  2060 I ImeTracker: io.github.dantemorrigan.cotes:f34bd640: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:38:13.574  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:38:13.576  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:38:13.576  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=0 fieldName=null extras=null}, false)
+12-26 08:38:13.576  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:38:13.576  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.576  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:38:13.577  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.579  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.593  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.601  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.606  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.616  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.782  4214  4214 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-26 08:38:13.813  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.839  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.843  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.843  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:13.847  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.051  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.063  4214  4214 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-26 08:38:14.077  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.078  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.079  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.094  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.101  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.107  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.117  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.315  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.339  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.344  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.345  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.346  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.551  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.579  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.579  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.579  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.595  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.601  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.608  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.617  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.816  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.840  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.845  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.846  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:14.847  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.014 10319 10319 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-26 08:38:15.016  1624  6085 W MediaProvider: isAppCloneUserPair for user 0: false
+12-26 08:38:15.018 10319 10319 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-26 08:38:15.039   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-26 08:38:15.039 10319 10322 I Gralloc4: mapper 4.x is not supported
+12-26 08:38:15.052  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.079  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.080  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.081  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.092  6372 10104 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 648 [CONTEXT service_id=218 ]
+12-26 08:38:15.095  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.095  6372  8621 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 24 uptime_millis: 24 exec_start_elapsed_seconds: 648 [CONTEXT service_id=218 ]
+12-26 08:38:15.102  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.108  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.117  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.207   522  2211 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-26 08:38:15.211   522   539 I ActivityManager: Broadcast completed: result=0
+12-26 08:38:15.212  1624  2351 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-26 08:38:15.217  1624  2351 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-26 08:38:15.229  6372  6434 I NearbySharing: Screen is already unlocked, skipping invalidate [CONTEXT service_id=194 ]
+12-26 08:38:15.237  4214  4214 I NoBackGesture: NavbarController: newConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.5 s.3343 fontWeightAdjustment=0} mTaskbarDelegate initialized=false willApplyConfigToNavbars=false navBarCount=1
+12-26 08:38:15.240  4214  4214 I NoBackGesture: Config changed: newConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.5 s.3343 fontWeightAdjustment=0} lastReportedConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w866dp h363dp 420dpi nrml long land night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(128, 0 - 2400, 1017) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.5 s.3307 fontWeightAdjustment=0}
+12-26 08:38:15.241  4214  4214 D CentralSurfaces: Received new disable state: enaihbcrso.qingr (unchanged)
+12-26 08:38:15.242   401   633 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:38:15.267   522  2060 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-26 08:38:15.292  6372  8621 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 648 [CONTEXT service_id=218 ]
+12-26 08:38:15.296  1555  1555 W GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1557 onConfigurationChanged() : NewConfig = {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.5 s.3336 fontWeightAdjustment=0}
+12-26 08:38:15.296  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1575 changedMask : 20000480
+12-26 08:38:15.296  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in ebn
+12-26 08:38:15.296  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in ebn
+12-26 08:38:15.296  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in eco
+12-26 08:38:15.297  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in eco
+12-26 08:38:15.297  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in csi
+12-26 08:38:15.297  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in csi
+12-26 08:38:15.297  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in een
+12-26 08:38:15.297  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in een
+12-26 08:38:15.297  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:15.297  1555  1555 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+12-26 08:38:15.297  1555  1555 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 08:38:15.297  1555  1555 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=landscape_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-26 08:38:15.298  1555  1555 I StyledKeyboardTheme: StyledKeyboardTheme.<init>():87 Pref: [], themeName: [silk:], darkMode: [true], cacheKey: [overlay_builtin_dynamic_color_dark_base.binarypb:dynamic-dark-ff1a1b21-ffdae2ff-22b01a4b1c993697abf97adc8188d921]
+12-26 08:38:15.298  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:15.298  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:15.298  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:15.306  1555  9990 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214024 -> 0_resource_name_obfuscated : WaitTime = 9 ms : RunTime = 1 ms
+12-26 08:38:15.307  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:15.312  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:15.313  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.initializeKeyboardTheme():1343 Apply keyboard theme: theme_border_bottom4dp_stylesheet_noshadow_gsans_pillkey_silkpopup_refinedkp_phone_400_overlay_builtin_dynamic_color_dark_base.binarypb:dynamic-dark-ff1a1b21-ffdae2ff-22b01a4b1c993697abf97adc8188d921_port
+12-26 08:38:15.317  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:15.318  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.startLoadingInputMethodEntrySettings():739 Start loading input method entry settings: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}]
+12-26 08:38:15.318  1555  9991 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214027 -> 0_resource_name_obfuscated : WaitTime = 21 ms : RunTime = 1 ms
+12-26 08:38:15.319  1555  9991 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214033 -> 0_resource_name_obfuscated : WaitTime = 22 ms : RunTime = 0 ms
+12-26 08:38:15.319  1555  9991 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214034 -> 0_resource_name_obfuscated : WaitTime = 23 ms : RunTime = 0 ms
+12-26 08:38:15.320  1555  1555 I InputMethodEntryManager: InputMethodEntryManager.updateInputMethodEntrySettingsLoadingTask():826 update loading task with resetImplicitlyEnabledEntries is false
+12-26 08:38:15.320  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.321  1555  1555 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-26 08:38:15.322  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:15.323  1555  1555 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-26 08:38:15.330   522   540 W system_server: Long monitor contention with owner binder:522_13 (2060) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=1 in void com.android.server.wm.RootWindowContainer.onDisplayChanged(int) for 102ms
+12-26 08:38:15.330  1555  1555 W StyleResolver: StyleResolver.resolveValue():233 Invalid variable: color_silk_surface_background
+12-26 08:38:15.330   522   542 W system_server: Long monitor contention with owner binder:522_13 (2060) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=2 in void com.android.server.wm.WindowManagerService$LocalService.requestTraversalFromDisplayManager() for 103ms
+12-26 08:38:15.331   522   542 I InputManager-JNI: Viewport [0] to add: local:4619827259835644672, isActive: true
+12-26 08:38:15.332  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=0 fieldName=null extras=null}, true)
+12-26 08:38:15.332  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:38:15.334   522   624 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
+12-26 08:38:15.334   522   624 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:15.334   522   624 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:15.334   522   624 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:15.334   522   624 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:15.334   522   624 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:15.334   522   624 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:15.334   522   624 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:15.334   522   624 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:15.334   522   624 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:15.334   522   624 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-26 08:38:15.341  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.345  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:38:15.345  1555  1555 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-26 08:38:15.346   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:38:15.355  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.358  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in ebn.
+12-26 08:38:15.359  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in eco.
+12-26 08:38:15.360  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in csi.
+12-26 08:38:15.360  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in een.
+12-26 08:38:15.361  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:15.362  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.364  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.lambda$setDecorViewApplyWindowInsetsListener$10():1155 update screenHeightWithoutNaviBar to: 2400
+12-26 08:38:15.366  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.367  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.lambda$setDecorViewApplyWindowInsetsListener$10():1161 update max height when insets changes
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: No service published for: ethernet
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:166)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$139.createService(SystemServiceRegistry.java:1872)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:1971)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1645)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2212)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:934)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1582)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2550)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2524)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:546)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1184)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at android.os.Looper.loop(Looper.java:294)
+12-26 08:38:15.371  1004  1029 E SystemServiceRegistry: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 08:38:15.371  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.lambda$setDecorViewApplyWindowInsetsListener$10():1155 update screenHeightWithoutNaviBar to: 2274
+12-26 08:38:15.372  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.lambda$setDecorViewApplyWindowInsetsListener$10():1161 update max height when insets changes
+12-26 08:38:15.372  1555  1555 I InputMethodEntryManager: InputMethodEntryManager$5.onSuccess():845 Success load entries: [LanguageTagVariantTuple{languageTag=en-US, variant=qwerty}], resetImplicitlyEnabledEntries=false
+12-26 08:38:15.373  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in ebn
+12-26 08:38:15.373  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in ebn
+12-26 08:38:15.373  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in eco
+12-26 08:38:15.373  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in eco
+12-26 08:38:15.373  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in csi
+12-26 08:38:15.375  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in csi
+12-26 08:38:15.375  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.maybeDestroyExistingKeyboardGroupManager():512 Destroy existing keyboard group manager in een
+12-26 08:38:15.376  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension.createKeyboardGroupManagerListenableFuture():124 Create keyboard group manager listenable future in een
+12-26 08:38:15.377  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:15.378  1555  1555 I StyledKeyboardTheme: StyledKeyboardTheme.<init>():87 Pref: [], themeName: [silk:], darkMode: [true], cacheKey: [overlay_builtin_dynamic_color_dark_base.binarypb:dynamic-dark-ff1a1b21-ffdae2ff-22b01a4b1c993697abf97adc8188d921]
+12-26 08:38:15.380  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:15.380  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:15.381  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:15.382  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:15.382  1555  1555 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:411
+12-26 08:38:15.383  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.initializeKeyboardTheme():1343 Apply keyboard theme: theme_border_bottom4dp_stylesheet_noshadow_gsans_pillkey_silkpopup_refinedkp_phone_400_overlay_builtin_dynamic_color_dark_base.binarypb:dynamic-dark-ff1a1b21-ffdae2ff-22b01a4b1c993697abf97adc8188d921_port
+12-26 08:38:15.386  1555  1555 I DictionarySuperpacksManager: DictionarySuperpacksManager$1.onEnabledInputMethodEntriesChanged():61 onEnabledInputMethodEntriesChanged
+12-26 08:38:15.386  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in ebn.
+12-26 08:38:15.386  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in eco.
+12-26 08:38:15.386  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in csi.
+12-26 08:38:15.386  1555  1555 I AbstractOpenableExtension: AbstractOpenableExtension$3.onSuccess():525 KeyboardGroupManager destroyed in een.
+12-26 08:38:15.387  1555  9990 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214024 -> 0_resource_name_obfuscated : WaitTime = 13 ms : RunTime = 0 ms
+12-26 08:38:15.387  1555  9990 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214027 -> 0_resource_name_obfuscated : WaitTime = 13 ms : RunTime = 0 ms
+12-26 08:38:15.387  1555  9990 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214033 -> 0_resource_name_obfuscated : WaitTime = 11 ms : RunTime = 0 ms
+12-26 08:38:15.387  1555  9990 I KeyboardGroupDefParser: KeyboardGroupDefParser.parseKeyboardGroupDef():88 parseKeyboardGroupDef() 2132214034 -> 0_resource_name_obfuscated : WaitTime = 11 ms : RunTime = 0 ms
+12-26 08:38:15.395  1555  1740 I SP      : Registering emoticon_content_description.2022081613, url: https://www.gstatic.com/android/keyboard/emoticon_content_desc/202208161305/superpacks_manifest.json, constraints: W:*:*:*, flags: bg, requested: 2022081613, current: 2022081613
+12-26 08:38:15.395  1555  1740 I SP      : Registering content_cache.2022112214, url: https://www.gstatic.com/android/keyboard/modelpack/contentcache/202211221443/superpacks_manifest.json, constraints: W:*:*:*, flags: bg, requested: 2022112214, current: 2022112214
+12-26 08:38:15.400  1555  1740 I SP      : Syncing emoticon_content_description (2022081613) with slices: [7a635888cb828dfa2fc744b7b9b50f04], metadata: false
+12-26 08:38:15.418 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@46116ad in: PAUSED
+12-26 08:38:15.419 10092 10092 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@46116ad
+12-26 08:38:15.390  6372 10323 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 109 uptime_millis: 109 exec_start_elapsed_seconds: 648 [CONTEXT service_id=218 ]
+12-26 08:38:15.427  4214  4214 I NoBackGesture: Config changed: newConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.5 s.3343 fontWeightAdjustment=0} lastReportedConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.5 s.3343 fontWeightAdjustment=0}
+12-26 08:38:15.429   401   635 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:38:15.473 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@46116ad in: STOPPED
+12-26 08:38:15.474 10092 10092 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@46116ad
+12-26 08:38:15.488  1555  1564 I putmethod.latin: Background young concurrent copying GC freed 197655(9424KB) AllocSpace objects, 7(952KB) LOS objects, 38% free, 13MB/22MB, paused 36us,20us total 155.574ms
+12-26 08:38:15.493  1555  1740 I SP      : Syncing content_cache (2022112214) with slices: [e9a5a2de48a4f8b9a658b411bcfb375d, 8722425f4121ffdea802b1066df73991, fa1da98da1212aad6fb9a8efaff48148], metadata: true
+12-26 08:38:15.557  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.583  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.584  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.584  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.599  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.605  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.609  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.616  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.621 10092 10092 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@3f2f6de
+12-26 08:38:15.621 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@46116ad in: DESTROYED
+12-26 08:38:15.622 10092 10092 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-26 08:38:15.628   522  2060 W InputManager-JNI: Input channel object '40cf2df io.github.dantemorrigan.cotes/io.github.dantemorrigan.cotes.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:38:15.652 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@3274b0 in: PRE_ON_CREATE
+12-26 08:38:15.652 10092 10092 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was DESTROYED
+12-26 08:38:15.687  1555  1740 I SP      : Sync for emoticon_content_description succeeded in 291 ms: no changes
+12-26 08:38:15.688  1555  1740 I SP      : Sync for content_cache succeeded in 292 ms: no changes
+12-26 08:38:15.689 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@3274b0 in: CREATED
+12-26 08:38:15.689  1555  1740 I SP      : GC for 'emoticon_content_description' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-26 08:38:15.689 10092 10092 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@3274b0
+12-26 08:38:15.690  1555  1740 I SP      : GC for 'content_cache' (10) with ttl of 0 ms took 0 ms (0/0/0)
+12-26 08:38:15.692 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@3274b0 in: STARTED
+12-26 08:38:15.692 10092 10092 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@3274b0
+12-26 08:38:15.695 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@3274b0 in: RESUMED
+12-26 08:38:15.695 10092 10092 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@3274b0
+12-26 08:38:15.773 10092 10092 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-26 08:38:15.821  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.841  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.856  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.865  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.866  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:15.914  4214  4305 D SplashScreenView: Build android.window.SplashScreenView{8145d40 V.E...... ......ID 0,0-0,0}
+12-26 08:38:15.914  4214  4305 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-26 08:38:15.914  4214  4305 D SplashScreenView: Branding: view: android.view.View{4956479 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-26 08:38:15.931 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@3274b0 in: PAUSED
+12-26 08:38:15.931 10092 10092 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@3274b0
+12-26 08:38:16.067  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.086  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.087  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.088  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.101  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.108  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.110  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.118  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.205 10248 10268 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-26 08:38:16.323  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.342  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.357  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.366  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.367  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.451   522   539 W ziparchive: Unable to open '/data/app/~~zFx2gfrufTdECZuv-cADjQ==/io.github.dantemorrigan.cotes.test-3OOVlM1EvPZH-rQB67J_dQ==/base.dm': No such file or directory
+12-26 08:38:16.452   522   539 I ActivityTaskManager: Displayed io.github.dantemorrigan.cotes.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +566ms
+12-26 08:38:16.478 10092 10092 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@2a9e376
+12-26 08:38:16.480   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:38:16.523 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@3274b0 in: STOPPED
+12-26 08:38:16.530 10092 10092 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@3274b0
+12-26 08:38:16.574  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.587  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.588  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.591  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.601  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.608  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.622  4214  4316 D EGL_emulation: app_time_stats: avg=274.27ms min=7.21ms max=680.68ms count=4
+12-26 08:38:16.623  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.648  4214  4302 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@3edaa17
+12-26 08:38:16.649   522  2332 W InputManager-JNI: Input channel object '7188a20 Splash Screen io.github.dantemorrigan.cotes.test (client)' was disposed without first being removed with the input manager!
+12-26 08:38:16.660  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.674   522  2332 I ImeTracker: com.android.settings:d0e90bb1: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:38:16.675   522  2332 I ImeTracker: com.android.settings:d0e90bb1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:38:16.719 10092 10092 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@7bed155
+12-26 08:38:16.724 10092 10092 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@3274b0 in: DESTROYED
+12-26 08:38:16.739  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:38:16.760  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:38:16.760  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-26 08:38:16.760  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:38:16.766  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:38:16.768 10092 10092 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-26 08:38:16.830  4214  4316 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-26 08:38:16.843  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.850  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.871  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.892  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.893  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:38:16.902   522  2422 W InputManager-JNI: Input channel object '7692631 io.github.dantemorrigan.cotes/io.github.dantemorrigan.cotes.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:38:16.903 10248 10248 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@35d1e6c
+12-26 08:38:16.973   522  2416 W InputManager-JNI: Input channel object '24c5149 io.github.dantemorrigan.cotes.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:38:17.007  4214  4316 D EGL_emulation: app_time_stats: avg=390.73ms min=17.20ms max=723.91ms count=4
+12-26 08:38:17.013 10092 10116 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@78d32c]
+12-26 08:38:17.016 10092 10116 I TestRunner: finished: landscape_showsListAndEditorSideBySide(io.github.dantemorrigan.cotes.LayoutTest)

@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="34" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-26T08:34:50" hostname="localhost">
+  <testsuite name="io.github.dantemorrigan.cotes.ImportTest" tests="2" failures="0" errors="0" skipped="0" time="0.001" timestamp="2026-12-26T08:34:50" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="evernote_enex" classname="io.github.dantemorrigan.cotes.ImportTest" time="0.001" />
+    <testcase name="repeatedImport_addsNothing" classname="io.github.dantemorrigan.cotes.ImportTest" time="0.000" />
+  </testsuite>
+  <testsuite name="io.github.dantemorrigan.cotes.LayoutTest" tests="3" failures="0" errors="0" skipped="0" time="22.169" timestamp="2026-12-26T08:34:50" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="hugeFontScale_keepsMainControlsReachable" classname="io.github.dantemorrigan.cotes.LayoutTest" time="7.471" />
+    <testcase name="longNote_opensAndScrolls" classname="io.github.dantemorrigan.cotes.LayoutTest" time="9.390" />
+    <testcase name="landscape_showsListAndEditorSideBySide" classname="io.github.dantemorrigan.cotes.LayoutTest" time="5.308" />
+  </testsuite>
+  <testsuite name="io.github.dantemorrigan.cotes.MarkdownUiTest" tests="3" failures="0" errors="0" skipped="0" time="15.975" timestamp="2026-12-26T08:34:50" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="enter_continuesList_andCheckboxToggles" classname="io.github.dantemorrigan.cotes.MarkdownUiTest" time="5.477" />
+    <testcase name="formatBar_boldsSelection_andMakesList" classname="io.github.dantemorrigan.cotes.MarkdownUiTest" time="5.108" />
+    <testcase name="richNote_looksRight_andStaysUnchanged" classname="io.github.dantemorrigan.cotes.MarkdownUiTest" time="5.390" />
+  </testsuite>
+  <testsuite name="io.github.dantemorrigan.cotes.OnboardingTest" tests="3" failures="0" errors="0" skipped="0" time="16.329" timestamp="2026-12-26T08:34:50" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="skip_endsOnboarding" classname="io.github.dantemorrigan.cotes.OnboardingTest" time="3.037" />
+    <testcase name="existingNotes_noTips" classname="io.github.dantemorrigan.cotes.OnboardingTest" time="3.230" />
+    <testcase name="threeSteps_fromFirstNoteToSwipe" classname="io.github.dantemorrigan.cotes.OnboardingTest" time="10.062" />
+  </testsuite>
+  <testsuite name="io.github.dantemorrigan.cotes.RegressionTest" tests="13" failures="0" errors="0" skipped="0" time="61.535" timestamp="2026-12-26T08:34:50" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="search_filters_andOpensTheRightNote" classname="io.github.dantemorrigan.cotes.RegressionTest" time="5.730" />
+    <testcase name="language_switchesInSettings_andSticks" classname="io.github.dantemorrigan.cotes.RegressionTest" time="3.988" />
+    <testcase name="dragPin_changesOrder_withoutEditingOrUnpinning" classname="io.github.dantemorrigan.cotes.RegressionTest" time="3.824" />
+    <testcase name="editorButtons_pinAndDelete" classname="io.github.dantemorrigan.cotes.RegressionTest" time="4.743" />
+    <testcase name="blankNote_isDiscarded" classname="io.github.dantemorrigan.cotes.RegressionTest" time="2.968" />
+    <testcase name="backup_roundTrip_readsOldFormat" classname="io.github.dantemorrigan.cotes.RegressionTest" time="0.151" />
+    <testcase name="createNote_autosaves_andShowsInList" classname="io.github.dantemorrigan.cotes.RegressionTest" time="5.814" />
+    <testcase name="swipeRight_pins_swipeLeft_deletes_withUndo" classname="io.github.dantemorrigan.cotes.RegressionTest" time="8.790" />
+    <testcase name="settings_themeAccentAndTextApply_andPersist" classname="io.github.dantemorrigan.cotes.RegressionTest" time="10.069" />
+    <testcase name="fab_collapsesWhileScrollingDown_andExpandsAtRest" classname="io.github.dantemorrigan.cotes.RegressionTest" time="4.929" />
+    <testcase name="selection_deletesSeveral_withUndo" classname="io.github.dantemorrigan.cotes.RegressionTest" time="6.168" />
+    <testcase name="shortSwipe_doesNothing" classname="io.github.dantemorrigan.cotes.RegressionTest" time="2.567" />
+    <testcase name="appShortcut_opensNewNote" classname="io.github.dantemorrigan.cotes.RegressionTest" time="1.794" />
+  </testsuite>
+  <testsuite name="io.github.dantemorrigan.cotes.SoundsTest" tests="1" failures="0" errors="0" skipped="0" time="4.248" timestamp="2026-12-26T08:34:50" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="soundsSwitch_turnsOffAndPersists" classname="io.github.dantemorrigan.cotes.SoundsTest" time="4.248" />
+  </testsuite>
+  <testsuite name="io.github.dantemorrigan.cotes.StorageTest" tests="4" failures="0" errors="0" skipped="0" time="1.139" timestamp="2026-12-26T08:34:50" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="missingOrEmptyFile_isJustEmpty" classname="io.github.dantemorrigan.cotes.StorageTest" time="0.000" />
+    <testcase name="damagedFile_isSetAside_notOverwritten" classname="io.github.dantemorrigan.cotes.StorageTest" time="0.174" />
+    <testcase name="longNote_savesQuickly" classname="io.github.dantemorrigan.cotes.StorageTest" time="0.955" />
+    <testcase name="writeAndReadBack" classname="io.github.dantemorrigan.cotes.StorageTest" time="0.010" />
+  </testsuite>
+  <testsuite name="io.github.dantemorrigan.cotes.StoreScreenshotsTest" tests="1" failures="0" errors="0" skipped="0" time="6.675" timestamp="2026-12-26T08:34:50" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="storeScreenshots" classname="io.github.dantemorrigan.cotes.StoreScreenshotsTest" time="6.675" />
+  </testsuite>
+  <testsuite name="io.github.dantemorrigan.cotes.SyncUiTest" tests="1" failures="0" errors="0" skipped="0" time="5.031" timestamp="2026-12-26T08:34:50" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="openNote_showsRemoteChange_andKeepsItOnNextEdit" classname="io.github.dantemorrigan.cotes.SyncUiTest" time="5.031" />
+  </testsuite>
+  <testsuite name="io.github.dantemorrigan.cotes.WelcomeTest" tests="3" failures="0" errors="0" skipped="0" time="7.502" timestamp="2026-12-26T08:34:50" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="localProfile_inSettings" classname="io.github.dantemorrigan.cotes.WelcomeTest" time="3.037" />
+    <testcase name="firstLaunch_choosesLocal_thenOnboarding" classname="io.github.dantemorrigan.cotes.WelcomeTest" time="2.893" />
+    <testcase name="existingNotes_skipWelcome" classname="io.github.dantemorrigan.cotes.WelcomeTest" time="1.572" />
+  </testsuite>
+</testsuites>

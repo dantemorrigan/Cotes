@@ -1,0 +1,111 @@
+12-26 08:32:01.267  5107  5170 I TestRunner: started: firstLaunch_choosesLocal_thenOnboarding(io.github.dantemorrigan.cotes.WelcomeTest)
+12-26 08:32:01.272  5107  5170 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@dd3d087]
+12-26 08:32:01.348  5107  5170 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-26 08:32:01.362  4214  4305 D SplashScreenView: Build android.window.SplashScreenView{1b524d5 V.E...... ......ID 0,0-0,0}
+12-26 08:32:01.362  4214  4305 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-26 08:32:01.362  4214  4305 D SplashScreenView: Branding: view: android.view.View{d17c4ea G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-26 08:32:01.403   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:32:01.609  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@f5e6e4d in: PRE_ON_CREATE
+12-26 08:32:01.616  5107  5107 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-26 08:32:01.620  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:01.631  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:01.637  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:01.637  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:01.640  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@f5e6e4d in: CREATED
+12-26 08:32:01.640  5107  5107 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@f5e6e4d
+12-26 08:32:01.642  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@f5e6e4d in: STARTED
+12-26 08:32:01.643  5107  5107 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@f5e6e4d
+12-26 08:32:01.644  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@f5e6e4d in: RESUMED
+12-26 08:32:01.645  5107  5107 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@f5e6e4d
+12-26 08:32:01.875   522   531 I system_server: NativeAlloc concurrent copying GC freed 221076(7566KB) AllocSpace objects, 7(140KB) LOS objects, 47% free, 26MB/50MB, paused 10.246ms,74us total 627.049ms
+12-26 08:32:02.123  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:02.131  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:02.139  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:02.140  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:02.159   522   539 W ziparchive: Unable to open '/data/app/~~M1SvU6txcjx5h7MWYX4L_g==/io.github.dantemorrigan.cotes-rtlmn9L3mQwMnkDIZcQI0A==/base.dm': No such file or directory
+12-26 08:32:02.161   522   539 I ActivityTaskManager: Displayed io.github.dantemorrigan.cotes/.MainActivity for user 0: +807ms
+12-26 08:32:02.188   522  1691 I ImeTracker: io.github.dantemorrigan.cotes:5b0d637b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:32:02.188   522  1691 I ImeTracker: io.github.dantemorrigan.cotes:5b0d637b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:32:02.190  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:32:02.199  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:32:02.199  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=0 fieldName=null extras=null}, false)
+12-26 08:32:02.200  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:32:02.200  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:32:02.205   522   892 W InputManager-JNI: Input channel object 'e26fa1e Splash Screen io.github.dantemorrigan.cotes (client)' was disposed without first being removed with the input manager!
+12-26 08:32:02.220  4214  4316 D EGL_emulation: app_time_stats: avg=388.43ms min=78.45ms max=737.54ms count=3
+12-26 08:32:02.413   342  4616 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 4955840
+12-26 08:32:02.625  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:02.631  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:02.640  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:02.640  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:02.758  7463  7463 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-26 08:32:02.761  1624  6224 W MediaProvider: isAppCloneUserPair for user 0: false
+12-26 08:32:02.765  7463  7463 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-26 08:32:02.777   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-26 08:32:02.778  7463  7466 I Gralloc4: mapper 4.x is not supported
+12-26 08:32:02.833  6372  6623 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 276 [CONTEXT service_id=218 ]
+12-26 08:32:02.835  6372  7298 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 40 uptime_millis: 40 exec_start_elapsed_seconds: 276 [CONTEXT service_id=218 ]
+12-26 08:32:02.950   522   892 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-26 08:32:02.953   522   539 I ActivityManager: Broadcast completed: result=0
+12-26 08:32:02.954  1624  2351 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-26 08:32:02.961  1624  2351 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-26 08:32:02.983   398  3492 D audioserver: FGS Logger Transaction failed
+12-26 08:32:02.983   398  3492 D audioserver: -129
+12-26 08:32:02.990  6372  6623 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 276 [CONTEXT service_id=218 ]
+12-26 08:32:02.992  6372  7075 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 11 uptime_millis: 11 exec_start_elapsed_seconds: 276 [CONTEXT service_id=218 ]
+12-26 08:32:03.039   398   502 D AudioFlinger: mixer(0x73d2567d3930) throttle end: throttle time(33)
+12-26 08:32:03.053  5107  5107 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-26 08:32:03.126  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:03.132  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:03.141  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:03.142  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:03.144   398   502 D audioserver: FGS Logger Transaction failed
+12-26 08:32:03.144   398   502 D audioserver: -129
+12-26 08:32:03.221  4214  4214 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-26 08:32:03.627  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:03.633  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:03.643  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:03.645  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:03.683  4214  4305 D SplashScreenView: Build android.window.SplashScreenView{58d7897 V.E...... ......ID 0,0-0,0}
+12-26 08:32:03.683  4214  4305 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-26 08:32:03.683  4214  4305 D SplashScreenView: Branding: view: android.view.View{3c48a84 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-26 08:32:03.689  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@f5e6e4d in: PAUSED
+12-26 08:32:03.689  5107  5107 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@f5e6e4d
+12-26 08:32:03.712   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:32:03.905  5420  5440 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-26 08:32:04.089  4214  4214 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-26 08:32:04.093  2925  2925 W JobService: onNetworkChanged() not implemented in com.android.voicemail.impl.scheduling.TaskSchedulerJobService. Must override in a subclass.
+12-26 08:32:04.139   522   539 W ziparchive: Unable to open '/data/app/~~fSYN32w8LtxEmCLT5hFF2g==/io.github.dantemorrigan.cotes.test-CvG-ttfhuNfVG-LGvlVv9A==/base.dm': No such file or directory
+12-26 08:32:04.140   522   539 I ActivityTaskManager: Displayed io.github.dantemorrigan.cotes.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +462ms
+12-26 08:32:04.152  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:04.158  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:04.159  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:04.159  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:04.185  4214  4302 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@cccb2ee
+12-26 08:32:04.191  4214  4235 I ndroid.systemui: NativeAlloc concurrent copying GC freed 140560(5902KB) AllocSpace objects, 3(60KB) LOS objects, 49% free, 15MB/30MB, paused 62us,41us total 369.626ms
+12-26 08:32:04.192   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:32:04.342   522   826 W system_server: Long monitor contention with owner android.anim (543) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:58) waiters=1 in void com.android.server.wm.WindowManagerService$LocalService.setAccessibilityIdToSurfaceMetadata(android.os.IBinder, int) for 151ms
+12-26 08:32:04.417  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@f5e6e4d in: STOPPED
+12-26 08:32:04.417  5107  5107 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@f5e6e4d
+12-26 08:32:04.431   522  2422 W InputManager-JNI: Input channel object 'e172d89 Splash Screen io.github.dantemorrigan.cotes.test (client)' was disposed without first being removed with the input manager!
+12-26 08:32:04.454  5107  5107 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@205ffe
+12-26 08:32:04.455  5107  5107 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@f5e6e4d in: DESTROYED
+12-26 08:32:04.455  5107  5107 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-26 08:32:04.466  4214  4316 D EGL_emulation: app_time_stats: avg=743.06ms min=16.92ms max=2179.46ms count=3
+12-26 08:32:04.472   522  1398 I ImeTracker: com.android.settings:7f9def77: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:32:04.473   522  1398 I ImeTracker: com.android.settings:7f9def77: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:32:04.475  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:32:04.483  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:32:04.483  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-26 08:32:04.483  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:32:04.484  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:32:04.568  5420  5420 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@63b3f79
+12-26 08:32:04.608   522   920 W InputManager-JNI: Input channel object 'ff623a7 io.github.dantemorrigan.cotes.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:32:04.654  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:04.662  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:04.671  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:04.671  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:04.671   522   920 W InputManager-JNI: Input channel object 'd55564 io.github.dantemorrigan.cotes/io.github.dantemorrigan.cotes.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:32:04.679  5107  5107 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@io.github.dantemorrigan.cotes>
+12-26 08:32:04.722  5107  5170 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@dd3d087]
+12-26 08:32:04.732  5107  5170 I TestRunner: finished: firstLaunch_choosesLocal_thenOnboarding(io.github.dantemorrigan.cotes.WelcomeTest)

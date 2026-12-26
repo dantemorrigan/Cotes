@@ -1,0 +1,424 @@
+12-26 08:32:35.762  7753  7777 I TestRunner: started: longNote_opensAndScrolls(io.github.dantemorrigan.cotes.LayoutTest)
+12-26 08:32:35.775  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:35.778  7753  7777 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@95b7a24]
+12-26 08:32:35.902   522  2418 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10195 pid=0
+12-26 08:32:35.906  1057  1057 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@158bd5f
+12-26 08:32:35.929   522  2418 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10195 => denied (27633 us)
+12-26 08:32:35.934   522  2418 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10195 pid=0
+12-26 08:32:35.934   522  2418 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10195 => denied (533 us)
+12-26 08:32:35.934   522  2418 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10195 pid=0
+12-26 08:32:35.935   522  2418 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10195 => denied (170 us)
+12-26 08:32:35.935   522  2422 W InputManager-JNI: Input channel object 'd9989f0 com.android.settings/com.android.settings.FallbackHome (client)' was disposed without first being removed with the input manager!
+12-26 08:32:35.949  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:36.068   476   836 D BufferPoolAccessor2.0: evictor expired: 12, evicted: 0
+12-26 08:32:36.069  7753  7829 D BufferPoolAccessor2.0: bufferpool2 0x7e67664edc38 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 3/6 (fetch/transfer)
+12-26 08:32:36.069  7753  7829 D BufferPoolAccessor2.0: bufferpool2 0x7e67664e4838 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 3/6 (fetch/transfer)
+12-26 08:32:36.070  7753  7829 D BufferPoolAccessor2.0: bufferpool2 0x7e67664ede88 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 1/2 (fetch/transfer)
+12-26 08:32:36.070  7753  7829 D BufferPoolAccessor2.0: bufferpool2 0x7e67664efa48 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 1/2 (fetch/transfer)
+12-26 08:32:36.070  7753  7829 D BufferPoolAccessor2.0: bufferpool2 0x7e67664eb048 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 1/2 (fetch/transfer)
+12-26 08:32:36.070  7753  7829 D BufferPoolAccessor2.0: bufferpool2 0x7e67664ece58 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 1/2 (fetch/transfer)
+12-26 08:32:36.070  7753  7829 D BufferPoolAccessor2.0: bufferpool2 0x7e67664e88f8 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 1/2 (fetch/transfer)
+12-26 08:32:36.070  7753  7829 D BufferPoolAccessor2.0: bufferpool2 0x7e67664e5868 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 1/2 (fetch/transfer)
+12-26 08:32:36.071  7753  7829 D BufferPoolAccessor2.0: bufferpool2 0x7e67664e9488 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 1/2 (fetch/transfer)
+12-26 08:32:36.071  7753  7829 D BufferPoolAccessor2.0: bufferpool2 0x7e67664e3a58 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 1/2 (fetch/transfer)
+12-26 08:32:36.071  7753  7829 D BufferPoolAccessor2.0: bufferpool2 0x7e67664e3ef8 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 2/4 (fetch/transfer)
+12-26 08:32:36.071  7753  7829 D BufferPoolAccessor2.0: bufferpool2 0x7e67664e2588 : 0(0 size) total buffers - 0(0 size) used buffers - 0/5 (recycle/alloc) - 3/6 (fetch/transfer)
+12-26 08:32:36.071  7753  7829 D BufferPoolAccessor2.0: evictor expired: 12, evicted: 12
+12-26 08:32:36.134  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:36.144  4214  4316 D EGL_emulation: app_time_stats: avg=245.69ms min=5.31ms max=675.40ms count=6
+12-26 08:32:36.165   522   536 I ImeTracker: com.android.settings:d46b039d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:32:36.166   522   536 I ImeTracker: com.android.settings:d46b039d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:32:36.169  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:32:36.171  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:32:36.172  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-26 08:32:36.172  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:32:36.172  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:32:36.277  4214  4302 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@60feb79
+12-26 08:32:36.279   522  2211 W InputManager-JNI: Input channel object '558fee8 Splash Screen io.github.dantemorrigan.cotes.test (client)' was disposed without first being removed with the input manager!
+12-26 08:32:36.280  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:36.281  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:36.281  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:36.281  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:36.281  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:36.328  4214  4316 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-26 08:32:36.480  7927  7927 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c2a6b2d
+12-26 08:32:36.511  7753  7777 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-26 08:32:36.513  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:36.601  4214  4305 D SplashScreenView: Build android.window.SplashScreenView{828bd3d V.E...... ......ID 0,0-0,0}
+12-26 08:32:36.601  4214  4305 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-26 08:32:36.601  4214  4305 D SplashScreenView: Branding: view: android.view.View{d2f5932 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-26 08:32:36.603   522  2422 W InputManager-JNI: Input channel object 'c9d6392 io.github.dantemorrigan.cotes.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:32:36.603  4214  4316 D EGL_emulation: app_time_stats: avg=665.55ms min=396.91ms max=1125.46ms count=3
+12-26 08:32:36.632   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:32:36.787  1031  1316 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-26 08:32:36.787  1031  1316 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-26 08:32:36.787  1031  1316 D BtGatt.ScanManager: uid 10131 isForeground true scanMode 1
+12-26 08:32:36.790   342  4616 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 5289856
+12-26 08:32:36.808  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:36.811  7753  7753 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@d382ef9 in: PRE_ON_CREATE
+12-26 08:32:36.812  7753  7753 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-26 08:32:36.817  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:36.819  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:36.825  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:36.830  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:36.835  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:36.914  7753  7753 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@d382ef9 in: CREATED
+12-26 08:32:36.918  7753  7753 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@d382ef9
+12-26 08:32:36.930  7753  7753 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@d382ef9 in: STARTED
+12-26 08:32:36.931  7753  7753 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@d382ef9
+12-26 08:32:36.967  7753  7753 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@d382ef9 in: RESUMED
+12-26 08:32:36.967  7753  7753 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@d382ef9
+12-26 08:32:37.014  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:37.170  7753  7763 W emorrigan.cotes: Cleared Reference was only reachable from finalizer (only reported once)
+12-26 08:32:37.174  7753  7763 I emorrigan.cotes: Background concurrent copying GC freed 287120(13MB) AllocSpace objects, 20(908KB) LOS objects, 49% free, 8081KB/15MB, paused 66us,20us total 107.841ms
+12-26 08:32:37.197  7753  7753 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-26 08:32:37.310  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:37.320  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:37.325  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:37.330  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:37.334  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:37.339  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:37.515  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:37.810  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:37.820  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:37.827  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:37.831  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:37.836  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:37.840  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:37.904  1031  1316 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-26 08:32:37.904  1031  1316 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-26 08:32:37.904  1031  1316 D BtGatt.ScanManager: uid 10131 isForeground true scanMode 1
+12-26 08:32:38.016  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:38.311  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:38.320  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:38.328  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:38.330  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:38.337  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:38.341  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:38.481   522   522 I ResourceTimer: GetResourceValue count=12252 pvalues=1000,7000,10000,30000
+12-26 08:32:38.481   522   522 I ResourceTimer: RetrieveAttributes count=19540 pvalues=1000,2000,4000,15000
+12-26 08:32:38.518  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:38.690  1624  1914 D PickerSyncController: syncAllMedia
+12-26 08:32:38.690  1624  1914 D PickerSyncController: syncAllMediaFromProvider() LOCAL, auth=com.android.providers.media.photopicker, retry=true
+12-26 08:32:38.690  1624  1914 D PickerSyncController: getSyncRequestParams() LOCAL, auth=com.android.providers.media.photopicker
+12-26 08:32:38.692  1624  1914 D PickerSyncController:    Latest ID/Gen=1407:60ead4b8-e426-412e-ad63-6b04727851e9:external_primary/212
+12-26 08:32:38.692  1624  1914 D PickerSyncController:    Cached ID/Gen=1407:60ead4b8-e426-412e-ad63-6b04727851e9:external_primary/198
+12-26 08:32:38.692  1624  1914 D PickerSyncController:    RESULT=SyncRequestParams{type=MEDIA_INCREMENTAL, gen=198, latest=Bundle[{last_media_sync_generation=212, media_collection_id=1407:60ead4b8-e426-412e-ad63-6b04727851e9:external_primary}]}
+12-26 08:32:38.692  1624  1914 I PickerSyncController: Executing SyncAdd. isLocal: true. authority: com.android.providers.media.photopicker
+12-26 08:32:38.695  1624  1914 I PickerSyncController: Paged sync successful. QueryArgs: Bundle[{android.provider.extra.SYNC_GENERATION=198}]. Result count: 2. Cursor count: 2
+12-26 08:32:38.696  1624  1914 I PickerSyncController: Executing SyncRemove. isLocal: true. authority: com.android.providers.media.photopicker
+12-26 08:32:38.697  1624  1914 I PickerSyncController: Paged sync successful. QueryArgs: Bundle[{android.provider.extra.SYNC_GENERATION=198}]. Result count: 0. Cursor count: 0
+12-26 08:32:38.697  1624  1914 D PickerSyncController: syncAllMediaFromProvider() CLOUD, auth=null, retry=true
+12-26 08:32:38.697  1624  1914 D PickerSyncController: getSyncRequestParams() CLOUD, auth=null
+12-26 08:32:38.697  1624  1914 D PickerSyncController:    RESULT=SyncRequestParams{type=MEDIA_RESET, gen=0, latest=null}
+12-26 08:32:38.697  1624  1914 I PickerSyncController: Executing SyncReset. isLocal: false. authority: null
+12-26 08:32:38.697  1624  1914 I PickerSyncController: SyncReset. isLocal:false. authority: null. result count: 0
+12-26 08:32:38.697  1624  1914 D PickerSyncController: Ignoring cache media info for null authority with bundle: null
+12-26 08:32:38.697  1624  1914 I PickerSyncController: Executing SyncAlbumReset. isLocal: true. authority: com.android.providers.media.photopicker. albumId: null
+12-26 08:32:38.697  1624  1914 I PickerSyncController: Successfully executed SyncResetAlbum. authority: com.android.providers.media.photopicker. albumId: null. Result count: 0
+12-26 08:32:38.697  1624  1914 I PickerSyncController: Executing SyncAlbumReset. isLocal: false. authority: null. albumId: null
+12-26 08:32:38.697  1624  1914 I PickerSyncController: Successfully executed SyncResetAlbum. authority: null. albumId: null. Result count: 0
+12-26 08:32:38.737  6372  7962 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:32:38.739  6372  7962 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:32:38.741  6372  7962 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:32:38.742  6372  7962 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:32:38.742  6372  7962 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:32:38.743  6372  7962 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:32:38.745  6372  7962 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:32:38.747  6372  7962 I NamespaceManager: Package rkpd name not found! Using module version.
+12-26 08:32:38.747  6372  7962 I NamespaceManager: Package android.companion name not found! Using module version.
+12-26 08:32:38.748  6372  7962 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+12-26 08:32:38.749  6372  7962 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+12-26 08:32:38.749  6372  7962 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+12-26 08:32:38.750  6372  7962 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+12-26 08:32:38.750  6372  7962 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+12-26 08:32:38.751  6372  7962 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 08:32:38.753  6372  7962 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+12-26 08:32:38.754  6372  7962 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+12-26 08:32:38.755  6372  7962 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+12-26 08:32:38.756  6372  7962 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+12-26 08:32:38.756  6372  7962 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+12-26 08:32:38.757  6372  7962 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+12-26 08:32:38.775  1624  1914 I MediaApplication: PhotoPickerSettingsActivity is now disabled.
+12-26 08:32:38.778  1624  1914 I TranscodeHelper: Empty transcode compat stale
+12-26 08:32:38.785  6402  7963 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-26 08:32:38.792  1624  1914 I TranscodeHelper: Parsed 0 packages from resource
+12-26 08:32:38.793  1624  1914 I TranscodeHelper: Parsed 8 packages from device config
+12-26 08:32:38.803  1624  1914 I MediaProvider: Changed PhotoPickerGetContentActivity component state to STATE_ENABLED ( 1 )
+12-26 08:32:38.809  1624  1914 I MediaProvider: Changed PhotoPickerUserSelectActivity component state to STATE_ENABLED ( 1 )
+12-26 08:32:38.812  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:38.814  6402  7963 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-26 08:32:38.821  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:38.829  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:38.831  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:38.839  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:38.839  6402  7963 I GmsDebugLogger: [73] 1801
+12-26 08:32:38.843  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:38.852  6372  7962 I bwir    : updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
+12-26 08:32:38.863  6372  7579 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 312 [CONTEXT service_id=218 ]
+12-26 08:32:38.865  6372  7770 V NFC     : this device does not have NFC support
+12-26 08:32:38.866  6372  7770 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-26 08:32:38.866  6372  7770 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-26 08:32:38.866  6372  7770 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+12-26 08:32:38.866  6372  7770 W TapAndPay: 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 08:32:38.866  6372  7770 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-26 08:32:38.866  6372  7770 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-26 08:32:38.866  6372  7770 W TapAndPay: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-26 08:32:38.866  6372  7770 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-26 08:32:38.866  6372  7770 W TapAndPay: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-26 08:32:38.866  6372  7770 W TapAndPay: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-26 08:32:38.866  6372  7770 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 08:32:38.866  6372  7770 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 08:32:38.866  6372  7770 W TapAndPay: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-26 08:32:38.866  6372  7770 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 08:32:38.869  6402  7963 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-26 08:32:38.875  6402  7963 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-26 08:32:38.876  6372  7579 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 76 uptime_millis: 76 exec_start_elapsed_seconds: 312 [CONTEXT service_id=218 ]
+12-26 08:32:38.889  6372  7962 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-26 08:32:38.890  6402  7963 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-26 08:32:38.890  6402  7963 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-26 08:32:38.891  6372  7962 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-26 08:32:38.892  6372  7962 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:32:38.892  6372  7962 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-26 08:32:38.893  6372  7962 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-26 08:32:38.893  6372  7962 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-26 08:32:38.893  6372  7962 I NamespaceManager: Package 1 name not found! Using module version.
+12-26 08:32:38.894  6372  7962 I NamespaceManager: Package rkpd name not found! Using module version.
+12-26 08:32:38.894  6372  7962 I NamespaceManager: Package android.companion name not found! Using module version.
+12-26 08:32:38.895  6372  7962 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+12-26 08:32:38.895  6372  7962 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+12-26 08:32:38.896  6372  7962 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+12-26 08:32:38.897  6372  7962 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+12-26 08:32:38.897  6402  7961 W Vision  : Request for optional module download of ocr failed. Request again.
+12-26 08:32:38.897  6372  7962 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+12-26 08:32:38.898  6402  7961 W Vision  : Would have logged:
+12-26 08:32:38.898  6402  7961 W Vision  : # dsae@37884fe7
+12-26 08:32:38.898  6372  7962 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+12-26 08:32:38.898  6402  7961 I Vision  : Schedule retrying download ocr at 312329 with backoff 80 seconds
+12-26 08:32:38.899  6372  7962 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+12-26 08:32:38.901  6372  7962 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+12-26 08:32:38.902  6372  7962 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+12-26 08:32:38.902  6372  7962 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+12-26 08:32:38.904  6372  7962 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+12-26 08:32:38.905  6372  7962 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+12-26 08:32:39.019  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:39.045   522   532 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.input.InputManagerService$$ExternalSyntheticLambda7
+12-26 08:32:39.045   522   532 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:32:39.277   133   133 I lowmemorykiller: lmkd data connection established
+12-26 08:32:39.310   522   522 W ServiceConnector.Impl: mayInterruptIfRunning not supported - ignoring
+12-26 08:32:39.310   133   133 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-26 08:32:39.310   133   133 I lowmemorykiller: Properties reinitilized
+12-26 08:32:39.311  7972  7972 I lowmemorykiller: lmkd updated properties successfully
+12-26 08:32:39.311   133   133 I lowmemorykiller: lmkd data connection dropped
+12-26 08:32:39.311   133   133 I lowmemorykiller: closing lmkd data connection
+12-26 08:32:39.317  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:39.321  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:39.330  1621  1621 D AugmentedAutofillService: handleOnConnected(): debug=true, verbose=false
+12-26 08:32:39.330  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:39.332  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:39.332  1621  2817 I AiAiAutofill: Disconnected AiAiAugmentedAutofillService.
+12-26 08:32:39.336  1621  2817 I AiAiAutofill: Connected AiAiAugmentedAutofillService.
+12-26 08:32:39.340  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:39.344  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:39.445  7753  7763 I emorrigan.cotes: NativeAlloc concurrent copying GC freed 114016(2987KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 9004KB/17MB, paused 27us,15us total 214.990ms
+12-26 08:32:39.459  3579  3579 E A       : disposing SearchServiceClient after timeout []
+12-26 08:32:39.520  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:39.589  6372  6380 W System  : A resource failed to call close. 
+12-26 08:32:39.678  1621  1641 I ogle.android.as: JIT allocated 56KB for compiled code of fjb fjd.d()
+12-26 08:32:39.679  1621  1641 I ogle.android.as: JIT allocated 52KB for stack maps of fjb fjd.d()
+12-26 08:32:39.689  1621  1641 I ogle.android.as: Compiler allocated 16MB to compile fjb fjd.d()
+12-26 08:32:39.710  4214  4214 D NavigationModeController: getCurrentUserContext: contextUser=0 currentUser=0
+12-26 08:32:39.717  1621  3022 I AiAiEcho: Settings changed for uri: content://settings/secure/show_qr_code_scanner_setting
+12-26 08:32:39.718  1621  2018 I AiAiEcho: Predicting[0]: 
+12-26 08:32:39.718  1621  2018 I AiAiEcho: EchoTargets: 
+12-26 08:32:39.718  1621  2018 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 08:32:39.718  1621  2018 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 08:32:39.719  1621  2018 I AiAiEcho: Predicting[0]: 
+12-26 08:32:39.719  1621  2018 I AiAiEcho: EchoTargets: 
+12-26 08:32:39.719  1621  2018 I AiAiEcho: Filtered by AiAi flag check: 
+12-26 08:32:39.720  1621  2018 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-26 08:32:39.725  1621  2018 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-26 08:32:39.726  1621  2018 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-26 08:32:39.728  6372  7962 I bwir    : updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
+12-26 08:32:39.732  4214  4214 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-26 08:32:39.733  4214  4214 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-26 08:32:39.810   522   522 D BluetoothDeviceConfigChangeTracker: shouldRestartWhenPropertiesUpdated: INIT_gd_hal_snoop_logger_filtering='true',scan_timeout_millis='300000',location_denylist_name='',audio_policy_hf_enabled='true',INIT_gd_hal_snoop_logger_socket='true',location_denylist_advertising_data='⊈0016AAFE40/00FFFFFFF0,⊆0016AAFE/00FFFFFF,⊆00FF4C0002/00FFFFFFFF',le_audio_enabled_by_default='false',location_denylist_mac='',audio_policy_ag_enabled='true'
+12-26 08:32:39.811   522   522 D BluetoothDeviceConfigListener: All properties unchanged, skipping restart
+12-26 08:32:39.819  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:39.822  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:39.831  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:39.836  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:39.840  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:39.844  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:39.847   522   522 E DeviceConfig: Parsing int failed for location_mode
+12-26 08:32:40.021  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:40.267  7753  7753 I Choreographer: Skipped 193 frames!  The application may be doing too much work on its main thread.
+12-26 08:32:40.287  7753  7874 I OpenGLRenderer: Davey! duration=3359ms; Flags=1, FrameTimelineVsyncId=51408, IntendedVsync=310339887317, Vsync=310423220647, InputEventId=0, HandleInputStart=310431827741, AnimationStart=310431831390, PerformTraversalsStart=310431834472, DrawStart=313636163170, FrameDeadline=310356553983, FrameInterval=310431803303, FrameStartTime=16666666, SyncQueued=313659067350, SyncStart=313666511291, IssueDrawCommandsStart=313666609213, SwapBuffers=313673966301, FrameCompleted=313706718957, DequeueBufferDuration=3417, QueueBufferDuration=349297, GpuCompleted=313706718957, SwapBuffersCompleted=313694749970, DisplayPresentTime=0, CommandSubmissionCompleted=313673966301, 
+12-26 08:32:40.288   522   539 W ziparchive: Unable to open '/data/app/~~8ahGQvRUoy6vu9d77Z_vRg==/io.github.dantemorrigan.cotes-a9SYpjDYVL6A8lPwo14X6g==/base.dm': No such file or directory
+12-26 08:32:40.289   522   539 I ActivityTaskManager: Displayed io.github.dantemorrigan.cotes/.MainActivity for user 0: +3s720ms
+12-26 08:32:40.313   522  2327 W InputManager-JNI: Input channel object '91c516 Splash Screen io.github.dantemorrigan.cotes (client)' was disposed without first being removed with the input manager!
+12-26 08:32:40.316   522  1925 I ImeTracker: io.github.dantemorrigan.cotes:6361884c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:32:40.317   522  1925 I ImeTracker: io.github.dantemorrigan.cotes:6361884c: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:32:40.324  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:32:40.358  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:32:40.421  6402  6466 I ContentMaintenance: Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-26 08:32:40.422  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:40.423  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dantemorrigan.cotes fieldId=0 fieldName=null extras=null}, false)
+12-26 08:32:40.424  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:32:40.427  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:32:40.430  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:40.430  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:40.430  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:40.430  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:40.434  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:40.474  6402  6466 I RealtimeCacheCleanup: Beginning Realtime garbage collection.
+12-26 08:32:40.475  6402  6466 I RealtimeCacheCleanup: Finished Realtime garbage collection.
+12-26 08:32:40.523  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:40.582   398  1888 D audioserver: FGS Logger Transaction failed
+12-26 08:32:40.582   398  1888 D audioserver: -129
+12-26 08:32:40.633   398   502 D AudioFlinger: mixer(0x73d2567d3930) throttle end: throttle time(33)
+12-26 08:32:40.747   398   502 D audioserver: FGS Logger Transaction failed
+12-26 08:32:40.747   398   502 D audioserver: -129
+12-26 08:32:40.923  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:40.930  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:40.931  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:40.931  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:40.932  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:40.933  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:41.024  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:41.101  7753  7763 I emorrigan.cotes: Background young concurrent copying GC freed 257326(6604KB) AllocSpace objects, 5(280KB) LOS objects, 31% free, 12MB/17MB, paused 32us,15us total 205.853ms
+12-26 08:32:41.424  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:41.431  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:41.432  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:41.433  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:41.433  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:41.434  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:41.525  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:41.926  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:41.931  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:41.932  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:41.934  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:41.934  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:41.935  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:42.025  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:42.055  6372  6372 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.nearby.exposurenotification.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps }
+12-26 08:32:42.428  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:42.433  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:42.433  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:42.435  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:42.436  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:42.436  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:42.526  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:42.924  7753  7753 I Choreographer: Skipped 138 frames!  The application may be doing too much work on its main thread.
+12-26 08:32:42.929  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:42.933  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:42.934  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:42.936  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:42.937  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:42.938  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:43.027  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:43.050  7753  7811 D EGL_emulation: app_time_stats: avg=696.60ms min=96.05ms max=2427.46ms count=4
+12-26 08:32:43.074  7753  7874 I OpenGLRenderer: Davey! duration=2450ms; Flags=0, FrameTimelineVsyncId=51649, IntendedVsync=314039887169, Vsync=316339887077, InputEventId=0, HandleInputStart=316356135700, AnimationStart=316356138543, PerformTraversalsStart=316356300766, DrawStart=316356463330, FrameDeadline=314089887167, FrameInterval=316355527265, FrameStartTime=16666666, SyncQueued=316467215108, SyncStart=316467371767, IssueDrawCommandsStart=316467516476, SwapBuffers=316476035642, FrameCompleted=316490140883, DequeueBufferDuration=5547, QueueBufferDuration=317464, GpuCompleted=316490140883, SwapBuffersCompleted=316481570113, DisplayPresentTime=0, CommandSubmissionCompleted=316476035642, 
+12-26 08:32:43.430  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:43.434  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:43.436  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:43.437  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:43.438  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:43.438  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:43.529  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:43.626   342  4616 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 5438912
+12-26 08:32:43.659  7978  7978 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-26 08:32:43.662  1624  2401 W MediaProvider: isAppCloneUserPair for user 0: false
+12-26 08:32:43.665  7978  7978 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-26 08:32:43.685   135   135 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-26 08:32:43.686  7978  7981 I Gralloc4: mapper 4.x is not supported
+12-26 08:32:43.730  6372  7579 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 317 [CONTEXT service_id=218 ]
+12-26 08:32:43.747  6372  7579 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 48 uptime_millis: 48 exec_start_elapsed_seconds: 317 [CONTEXT service_id=218 ]
+12-26 08:32:43.876   522  2327 I ActivityManager: Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-26 08:32:43.879   522   539 I ActivityManager: Broadcast completed: result=0
+12-26 08:32:43.881  1624  2351 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-26 08:32:43.884  1624  2351 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+12-26 08:32:43.884  1624  2351 W ExifInterface: java.io.EOFException
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at android.media.ExifInterface$ByteOrderedDataInputStream.readShort(ExifInterface.java:5044)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:3995)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at android.media.ExifInterface.parseTiffHeaders(ExifInterface.java:4015)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at android.media.ExifInterface.getRawAttributes(ExifInterface.java:2974)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:2023)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1640)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1591)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItemImage(ModernMediaScanner.java:1357)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItem(ModernMediaScanner.java:1019)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.-$$Nest$smscanItem(ModernMediaScanner.java:0)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:820)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:319)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:435)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.runInternal(ModernMediaScanner.java:398)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:387)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanFile(ModernMediaScanner.java:261)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at com.android.providers.media.MediaProvider.scanFile(MediaProvider.java:1943)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at com.android.providers.media.MediaService.onScanFile(MediaService.java:225)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at com.android.providers.media.MediaService.onHandleWork(MediaService.java:85)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:396)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at androidx.core.app.JobIntentService$CommandProcessor.doInBackground(JobIntentService.java:387)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at android.os.AsyncTask$3.call(AsyncTask.java:394)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 08:32:43.884  1624  2351 W ExifInterface: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 08:32:43.884  1624  2351 D OpenGLRenderer: --- Failed to create image decoder with message 'unimplemented'
+12-26 08:32:43.894  1624  2351 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-26 08:32:43.929  6372  7770 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 317 [CONTEXT service_id=218 ]
+12-26 08:32:43.931  6372  7579 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 17 uptime_millis: 17 exec_start_elapsed_seconds: 317 [CONTEXT service_id=218 ]
+12-26 08:32:43.934  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:43.934  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:43.946  7753  7753 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@d382ef9 in: PAUSED
+12-26 08:32:43.946  7753  7753 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@d382ef9
+12-26 08:32:43.952  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:43.952  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:43.956  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:43.956  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:43.959   401   401 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-26 08:32:43.971  4214  4305 D SplashScreenView: Build android.window.SplashScreenView{7e5d014 V.E...... ......ID 0,0-0,0}
+12-26 08:32:43.971  4214  4305 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-26 08:32:43.971  4214  4305 D SplashScreenView: Branding: view: android.view.View{5b7e0bd G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-26 08:32:44.029  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:44.157  4214  4214 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-26 08:32:44.216  7927  7946 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-26 08:32:44.471  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:44.471  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:44.472  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:44.472  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:44.472  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:44.473  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:44.485  7753  7753 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@3b74ab
+12-26 08:32:44.550  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:44.649  4214  4316 D EGL_emulation: app_time_stats: avg=4244.25ms min=4.41ms max=8484.10ms count=2
+12-26 08:32:44.664   522  2332 I ImeTracker: com.android.settings:4dce9a54: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 08:32:44.665   522  2332 I ImeTracker: com.android.settings:4dce9a54: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 08:32:44.666  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-26 08:32:44.669  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-26 08:32:44.669  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-26 08:32:44.669  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-26 08:32:44.675  1555  1555 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-26 08:32:44.697  4214  4316 D EGL_emulation: app_time_stats: avg=8094.07ms min=8094.07ms max=8094.07ms count=1
+12-26 08:32:44.739  7753  7753 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@d382ef9 in: STOPPED
+12-26 08:32:44.739  7753  7753 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=io.github.dantemorrigan.cotes.MainActivity@d382ef9
+12-26 08:32:44.880  7753  7753 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.app.Activity$$ExternalSyntheticLambda0@471dffa
+12-26 08:32:44.885  7753  7753 D LifecycleMonitor: Lifecycle status change: io.github.dantemorrigan.cotes.MainActivity@d382ef9 in: DESTROYED
+12-26 08:32:44.886  7753  7753 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-26 08:32:44.907  7927  7927 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@a36c13f
+12-26 08:32:44.957   522  2332 W InputManager-JNI: Input channel object '7567580 io.github.dantemorrigan.cotes.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:32:45.012  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:45.013  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:45.014  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:45.014  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:45.014  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:45.014  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:45.024   522  2418 W InputManager-JNI: Input channel object 'a970502 Splash Screen io.github.dantemorrigan.cotes.test (client)' was disposed without first being removed with the input manager!
+12-26 08:32:45.065  1057  1057 D FallbackHome: User unlocked but no home; let's hope someone enables one soon?
+12-26 08:32:45.069   522  2418 W InputManager-JNI: Input channel object 'afd8b87 io.github.dantemorrigan.cotes/io.github.dantemorrigan.cotes.MainActivity (client)' was disposed without first being removed with the input manager!
+12-26 08:32:45.078  7753  7777 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@95b7a24]
+12-26 08:32:45.128  4214  4302 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@759d980
+12-26 08:32:45.129  7753  7777 I TestRunner: finished: longNote_opensAndScrolls(io.github.dantemorrigan.cotes.LayoutTest)
