@@ -1,5 +1,6 @@
 const copy = {
   ru: {
+    soon: 'Скоро',
     title: 'Cotes — заметки для Android и Windows',
     gallery: 'Скриншоты', language: 'Выбрать язык',
     first: 'Открыл — и ', last: 'пишешь.',
@@ -14,6 +15,7 @@ const copy = {
     close: 'Закрыть', silent: 'Не удалось воспроизвести звук.'
   },
   en: {
+    soon: 'Coming soon',
     title: 'Cotes — Notes for Android and Windows',
     gallery: 'Screenshots', language: 'Select language',
     first: 'Open and ', last: 'write.',
