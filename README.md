@@ -1,14 +1,34 @@
-![image](https://github.com/user-attachments/assets/a3d57505-bcec-4754-be39-19fc55a4ed06)
+[![Cotes — Открыл — и пишешь.](docs/assets/cover.jpg)](https://dantemorrigan.github.io/Cotes/)
 
-**Cotes** — минималистичные заметки для Android и Windows. Хранятся на устройстве, а если захотите — синхронизируются между вашими устройствами через ваш собственный Google Drive. Никаких подписок, рекламы и серверов разработчика. Открыл — и пишешь.
+<p align="center">
+  <a href="https://dantemorrigan.github.io/Cotes/?lang=ru">Официальный сайт</a> ·
+  <a href="https://dantemorrigan.github.io/Cotes/?lang=en">Website in English</a> ·
+  <a href="https://github.com/dantemorrigan/Cotes/releases">Все версии / All releases</a>
+</p>
 
-_Cotes is a minimal notes app for Android and Windows that keeps your notes on your device — or, if you sign in with Google, syncs them through your own Google Drive. No tracking. Both Android 1.2.8 and Windows 0.9.2 (preview) support English and Russian. [Download the APK or the Windows x64 ZIP](https://github.com/dantemorrigan/Cotes/releases). Extract the entire ZIP before running Cotes.exe. Back up your notes before syncing for the first time._
+**Cotes** — минималистичные заметки для Android и Windows. Пишите офлайн без аккаунта. Заметки сохраняются на устройстве автоматически. Если захотите продолжить на другом устройстве, включите синхронизацию через свой Google Drive. Без рекламы и подписок.
 
-<p>
-  <img src="docs/screenshots/android-light-list.png" width="200" alt="Список заметок">
-  <img src="docs/screenshots/android-light-editor-existing.png" width="200" alt="Редактор">
-  <img src="docs/screenshots/android-dark-search.png" width="200" alt="Поиск в тёмной теме">
-  <img src="docs/screenshots/android-dark-pinned.png" width="200" alt="Закреплённая заметка">
+**Cotes** is a minimal notes app for Android and Windows. Write offline without an account. Notes save automatically on your device. To pick up where you left off, sync through your own Google Drive. No ads, subscriptions or tracking.
+
+## Скачать / Download
+
+| Платформа / Platform | Файл / File |
+|---|---|
+| Android 8.0+ | [Cotes 1.2.8 · APK][apk] |
+| Windows 10/11 x64 | [Cotes 0.9.2 Preview · ZIP][zip] |
+
+[apk]: https://github.com/dantemorrigan/Cotes/releases/download/v1.2.8/Cotes-1.2.8.apk
+[zip]: https://github.com/dantemorrigan/Cotes/releases/download/windows-v0.9.2/Cotes-Windows-x64-0.9.2.zip
+
+Обе версии поддерживают русский и английский. На Windows распакуйте весь архив перед запуском `Cotes.exe`. Перед первой синхронизацией сделайте резервную копию заметок.
+
+_Both versions support English and Russian. On Windows, extract the entire ZIP before running `Cotes.exe`. Back up your notes before the first sync._
+
+<p align="center">
+  <img src="docs/screenshots/android-light-list.png" width="23%" alt="Список заметок">
+  <img src="docs/screenshots/android-light-editor-existing.png" width="23%" alt="Редактор">
+  <img src="docs/screenshots/android-dark-search.png" width="23%" alt="Поиск в тёмной теме">
+  <img src="docs/screenshots/android-dark-pinned.png" width="23%" alt="Закреплённая заметка">
 </p>
 
 ## Две версии Cotes
@@ -17,7 +37,7 @@ _Cotes is a minimal notes app for Android and Windows that keeps your notes on y
 
 [Светлая тема](docs/screenshots/windows-light.png)
 
-**Android 1.2.8** работает на телефонах и планшетах с Android 8 и новее. **[Windows 0.9.2](windows/README.md)** — ранняя версия для Windows 10 и 11 x64 на Rust. Перед первым обменом сохраните резервную копию. Для входа в Google при самостоятельной сборке Windows нужен OAuth-клиент Desktop из того же проекта Google Cloud.
+Версия для Android работает на телефонах и планшетах. [Клиент для Windows](windows/README.md) написан на Rust и пока доступен в предварительной версии. Для входа в Google при самостоятельной сборке Windows нужен OAuth-клиент Desktop из того же проекта Google Cloud.
 
 | Возможность | Android | Windows |
 |---|---|---|
@@ -32,11 +52,11 @@ Google Drive переносит текст, заголовки, закрепле
 
 ## Установка на Windows
 
-На странице [релизов](https://github.com/dantemorrigan/Cotes/releases) скачайте Cotes-Windows-x64-0.9.2.zip. Распакуйте все файлы и откройте Cotes.exe. Для портативной сборки нет подписи Authenticode. Нужен видеодрайвер с поддержкой OpenGL. Язык меняется в разделе «Настройки → Оформление». Локальные заметки хранятся без шифрования.
+Скачайте [Cotes для Windows x64][zip], распакуйте все файлы в одну папку и откройте `Cotes.exe`. Для портативной сборки нет подписи Authenticode. Нужен видеодрайвер с поддержкой OpenGL. Язык меняется в разделе «Настройки → Оформление». Локальные заметки хранятся без шифрования.
 
 ## Установка на Android
 
-Последняя версия — во вкладке [Releases](https://github.com/dantemorrigan/Cotes/releases): скачайте `Cotes-X.Y.Z.apk`, откройте его на телефоне и разрешите установку из этого источника. Нужен Android 8.0 или новее. Новые версии ставятся поверх старых, заметки сохраняются.
+Скачайте [APK для Android][apk], откройте его на телефоне или планшете и разрешите установку из этого источника. Начиная с версии 1.0 обновления можно ставить поверх приложения с сохранением заметок.
 
 **Переход с версий до 1.0.** Начиная с 1.0 приложение подписано новым ключом, поэтому поверх старой версии оно не встанет:
 1. В старой версии: Настройки → «Резервная копия всех заметок».
@@ -45,7 +65,7 @@ Google Drive переносит текст, заголовки, закрепле
 
 Тестовые сборки из ветки `main` — в [Actions → Android build](https://github.com/dantemorrigan/Cotes/actions/workflows/android.yml), архив `Cotes-android-N`.
 
-# 🚀 Возможности Android
+## Возможности Android
 
 - 💾 **Автосохранение.** Кнопки «Сохранить» нет: текст записывается, пока вы печатаете.
 - ✍️ **Лёгкий Markdown:** заголовки, жирный, курсив, зачёркнутый, код, цитаты и выноски, списки подсвечиваются прямо в редакторе; заметка открывается для чтения — оформленный текст без значков; карандаш (или нажатие на текст) включает правку, где разметка видна бледной. В правке над клавиатурой — панель: заголовок, жирный, курсив, зачёркнутый, код, списки, список дел, цитата, ссылка. Сам текст остаётся обычным Markdown. Нажатие на ☐ / `[ ]` отмечает пункт, Enter продолжает список, курсор в ссылке — кнопка «Открыть ссылку». В списке заметок превью без разметки, `[[ссылки]]` из Obsidian подсвечиваются.
@@ -70,7 +90,7 @@ Google Drive переносит текст, заголовки, закрепле
 - 🔔 **Звуки действий:** мягкие короткие звуки при создании, закреплении и удалении заметок, отмене удаления, входе и ручной синхронизации. Набор текста и навигация беззвучны, в беззвучном режиме телефона звуков нет; выключаются в настройках.
 - 🛟 **Надёжность:** если файл заметок повреждён, Cotes не перезаписывает его, а предлагает сохранить копию.
 
-# 🛠 Для разработчиков
+## Для разработчиков
 
 ```
 windows/                    клиент Windows 10 и 11 x64 на Rust
@@ -82,6 +102,7 @@ android/                    приложение: Kotlin, Jetpack Compose, Mater
   scripts/check-strings.sh  проверка, что в коде нет «зашитых» русских строк
   release.keystore.enc      ключ подписи, зашифрованный паролем из секрета
 fastlane/metadata/android/  тексты, иконка и скриншоты для магазинов
+docs/                       официальный сайт на GitHub Pages (index.html, assets/), логотип и скриншоты
 docs/STORES.md              как публиковать в Google Play, RuStore, F-Droid
 ```
 

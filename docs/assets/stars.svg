@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none" fill="#ffefd7">
+  <defs>
+    <path id="glint" d="M0-10Q1-1 7 0 1 1 0 10-1 1-7 0-1-1 0-10"/>
+    <g id="cluster">
+      <circle cx="27" cy="24" r="1.5"/><circle cx="232" cy="56" r="1.35"/>
+      <circle cx="136" cy="214" r="1.45"/><circle cx="77" cy="127" r="1"/>
+      <circle cx="181" cy="96" r="1.1"/><circle cx="294" cy="247" r=".95"/>
+      <circle cx="105" cy="275" r=".95"/><circle cx="284" cy="129" r=".85"/>
+      <circle cx="23" cy="200" r=".72"/><circle cx="157" cy="80" r=".95"/>
+      <circle cx="259" cy="309" r="1.15"/><circle cx="25" cy="264" r="1.15"/>
+      <path d="M173 177h.1m118 20h.1m-262 41h.1m196-72h.1m-146-22h.1m199-95h.1M16 97h.1M108 27h.1M204 289h.1M62 64h.1" stroke="#ffefe2" stroke-linecap="round" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <g opacity=".75">
+    <use href="#cluster" transform="translate(19 -27)"/><use href="#cluster" transform="translate(296 16) rotate(-11)"/>
+    <use href="#cluster" transform="translate(651 -17)"/><use href="#cluster" transform="translate(962 -9) scale(1.17)"/>
+    <use href="#cluster" transform="translate(1311 -54) rotate(9)"/>
+    <use href="#cluster" transform="translate(-85 321)"/><use href="#cluster" transform="translate(721 231) rotate(21)"/>
+    <use href="#cluster" transform="translate(1011 333) scale(1.2)"/><use href="#cluster" transform="translate(1333 265)"/>
+  </g>
+  <use href="#glint" transform="translate(298 145) scale(.63)"/>
+  <use href="#glint" transform="translate(62 386) scale(.73)"/>
+  <use href="#glint" transform="translate(690 93) scale(.8)"/>
+  <use href="#glint" transform="translate(820 214) scale(.58)"/>
+  <use href="#glint" transform="translate(793 531)"/>
+  <use href="#glint" transform="translate(1007 119)"/>
+  <use href="#glint" transform="translate(1019 492) scale(.67)"/>
+  <use href="#glint" transform="translate(1378 236) scale(1.2)"/>
+  <use href="#glint" transform="translate(1480 362) scale(.67)"/>
+  <use href="#glint" transform="translate(1241 101) scale(.54)"/>
+  <use href="#glint" transform="translate(1502 160) scale(.55)"/>
+</svg>
