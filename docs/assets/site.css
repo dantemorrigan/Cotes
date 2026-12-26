@@ -80,6 +80,17 @@ nav a, #gallery-open, footer a { transition: color .2s, opacity .2s; }
 nav a:hover, #gallery-open:hover, footer a:hover { color: #ffdea8; }
 .github .small { margin: 0 0 4px -5px; }
 .language { position: relative; }
+.language :is(button, a)::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 16px;
+  border-radius: 3px;
+  background: center / cover no-repeat;
+  box-shadow: 0 0 0 1px #ffffff30, 0 1px 3px #100b3533;
+}
+.language :is(button, a):lang(ru)::before { background-image: url(flag-ru.svg); }
+.language :is(button, a):lang(en)::before { background-image: url(flag-gb.svg); }
 #switcher, .motion {
   border: 1px solid #f6edff47;
   background: #dcd7ff0f;
@@ -98,12 +109,12 @@ nav a:hover, #gallery-open:hover, footer a:hover { color: #ffdea8; }
   background: #221e47f7;
   box-shadow: 0 15px 48px #0a052f40;
   padding: 6px;
-  min-width: 151px;
+  min-width: 168px;
   animation: enter .2s ease-out;
 }
-#languages a { justify-content: space-between; padding: 0 12px; border-radius: 11px; }
+#languages a { gap: 11px; padding: 0 12px; border-radius: 11px; }
 #languages a:hover { background: #f2ddff12; }
-#languages a[aria-current=true]::after { content: ""; width: 7px; height: 7px; border-radius: 99px; background: #ffdcaa; }
+#languages a[aria-current=true]::after { content: ""; margin-left: auto; width: 7px; height: 7px; border-radius: 99px; background: #ffdcaa; }
 
 main {
   position: relative;
@@ -359,7 +370,7 @@ footer span { color: #c5bddc; }
   .github .small, nav > a span, #gallery-open span { display: none; }
   #gallery-open, .github { justify-content: center; width: 38px; }
   #switcher { gap: 6px; padding: 0 10px; min-height: 37px; font-size: 13px; }
-  #switcher .stroke:first-child { width: 17px; }
+  #switcher::before { width: 21px; height: 14px; }
   nav { gap: 7px; }
   main { padding-inline: 16px; }
   .downloads { gap: 10px; }
